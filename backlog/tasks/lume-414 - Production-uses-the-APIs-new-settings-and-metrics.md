@@ -4,6 +4,9 @@ title: Production uses the API's new settings and metrics
 status: To Do
 assignee: []
 created_date: '2026-12-26T18:52:40Z'
+updated_date: '2026-12-26T20:20:11Z'
+field_updated_at:
+  content: '2026-12-26T20:20:11.155Z'
 labels:
   - lume-infra
 dependencies:
@@ -18,9 +21,11 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The other side of LUME-412: the settings in `environments/production/canja-api/values.yaml`; the secrets' names in the encrypted files and the scripts that make them, which are encrypted again with their values unchanged; and the alert rules, whose queries name the metrics (`lume_event_stuck`, `lume_job_*`). A query for a metric that no longer exists doesn't fail, it goes quiet, so each alert is checked against data. The Sentry projects are renamed too, in place: a replaced project loses its issues.
+The other side of LUME-412: the settings in `environments/production/canja-api/values.yaml`; Cellar's `LUME_API_URL`, now `CANJA_API_URL`, in `environments/production/canja-cellar/values.yaml`; the secrets' names in the encrypted files and the scripts that make them, which only the user can encrypt again, with their values unchanged; and the alert rules, whose queries name the metrics (`lume_event_stuck`, `lume_job_*`). A query for a metric that no longer exists doesn't fail, it goes quiet, so each alert is checked against data. The Sentry projects are renamed too, in place: a replaced project loses its issues.
 
-It lands together with LUME-412.
+It lands together with LUME-412 and LUME-418.
+
+Its criteria are seen in production after the landing. Before the merge, the Terraform plan and the rendered charts are read for them.
 
 Integration branch: chore/canja-code
 
@@ -29,7 +34,7 @@ Docs to update: canja-infra `docs/README.md` (lume-api's configuration, Alerts, 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The API starts in production with the new settings, and sends email and stores files
+- [ ] #1 The API starts with the new settings, sends email and stores files, and Cellar reads its catalogues from it
 - [ ] #2 Every alert's query returns data after the deploy
 - [ ] #3 The Sentry projects are canja-*, with their earlier issues and alerts
 <!-- AC:END -->

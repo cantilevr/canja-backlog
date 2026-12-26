@@ -4,6 +4,9 @@ title: Cellar's code says canja
 status: To Do
 assignee: []
 created_date: '2026-12-26T18:52:41Z'
+updated_date: '2026-12-26T20:20:11Z'
+field_updated_at:
+  content: '2026-12-26T20:20:11.510Z'
 labels:
   - lume-cellar
 dependencies:
@@ -19,7 +22,7 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The cookies `lume_cart` and `lume_lang`, the `x-lume-*` headers, the storage names, the lint rules and the tests' names change, with the client of LUME-413 and the command of LUME-416. Carts and language choices kept under the old names are forgotten. What people read stays "lume", and addresses stay on `lumeserve.com`, until chore/canja-domain.
+The cookies `lume_cart` and `lume_lang`, the `x-lume-*` headers, the setting `LUME_API_URL`, now `CANJA_API_URL` (LUME-414 sets it in production), the storage names, the lint rules and the tests' names change, with the client of LUME-413 and the command of LUME-416. Carts and language choices kept under the old names are forgotten. What people read stays "lume", and addresses stay on `lumeserve.com`, until chore/canja-domain.
 
 Integration branch: chore/canja-code
 
@@ -28,7 +31,7 @@ Docs to update: canja-cellar's docs that name them; doc-4.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No code, cookie, header or browser storage name says lume
+- [ ] #1 No code, setting, cookie, header or browser storage name says lume, apart from the tests' database
 - [ ] #2 A cart and a language choice are kept between visits
 - [ ] #3 All tests pass, end-to-end ones included
 <!-- AC:END -->

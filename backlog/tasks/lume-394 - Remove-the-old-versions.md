@@ -4,9 +4,9 @@ title: Remove the old versions
 status: To Do
 assignee: []
 created_date: '2026-12-26T14:56:34Z'
-updated_date: '2026-12-26T18:53:09Z'
+updated_date: '2026-12-26T20:20:10Z'
 field_updated_at:
-  content: '2026-12-26T18:53:09.363Z'
+  content: '2026-12-26T20:20:10.254Z'
 labels:
   - lume-backlog
 dependencies:
@@ -21,7 +21,7 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Starts once `chore/commit-hash-versions` has landed and a later landing has put a second commit-named build of both canja-api and canja-cellar in production, so there is one to go back to; LUME-378 and LUME-379 provide it. It has no pull request: its status is moved by hand.
+Starts once `chore/commit-hash-versions` has landed and a later landing has put a second commit-named build of both canja-api and canja-cellar in production, so there is one to go back to; the landing of chore/canja-code provides it. It has no pull request: its status is moved by hand.
 
 First list everything below as it is that day, and delete only what the user approves from that list.
 - Every GitHub release, and every `v*` tag except `v0.0.*`, in the six code repos (317 of each on 2026-12-26).

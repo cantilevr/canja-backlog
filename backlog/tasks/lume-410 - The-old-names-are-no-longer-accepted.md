@@ -4,6 +4,9 @@ title: The old names are no longer accepted
 status: To Do
 assignee: []
 created_date: '2026-12-26T18:52:39Z'
+updated_date: '2026-12-26T20:20:15Z'
+field_updated_at:
+  content: '2026-12-26T20:20:15.478Z'
 labels:
   - lume-backlog
 dependencies:
@@ -20,6 +23,8 @@ workflow_history:
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Takes back what LUME-395 allowed, once every repo uses the new names and chore/canja-names has landed. The `LUME_BOT_*` secrets are listed and deleted with the user's approval.
+
+Starts once LUME-436 has landed too.
 
 Docs to update: doc-6.
 <!-- SECTION:DESCRIPTION:END -->

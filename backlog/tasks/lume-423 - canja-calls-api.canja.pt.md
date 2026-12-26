@@ -4,6 +4,9 @@ title: canja calls api.canja.pt
 status: To Do
 assignee: []
 created_date: '2026-12-26T18:52:43Z'
+updated_date: '2026-12-26T20:20:12Z'
+field_updated_at:
+  content: '2026-12-26T20:20:12.589Z'
 labels:
   - lume-cli
 dependencies:
@@ -20,6 +23,8 @@ workflow_history:
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 The command's default address, used when `CANJA_API_URL` isn't set.
+
+Starts once chore/canja-code has landed.
 
 Integration branch: chore/canja-domain
 

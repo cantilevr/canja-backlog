@@ -4,9 +4,9 @@ title: 'canja-cli: every merge publishes the next number'
 status: To Do
 assignee: []
 created_date: '2026-12-26T14:56:31Z'
-updated_date: '2026-12-26T18:53:07Z'
+updated_date: '2026-12-26T20:20:10Z'
 field_updated_at:
-  content: '2026-12-26T18:53:07.413Z'
+  content: '2026-12-26T20:20:10.076Z'
 labels:
   - lume-cli
 dependencies:
@@ -22,6 +22,7 @@ workflow_history:
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 New:
+- The new package's `repository.url` names the canja repo, which GitHub uses to link the two; the package may start private, so its access is set to match the old one's.
 - The package is `@cantilevr/canja-cli`, in place of `@cantilevr/lume-cli`. Its command stays `lume` until LUME-416.
 - As canja-tokens (LUME-380): the number is one more than its highest on GitHub Packages, 0.0.1 first; publish, then tag `v<version>` through GitHub's API; a run releases only when its commit is still its integration branch's head and has no `v0.0.*` tag, and otherwise publishes nothing and succeeds. The check is made once, just before publishing; a version that was published is always tagged. When two merges come close together, the first may publish nothing: the second's version holds both.
 - A rebuild takes only the branch.

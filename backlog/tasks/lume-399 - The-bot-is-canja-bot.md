@@ -4,6 +4,9 @@ title: The bot is canja-bot
 status: To Do
 assignee: []
 created_date: '2026-12-26T18:52:35Z'
+updated_date: '2026-12-26T20:20:06Z'
+field_updated_at:
+  content: '2026-12-26T20:20:06.220Z'
 labels:
   - lume-backlog
 dependencies:
@@ -18,9 +21,9 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The `lume-bot` GitHub App records versions, moves tasks and lands milestones, with the secrets `LUME_BOT_CLIENT_ID` and `LUME_BOT_PRIVATE_KEY`, and `LUME_BOT_APP_ID` where it is used. The user renames the App and supplies a private key, since GitHub never shows an existing secret. The new secrets are added beside the old ones, which LUME-410 deletes once no repo reads them.
+The `cantilevr-lume-bot` GitHub App records versions, moves tasks and lands milestones, with the organisation secrets `LUME_BOT_CLIENT_ID` and `LUME_BOT_PRIVATE_KEY`. It becomes `canja-bot`, or `cantilevr-canja-bot` only if that name is taken. The user renames the App and supplies a private key, since GitHub never shows an existing secret. The new secrets are added beside the old ones, which LUME-410 deletes once no repo reads them.
 
-The App's name is also in its commits' identity, in doc updates' `allowed_bots` and in Argo CD's access to the infra repo.
+This repo's own workflows switch to the new secrets here, and `send-task-status.yml` takes either pair until LUME-410. The App's name is also in its commits' identity and in doc updates' `allowed_bots`. Argo CD signs in with the App's id and private key, so the old key isn't deleted in GitHub while Argo CD's secret holds it.
 
 Docs to update: doc-6, doc-7, and the infra repo's `docs/README.md` (The GitHub App), through LUME-400.
 <!-- SECTION:DESCRIPTION:END -->
@@ -28,7 +31,7 @@ Docs to update: doc-6, doc-7, and the infra repo's `docs/README.md` (The GitHub 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 The bot's commits and pull requests are canja-bot's
-- [ ] #2 Every repo that used a LUME_BOT_* secret can read its CANJA_BOT_* one
+- [ ] #2 The organisation has the CANJA_BOT_* secrets, with the same access as the old ones, and this repo's workflows use them
 - [ ] #3 The bot still bypasses the rulesets it bypassed, and Argo CD still reads the infra repo
 <!-- AC:END -->
 

@@ -4,10 +4,13 @@ title: 'canja-console: the repo uses the new names'
 status: To Do
 assignee: []
 created_date: '2026-12-26T18:52:37Z'
+updated_date: '2026-12-26T20:20:07Z'
+field_updated_at:
+  content: '2026-12-26T20:20:07.312Z'
 labels:
   - lume-console
 dependencies:
-  - LUME-397
+  - LUME-398
   - LUME-399
 type: chore
 ordinal: 324000
@@ -20,6 +23,8 @@ workflow_history:
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 The repo is now `canja-console` (LUME-396) and tasks are `CANJA-<n>` (LUME-397). Its commit rule, pull request template, Renovate prefix, workflows (task status, the bot's secrets, the patterns that tell a task branch), scripts, `CLAUDE.md`, README and docs follow. Names in its own code and its packages change later, in chore/canja-code and the version tasks.
+
+The pull request's first commit, before it opens, holds the new `report-task-status.yml` and commit rule: with the old ones, opening it reports nothing and its title is refused. The end-to-end tests keep running the lume-api image until the version tasks change them (LUME-385, LUME-387).
 
 Integration branch: chore/canja-names
 

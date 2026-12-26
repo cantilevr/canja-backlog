@@ -4,11 +4,19 @@ title: Production is on canja.pt
 status: To Do
 assignee: []
 created_date: '2026-12-26T18:52:42Z'
+updated_date: '2026-12-26T20:20:12Z'
+field_updated_at:
+  content: '2026-12-26T20:20:12.054Z'
 labels:
   - lume-infra
 dependencies:
   - LUME-419
-  - LUME-414
+  - LUME-421
+  - LUME-422
+  - LUME-423
+  - LUME-424
+  - LUME-425
+  - LUME-427
 type: chore
 ordinal: 341000
 workflow_history:
@@ -19,9 +27,11 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The whole zone moves: `canja.pt` and `www`, `console`, `api`, `files` and `argocd`, and catalogues at `garrafeira.canja.pt` in place of `cellar`. With it go the rate limits, the cache and redirect rules, bot settings, email records, `privacidade@`, the storage bucket's allowed origin, the uptime checks, and the API's addresses, cookie domain and sender.
+The whole zone moves: `canja.pt` and `www`, `console`, `api`, `files` and `argocd`, and catalogues at `garrafeira.canja.pt` in place of `cellar`. With it go the rate limits, the cache and redirect rules, bot settings, email records, `privacidade@`, the storage bucket's allowed origin, the uptime checks, and the API's addresses, cookie domain and sender, `Canja <no-reply@canja.pt>`. The records LUME-419 added by hand are imported.
 
-Nothing redirects from `lumeserve.com`, which stops being served: only the user has links to it. It lands together with the rest of chore/canja-domain, since the apps have addresses in their code; a short interruption is expected.
+Nothing redirects from `lumeserve.com`, which stops being served: only the user has links to it. It merges last and lands with the rest of chore/canja-domain, since the apps have addresses in their code; a short interruption is expected. Landing moves this repo last, so Console is built before its addresses change in Terraform, and a changed build setting starts no build: once the apply has succeeded, Console's production build is run again.
+
+Starts once chore/canja-code has landed. Its criteria are seen in production after the landing. Before the merge, the Terraform plan and the rendered charts are read for them.
 
 Integration branch: chore/canja-domain
 
@@ -30,11 +40,11 @@ Docs to update: canja-infra `docs/README.md`; doc-5.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The site, Console, the API and files answer on canja.pt, and a seller's catalogue on garrafeira.canja.pt
-- [ ] #2 A sign-in email arrives from canja.pt, passing SPF, DKIM and DMARC, and its link signs in
-- [ ] #3 Mail to privacidade@canja.pt arrives
-- [ ] #4 Uploading a photo from Console works
-- [ ] #5 Argo CD's page still asks for a login first, and the uptime checks and rate limits cover the new addresses
+- [ ] #1 The site, Console, the API and files answer on canja.pt, and a seller's catalogue, with its photos, on garrafeira.canja.pt
+- [ ] #2 A sign-in email arrives from Canja at canja.pt, passing SPF, DKIM and DMARC, and its link signs in; mail to privacidade@canja.pt arrives
+- [ ] #3 Console calls api.canja.pt and uploads a photo, and its shared link and legal links open
+- [ ] #4 An agent connects at api.canja.pt/mcp and is shown Canja
+- [ ] #5 Argo CD's page still asks for a login first, and the uptime checks, rate limits and cache rules cover the new addresses
 <!-- AC:END -->
 
 ## Definition of Done

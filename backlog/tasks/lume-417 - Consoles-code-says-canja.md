@@ -4,6 +4,9 @@ title: Console's code says canja
 status: To Do
 assignee: []
 created_date: '2026-12-26T18:52:41Z'
+updated_date: '2026-12-26T20:20:11Z'
+field_updated_at:
+  content: '2026-12-26T20:20:11.333Z'
 labels:
   - lume-console
 dependencies:
@@ -28,7 +31,7 @@ Docs to update: canja-console's docs that name them.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No code or browser storage name says lume
+- [ ] #1 No code or browser storage name says lume, apart from the tests' database
 - [ ] #2 The session, the language choice and the last account work
 - [ ] #3 All tests pass, end-to-end ones included
 <!-- AC:END -->

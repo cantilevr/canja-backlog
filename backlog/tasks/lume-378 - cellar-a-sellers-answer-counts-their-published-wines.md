@@ -4,22 +4,15 @@ title: 'cellar: a seller''s answer counts their published wines'
 status: To Do
 assignee: []
 created_date: '2026-12-26T12:39:52Z'
-updated_date: '2026-12-26T18:53:05Z'
+updated_date: '2026-12-26T20:20:10Z'
 field_updated_at:
-  content: '2026-12-26T18:53:05.970Z'
+  content: '2026-12-26T20:20:10.623Z'
 labels:
   - lume-api
   - cellar
 dependencies:
   - LUME-393
   - LUME-420
-  - LUME-421
-  - LUME-422
-  - LUME-423
-  - LUME-424
-  - LUME-425
-  - LUME-426
-  - LUME-427
 type: chore
 ordinal: 299000
 workflow_history:

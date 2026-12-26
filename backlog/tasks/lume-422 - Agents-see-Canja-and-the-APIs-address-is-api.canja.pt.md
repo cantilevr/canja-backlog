@@ -4,6 +4,9 @@ title: Agents see Canja, and the API's address is api.canja.pt
 status: To Do
 assignee: []
 created_date: '2026-12-26T18:52:42Z'
+updated_date: '2026-12-26T20:20:13Z'
+field_updated_at:
+  content: '2026-12-26T20:20:13.475Z'
 labels:
   - lume-api
 dependencies:
@@ -20,6 +23,8 @@ workflow_history:
 <!-- SECTION:DESCRIPTION:BEGIN -->
 The name an agent is shown when it connects, the tools' descriptions, the spec's title and its server address. The user's agent connects again at the new address.
 
+Starts once chore/canja-code has landed.
+
 Integration branch: chore/canja-domain
 
 Docs to update: canja-api's docs on MCP and the spec; doc-46.
@@ -27,7 +32,7 @@ Docs to update: canja-api's docs on MCP and the spec; doc-46.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An agent connects at api.canja.pt/mcp and is shown Canja
+- [ ] #1 An agent connected to a local API is shown Canja
 - [ ] #2 No tool's description says lume
 - [ ] #3 Both specs have the title Canja API and the address https://api.canja.pt
 <!-- AC:END -->

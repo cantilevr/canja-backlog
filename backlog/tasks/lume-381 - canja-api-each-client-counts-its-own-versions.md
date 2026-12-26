@@ -4,9 +4,9 @@ title: 'canja-api: each client counts its own versions'
 status: To Do
 assignee: []
 created_date: '2026-12-26T14:56:30Z'
-updated_date: '2026-12-26T18:53:06Z'
+updated_date: '2026-12-26T20:20:09Z'
 field_updated_at:
-  content: '2026-12-26T18:53:06.877Z'
+  content: '2026-12-26T20:20:09.893Z'
 labels:
   - lume-api
 dependencies:
@@ -24,6 +24,7 @@ workflow_history:
 Today the clients take canja-api's version, which goes away in LUME-382.
 
 New:
+- The new package's `repository.url` names the canja repo, which GitHub uses to link the two; the package may start private, so its access is set to match the old one's.
 - The packages are `@cantilevr/canja-api-client` and `@cantilevr/canja-api-admin-client`, in place of the `lume-*` ones, so their numbers start at 0.0.1. What they export keeps its names until LUME-413.
 - Each client has its own number, one more than its highest on GitHub Packages (0.0.1 first), and its own tag, `api-client-v<version>` or `admin-client-v<version>`.
 - A client is published when it has no tag of its own yet, or when `git diff` from its newest tag shows a change in its spec file (`openapi.json`, `openapi-admin.json`) or its code (the paths `scripts/clients.sh` lists today).

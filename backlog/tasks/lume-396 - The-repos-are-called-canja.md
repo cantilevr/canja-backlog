@@ -4,6 +4,9 @@ title: The repos are called canja
 status: To Do
 assignee: []
 created_date: '2026-12-26T18:52:35Z'
+updated_date: '2026-12-26T20:20:05Z'
+field_updated_at:
+  content: '2026-12-26T20:20:05.684Z'
 labels:
   - lume-backlog
 dependencies:
@@ -20,16 +23,18 @@ workflow_history:
 <!-- SECTION:DESCRIPTION:BEGIN -->
 The ten GitHub repos are renamed from `lume-*` to `canja-*`; the organisation stays `cantilevr`. Done with the user, through GitHub, with no pull request: its status is moved by hand.
 
-- GitHub redirects links and git, but not reusable workflows: each repo's task status stops until its own task (LUME-400 to LUME-408) merges.
+- GitHub redirects links and git, but not reusable workflows: on each repo's `main` the calls fail until chore/canja-names lands; a task's own pull request works, since it holds the new file (LUME-434, LUME-401 to LUME-408).
 - An old name is never used for a new repo, or its redirects stop.
-- Each code repo's ruleset leaves out `lume-*/*` task branches; it leaves out `canja-*/*` too. Rulesets are compared before and after.
-- Whether Cloudflare Pages keeps building a renamed repo isn't documented. LUME-400 makes new Pages projects either way.
+- The code repos' ruleset leaves out `lume-*/*` task branches; it leaves out `canja-*/*` too. lume-brand's covers only `main` and stays as it is. Rulesets are compared before and after.
+- Whether Cloudflare Pages keeps building a renamed repo isn't documented. LUME-435 makes new Pages projects either way.
+
+From the rename until chore/canja-names lands, no other integration branch merges or releases in any code repo: images are named after the repo, and production still looks for the old names.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 The ten repos are canja-*, and an old link opens the renamed repo
-- [ ] #2 In every code repo a canja-<n>/ branch can be pushed to directly, and main and integration branches still can't
+- [ ] #2 Where a ruleset leaves out lume-<n>/ branches it leaves out canja-<n>/ ones too, and otherwise each repo's rules are as before
 - [ ] #3 The repos' secrets, required checks and settings are as before
 <!-- AC:END -->
 

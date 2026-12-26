@@ -4,10 +4,13 @@ title: 'canja-cli: the repo uses the new names'
 status: To Do
 assignee: []
 created_date: '2026-12-26T18:52:38Z'
+updated_date: '2026-12-26T20:20:08Z'
+field_updated_at:
+  content: '2026-12-26T20:20:08.792Z'
 labels:
   - lume-cli
 dependencies:
-  - LUME-397
+  - LUME-398
   - LUME-399
 type: chore
 ordinal: 327000
@@ -20,6 +23,8 @@ workflow_history:
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 The repo is now `canja-cli` (LUME-396) and tasks are `CANJA-<n>` (LUME-397). Its commit rule, pull request template, Renovate prefix, workflows (task status, the bot's secrets, the patterns that tell a task branch), scripts, `CLAUDE.md`, README and docs follow. Names in its own code and its packages change later, in chore/canja-code and the version tasks.
+
+The pull request's first commit, before it opens, holds the new `report-task-status.yml` and commit rule: with the old ones, opening it reports nothing and its title is refused. If `main` moves first, the branch is rebased and rebuilt with `gh workflow run release.yml --ref chore/canja-names -f branch=chore/canja-names`; without `--ref`, GitHub runs `main`'s old file.
 
 Integration branch: chore/canja-names
 

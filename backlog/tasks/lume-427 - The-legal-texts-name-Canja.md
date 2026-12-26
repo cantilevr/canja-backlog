@@ -4,6 +4,9 @@ title: The legal texts name Canja
 status: To Do
 assignee: []
 created_date: '2026-12-26T18:52:44Z'
+updated_date: '2026-12-26T20:20:13Z'
+field_updated_at:
+  content: '2026-12-26T20:20:13.121Z'
 labels:
   - lume-site
 dependencies:
@@ -22,6 +25,8 @@ workflow_history:
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 The terms, the privacy policy, the data processing agreement and the list of services: the platform's name, its addresses, `privacidade@canja.pt`, the agents' address, and the names of cookies and stored items, which LUME-412, LUME-417 and LUME-418 changed. What they promise doesn't change. Their date does.
+
+Starts once chore/canja-code has landed.
 
 Integration branch: chore/canja-domain
 

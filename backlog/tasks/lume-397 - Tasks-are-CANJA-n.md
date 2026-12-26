@@ -4,6 +4,9 @@ title: Tasks are CANJA-<n>
 status: To Do
 assignee: []
 created_date: '2026-12-26T18:52:35Z'
+updated_date: '2026-12-26T20:20:05Z'
+field_updated_at:
+  content: '2026-12-26T20:20:05.862Z'
 labels:
   - lume-backlog
 dependencies:
@@ -20,7 +23,7 @@ workflow_history:
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Backlog.md reads one prefix only, and has no command to change it. With `CANJA` set and the old files left as they are, it finds none of the old tasks, starts again at CANJA-1 and refuses a dependency on an old task (tried on 2.0.6). So every task changes, keeping its number. Editing the files by hand worked in a clone: 392 tasks opened, and the next one was CANJA-395.
 
-One scripted change to the files, an exception to changing tasks only through the CLI: the prefix in `backlog/config.yml`; task file names and ids; every `LUME-<n>` in tasks, drafts, milestones, the archive and documents; the repo labels; the commit rule. The rest of a finished task's text stays as it was. No other task changes while it runs, and no doc pull request is open.
+One scripted change to the files, an exception to changing tasks only through the CLI: the prefix in `backlog/config.yml`; task file names and ids; every `LUME-<n>` in tasks, drafts, milestones, the archive and documents; the repo labels; the commit rule, with Renovate's prefix in `renovate.json`. The rest of a finished task's text stays as it was. No other task changes while it runs, and no doc pull request is open.
 
 Git history, old pull requests and old branches keep `LUME-`.
 
