@@ -1,9 +1,12 @@
 ---
 id: LUME-390
-title: 'lume-site: take lume-tokens 0.0.x'
+title: 'canja-site: take canja-tokens 0.0.x'
 status: To Do
 assignee: []
 created_date: '2026-12-26T14:56:32Z'
+updated_date: '2026-12-26T18:53:08Z'
+field_updated_at:
+  content: '2026-12-26T18:53:08.659Z'
 labels:
   - lume-site
 dependencies:
@@ -18,13 +21,13 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-New: lume-tokens 0.0.x, from 0.3.0. Its sizes went from px to rem on the way.
+New: canja-tokens 0.0.x, from lume-tokens 0.3.0. Its sizes went from px to rem on the way.
 Goes away: lume-tokens 0.3.0.
 
 Integration branch: chore/commit-hash-versions
 
 Docs to update: none.
-The pull request's own "Docs to update" says none: LUME-393 changes lume-backlog's documents.
+The pull request's own "Docs to update" says none: LUME-393 changes canja-backlog's documents.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

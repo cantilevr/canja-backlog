@@ -1,0 +1,42 @@
+---
+id: LUME-414
+title: Production uses the API's new settings and metrics
+status: To Do
+assignee: []
+created_date: '2026-12-26T18:52:40Z'
+labels:
+  - lume-infra
+dependencies:
+  - LUME-412
+type: chore
+ordinal: 335000
+workflow_history:
+  - at: '2026-12-26T18:52:40Z'
+    status: To Do
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+The other side of LUME-412: the settings in `environments/production/canja-api/values.yaml`; the secrets' names in the encrypted files and the scripts that make them, which are encrypted again with their values unchanged; and the alert rules, whose queries name the metrics (`lume_event_stuck`, `lume_job_*`). A query for a metric that no longer exists doesn't fail, it goes quiet, so each alert is checked against data. The Sentry projects are renamed too, in place: a replaced project loses its issues.
+
+It lands together with LUME-412.
+
+Integration branch: chore/canja-code
+
+Docs to update: canja-infra `docs/README.md` (lume-api's configuration, Alerts, Sentry).
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 The API starts in production with the new settings, and sends email and stores files
+- [ ] #2 Every alert's query returns data after the deploy
+- [ ] #3 The Sentry projects are canja-*, with their earlier issues and alerts
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Acceptance criteria verified
+- [ ] #2 CI green
+- [ ] #3 Docs to update noted, or none needed
+<!-- DOD:END -->

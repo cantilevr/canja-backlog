@@ -4,14 +4,22 @@ title: 'cellar: a seller''s answer counts their published wines'
 status: To Do
 assignee: []
 created_date: '2026-12-26T12:39:52Z'
-updated_date: '2026-12-26T14:56:35Z'
+updated_date: '2026-12-26T18:53:05Z'
 field_updated_at:
-  content: '2026-12-26T14:56:35.175Z'
+  content: '2026-12-26T18:53:05.970Z'
 labels:
   - lume-api
   - cellar
 dependencies:
   - LUME-393
+  - LUME-420
+  - LUME-421
+  - LUME-422
+  - LUME-423
+  - LUME-424
+  - LUME-425
+  - LUME-426
+  - LUME-427
 type: chore
 ordinal: 299000
 workflow_history:
@@ -22,7 +30,7 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-`GET /cellar/sellers/{address}` also answers `wineCount`, the number of wines the seller has published. lume-cellar reads the seller before the wines, so the count tells it whether to ask for the whole catalogue or one filtered page.
+`GET /cellar/sellers/{address}` also answers `wineCount`, the number of wines the seller has published. canja-cellar reads the seller before the wines, so the count tells it whether to ask for the whole catalogue or one filtered page.
 
 `GetSeller` gets it from a new `WineReader.countPublished(account)`, which calls the existing `WineRepository.count(account, WineQuery(status = PUBLISHED))`. No new SQL.
 
@@ -63,11 +71,11 @@ sequenceDiagram
   UC-->>UC: SellerView, with wineCount
 ```
 
-Starts once `chore/commit-hash-versions` has landed (LUME-393 merges just before it does).
+Starts once `chore/canja-domain` has landed.
 
 Integration branch: chore/browser-filtering
 
-Docs to update: lume-api's cellar `use-cases/get-seller.md`, `application.md` and `web.md`.
+Docs to update: canja-api's cellar `use-cases/get-seller.md`, `application.md` and `web.md`.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

@@ -1,0 +1,41 @@
+---
+id: LUME-401
+title: 'canja-api: the repo uses the new names'
+status: To Do
+assignee: []
+created_date: '2026-12-26T18:52:36Z'
+labels:
+  - lume-api
+dependencies:
+  - LUME-400
+type: chore
+ordinal: 322000
+workflow_history:
+  - at: '2026-12-26T18:52:36Z'
+    status: To Do
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+The repo is now `canja-api` (LUME-396) and tasks are `CANJA-<n>` (LUME-397). Its commit rule, pull request template, Renovate prefix, workflows (task status, the bot's secrets, the patterns that tell a task branch), scripts, `CLAUDE.md`, README and docs follow. Its release records the version under `environments/production/canja-api`, which LUME-400 creates on the integration branch, so that merges first. Names in its own code and its packages change later, in chore/canja-code and the version tasks.
+
+Integration branch: chore/canja-names
+
+Docs to update: canja-api `README.md` and `docs/`, where they name a repo or a task id.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 A CANJA- pull request passes its checks and moves its task, and a LUME- title is refused
+- [ ] #2 Its workflows, scripts, README and docs name no lume-* repo or LUME_BOT_* secret
+- [ ] #3 A merge publishes ghcr.io/cantilevr/canja-api and records its version in canja-infra
+- [ ] #4 Console's and Cellar's end-to-end tests can pull the new image
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Acceptance criteria verified
+- [ ] #2 CI green
+- [ ] #3 Docs to update noted, or none needed
+<!-- DOD:END -->

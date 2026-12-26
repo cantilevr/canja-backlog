@@ -1,9 +1,12 @@
 ---
 id: LUME-392
-title: 'lume-infra: deploys link to their commit'
+title: 'canja-infra: deploys link to their commit'
 status: To Do
 assignee: []
 created_date: '2026-12-26T14:56:33Z'
+updated_date: '2026-12-26T18:53:09Z'
+field_updated_at:
+  content: '2026-12-26T18:53:09.010Z'
 labels:
   - lume-infra
 dependencies:
@@ -26,13 +29,13 @@ Checked before merging with `argocd admin notifications` on the rendered configu
 
 Integration branch: chore/commit-hash-versions
 
-Docs to update: lume-infra `docs/README.md` (Deploys in GitHub, and where it says version for a deployable).
-The pull request's own "Docs to update" says none: LUME-393 changes lume-backlog's documents.
+Docs to update: canja-infra `docs/README.md` (Deploys in GitHub, and where it says version for a deployable).
+The pull request's own "Docs to update" says none: LUME-393 changes canja-backlog's documents.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 lume-api's and lume-cellar's production deployments in GitHub are on the commit deployed and link to it
+- [ ] #1 canja-api's and canja-cellar's production deployments in GitHub are on the commit deployed and link to it
 - [ ] #2 A sync that fails, or a pod that never gets ready, still shows as failed on its commit
 <!-- AC:END -->
 

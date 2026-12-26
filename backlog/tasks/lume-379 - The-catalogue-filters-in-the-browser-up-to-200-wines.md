@@ -4,6 +4,9 @@ title: The catalogue filters in the browser, up to 200 wines
 status: To Do
 assignee: []
 created_date: '2026-12-26T12:39:53Z'
+updated_date: '2026-12-26T18:53:06Z'
+field_updated_at:
+  content: '2026-12-26T18:53:06.148Z'
 labels:
   - lume-cellar
 dependencies:
@@ -31,7 +34,7 @@ Measured on a prototype with 200 wines, emulated slow 4G and a 4x slower CPU: a 
 
 Integration branch: chore/browser-filtering
 
-Docs to update: lume-cellar's `pages/catalogue.md`, `patterns/rendering.md`, `patterns/layout.md` and `patterns/testing.md`.
+Docs to update: canja-cellar's `pages/catalogue.md`, `patterns/rendering.md`, `patterns/layout.md` and `patterns/testing.md`.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

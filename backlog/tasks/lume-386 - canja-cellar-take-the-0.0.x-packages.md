@@ -1,9 +1,12 @@
 ---
 id: LUME-386
-title: 'lume-cellar: take the 0.0.x packages'
+title: 'canja-cellar: take the 0.0.x packages'
 status: To Do
 assignee: []
 created_date: '2026-12-26T14:56:31Z'
+updated_date: '2026-12-26T18:53:07Z'
+field_updated_at:
+  content: '2026-12-26T18:53:07.767Z'
 labels:
   - lume-cellar
 dependencies:
@@ -20,18 +23,18 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-New: api client (from 5.0.0), lume-tokens (0.5.0) and lume-cli (2.0.2) at 0.0.x, with what the client's changes since 5.0.0 ask for.
-Goes away: the old versions.
+New: canja-api-client, canja-tokens and canja-cli at 0.0.x, in place of lume-api-client 5.0.0, lume-tokens 0.5.0 and lume-cli 2.0.2, with what the client's changes since 5.0.0 ask for.
+Goes away: the lume-* packages.
 
 Integration branch: chore/commit-hash-versions
 
 Docs to update: none.
-The pull request's own "Docs to update" says none: LUME-393 changes lume-backlog's documents.
+The pull request's own "Docs to update" says none: LUME-393 changes canja-backlog's documents.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every @cantilevr package it installs is 0.0.x
+- [ ] #1 Every @cantilevr package it installs is a canja-* one, at 0.0.x
 - [ ] #2 The catalogue and a wine's page look and work as before
 <!-- AC:END -->
 
