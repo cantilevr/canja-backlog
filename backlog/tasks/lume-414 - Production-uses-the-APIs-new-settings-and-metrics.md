@@ -4,9 +4,9 @@ title: Production uses the API's new settings and metrics
 status: To Do
 assignee: []
 created_date: '2026-12-26T18:52:40Z'
-updated_date: '2026-12-26T20:20:11Z'
+updated_date: '2026-12-26T20:27:38Z'
 field_updated_at:
-  content: '2026-12-26T20:20:11.155Z'
+  content: '2026-12-26T20:27:38.741Z'
 labels:
   - lume-infra
 dependencies:
@@ -35,7 +35,7 @@ Docs to update: canja-infra `docs/README.md` (lume-api's configuration, Alerts, 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 The API starts with the new settings, sends email and stores files, and Cellar reads its catalogues from it
-- [ ] #2 Every alert's query returns data after the deploy
+- [ ] #2 Every metric and label an alert's query reads has data after the deploy, apart from failed job runs, which exist only once a job has failed
 - [ ] #3 The Sentry projects are canja-*, with their earlier issues and alerts
 <!-- AC:END -->
 

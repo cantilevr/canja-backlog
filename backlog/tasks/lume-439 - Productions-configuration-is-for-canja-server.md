@@ -4,12 +4,15 @@ title: Production's configuration is for canja-server
 status: To Do
 assignee: []
 created_date: '2026-12-26T20:20:04Z'
+updated_date: '2026-12-26T20:27:39Z'
+field_updated_at:
+  content: '2026-12-26T20:27:39.805Z'
 labels:
   - lume-infra
 dependencies:
-  - LUME-438
   - LUME-429
   - LUME-430
+  - LUME-431
 type: chore
 ordinal: 360000
 workflow_history:
@@ -20,7 +23,9 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The move's second landing. **It merges only after LUME-438 has landed and the old server is off with its Argo CD controller stopped (LUME-432):** the old Argo CD follows the same `main`, and would delete the live database when it sees the new names.
+The move's second landing. **It merges only after LUME-438 has landed and the old server is off with its Argo CD controller stopped (LUME-432):** the old Argo CD follows the same `main`, and would start everything under the new names there too, with an empty database.
+
+It is written, reviewed and its secrets encrypted before LUME-438 lands, stacked on LUME-438's branch; its plan is read again once LUME-438 has landed.
 
 The Kubernetes provider points to canja-server. The namespace, charts, Argo CD applications, services, the database cluster `canja-db`, the database `canja` and its roles `canja_app` and `canja_owner` take their names, and with them everything that names them: the secrets made by Terraform and by `bootstrap/`, `ghcr-pull`, Cellar's `CANJA_API_URL`, the network policy, the tunnel's service addresses, and the alert queries that filter on the namespace or a container. A rule with no data counts as fine, so a missed one is never noticed.
 

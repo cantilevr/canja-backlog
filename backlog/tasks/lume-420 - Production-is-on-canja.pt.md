@@ -4,9 +4,9 @@ title: Production is on canja.pt
 status: To Do
 assignee: []
 created_date: '2026-12-26T18:52:42Z'
-updated_date: '2026-12-26T20:20:12Z'
+updated_date: '2026-12-26T20:27:38Z'
 field_updated_at:
-  content: '2026-12-26T20:20:12.054Z'
+  content: '2026-12-26T20:27:38.868Z'
 labels:
   - lume-infra
 dependencies:
@@ -27,7 +27,7 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The whole zone moves: `canja.pt` and `www`, `console`, `api`, `files` and `argocd`, and catalogues at `garrafeira.canja.pt` in place of `cellar`. With it go the rate limits, the cache and redirect rules, bot settings, email records, `privacidade@`, the storage bucket's allowed origin, the uptime checks, and the API's addresses, cookie domain and sender, `Canja <no-reply@canja.pt>`. The records LUME-419 added by hand are imported.
+The whole zone moves: `canja.pt` and `www`, `console`, `api`, `files` and `argocd`, and catalogues at `garrafeira.canja.pt` in place of `cellar`. With it go the rate limits, the cache and redirect rules, bot settings, email records, `privacidade@`, the storage bucket's allowed origin, the uptime checks, and the API's addresses, cookie domain and sender, `Canja <no-reply@canja.pt>`. The records LUME-419 added by hand are imported under new resource names, since Terraform ignores an import for a name already in its state; the plan must show them as imported.
 
 Nothing redirects from `lumeserve.com`, which stops being served: only the user has links to it. It merges last and lands with the rest of chore/canja-domain, since the apps have addresses in their code; a short interruption is expected. Landing moves this repo last, so Console is built before its addresses change in Terraform, and a changed build setting starts no build: once the apply has succeeded, Console's production build is run again.
 

@@ -4,10 +4,16 @@ title: New Pages projects build Console and the site
 status: To Do
 assignee: []
 created_date: '2026-12-26T20:20:02Z'
+updated_date: '2026-12-26T20:27:39Z'
+field_updated_at:
+  content: '2026-12-26T20:27:39.336Z'
 labels:
   - lume-infra
 dependencies:
   - LUME-434
+  - LUME-400
+  - LUME-401
+  - LUME-402
   - LUME-403
   - LUME-404
 type: chore
@@ -21,6 +27,8 @@ workflow_history:
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 A Pages project's `pages.dev` address can't be changed, and whether a project keeps building a renamed repo isn't documented. So `canja-console` and `canja-site` are made beside `lume-console` and `lume-site`, as new resources: changing the name in place would replace the project that serves production.
+
+Starts once chore/canja-names has landed with LUME-400 to LUME-408 and LUME-434: landing earlier would send production to images not yet published.
 
 No domain moves here. A new project may not build until the next push, so this lands on its own and each project's production build is seen before LUME-436 starts. While both build a repo, their checks share a name, and `record-deployment.sh` may record either; that ends with LUME-436.
 

@@ -4,6 +4,9 @@ title: Console and the site move to the new Pages projects
 status: To Do
 assignee: []
 created_date: '2026-12-26T20:20:03Z'
+updated_date: '2026-12-26T20:27:40Z'
+field_updated_at:
+  content: '2026-12-26T20:27:40.399Z'
 labels:
   - lume-infra
 dependencies:
@@ -18,7 +21,7 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The domains leave `lume-console` and `lume-site` and join `canja-console` and `canja-site`, and the old projects are deleted. Cloudflare may refuse a domain that is still attached elsewhere, so the order in the apply matters, and a short interruption is fine. Starts once LUME-435 has landed and both new projects have built.
+The domains leave `lume-console` and `lume-site` and join `canja-console` and `canja-site`, and the old projects are deleted. Cloudflare may refuse a domain that is still attached elsewhere, so the order in the apply matters, and a short interruption is fine. Cloudflare has been known to refuse to delete a project with many deployments, and `lume-console` has many: if it does, its deployments are deleted first. Starts once LUME-435 has landed and both new projects have built.
 
 Its criteria are seen in production after the landing. Before the merge, the Terraform plan and the rendered charts are read for them.
 

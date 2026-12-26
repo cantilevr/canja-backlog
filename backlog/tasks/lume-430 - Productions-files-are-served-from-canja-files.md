@@ -4,9 +4,9 @@ title: Production's files are served from canja-files
 status: To Do
 assignee: []
 created_date: '2026-12-26T18:52:45Z'
-updated_date: '2026-12-26T20:20:37Z'
+updated_date: '2026-12-26T20:27:38Z'
 field_updated_at:
-  content: '2026-12-26T20:20:37.082Z'
+  content: '2026-12-26T20:27:38.994Z'
 labels:
   - lume-infra
 dependencies:
@@ -21,7 +21,7 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-`files.canja.pt` and the API switch from `lume-files` to `canja-files`, whose copy LUME-443 made. Photos fail to load while the domain moves. What was uploaded since the copy is then copied too. `lume-files` stays until LUME-433.
+`files.canja.pt` and the API switch from `lume-files` to `canja-files`, whose copy LUME-443 made. Photos fail to load while the domain moves. The API reads its keys only when it starts, and may start before Terraform has written the new ones, so once the apply has succeeded the user restarts its pod. What was uploaded since the first copy is then copied too. `lume-files` stays until LUME-433.
 
 Starts once the files are copied (LUME-443). Its criteria are seen in production after the landing. Before the merge, the Terraform plan is read for them.
 
