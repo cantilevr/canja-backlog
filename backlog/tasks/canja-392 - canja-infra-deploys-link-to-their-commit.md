@@ -1,12 +1,13 @@
 ---
 id: CANJA-392
 title: 'canja-infra: deploys link to their commit'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T14:56:33Z'
-updated_date: '2026-12-26T18:53:09Z'
+updated_date: '2026-12-27T21:55:19Z'
 field_updated_at:
-  content: '2026-12-26T18:53:09.010Z'
+  content: '2026-12-27T21:55:19.569Z'
+  status: '2026-12-27T21:55:19.569Z'
 labels:
   - canja-infra
 dependencies:
@@ -17,6 +18,9 @@ ordinal: 313000
 workflow_history:
   - at: '2026-12-26T14:56:34Z'
     status: To Do
+  - at: '2026-12-27T21:55:19Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -45,3 +49,11 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `environments/production/argo-cd/values.yaml`: the notification's `revisionPath` is the image's tag as it is, the commit, and `environmentURL` is that commit's page, in place of `v<version>` and its release.
+- `docs/README.md` and `README.md` say commit or image where they said version for a deployable.
+- Checked with Argo CD 3.6.3's own `argocd admin notifications` on the rendered configuration, with images tagged by a SHA, against a stand-in for GitHub's API.
+<!-- SECTION:PLAN:END -->
