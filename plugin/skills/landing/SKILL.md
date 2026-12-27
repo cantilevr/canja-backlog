@@ -36,24 +36,19 @@ already has the branch, so running it again is safe. If a repo's `main` and inte
 diverged, it stops and names the repo: tell the user, since the branch needs rebasing first (doc-6,
 Tasks with no milestone). If a move is refused, its summary gives GitHub's reason; tell the user.
 
-It also refuses, in a dry run too, a branch whose head is not released in a repo with a release
-workflow: its summary marks each such repo `refuse` and names them. This happens after a rebase, when
-the latest release was built from the code before it (doc-6, Tasks with no milestone). Rebuild the
-branch in each repo it names, wait for each run to finish, and land again:
+It also refuses, in a dry run too, a branch whose head is not released in a repo that releases:
+`canja-api`, `canja-cellar`, `canja-tokens` or `canja-cli` (doc-6, Tasks with no milestone). Its summary
+marks each such repo `refuse` and names them. This happens after a rebase, which gives the branch a new
+head. Rebuild the branch in each repo it names, wait for each run to finish, and land again:
 
 ```sh
 gh workflow run release.yml -R cantilevr/<repo> -f branch=<integration branch>
 ```
 
-- `canja-tokens` also needs `-f bump=patch|minor|major`, which it requires: the label its changes since
-  its latest release would carry (doc-6, canja-tokens labels). Ask the user which.
-- In `canja-api` and `canja-cli`, a run that computes a major version is refused unless `-f major=true`
-  confirms it. Show the user its log, and run it again with that only once they agree.
-
 Then, for a milestone, when some repo had its branch and `deliver` is on, it marks the deliverable
 Delivered, with the date, in its release document, as a commit to `canja-backlog`'s `main`.
 
-It does not yet promote staging's versions to production (until staging exists, `main` is production).
+It does not yet promote staging's images to production (until staging exists, `main` is production).
 
 ## 3. The designs
 

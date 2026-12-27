@@ -116,8 +116,8 @@ what is labelled `console` or `canja-console`. A feature belongs to a milestone;
 and then, in a code repo, name an integration branch of their own. Anything not yet decided is a draft.
 `scripts/check-tasks.sh` checks these rules on every commit and in CI.
 
-What changed, task by task, is in Backlog's milestones and tasks and in the `CANJA-<n>` commits between
-two release tags; there is no changelog file. Tasks were `LUME-<n>` until December 2026, and each kept its
+What changed, task by task, is in Backlog's milestones and tasks and in each repo's `CANJA-<n>`
+commits; there is no changelog file. Tasks were `LUME-<n>` until December 2026, and each kept its
 number: `LUME-<n>` in an older commit or pull request is `CANJA-<n>`, and `LUME-0`, like `CANJA-0`, is work
 with no task.
 

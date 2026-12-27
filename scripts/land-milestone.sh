@@ -2,8 +2,8 @@
 # Fast-forwards the main of every canja-* repo with the integration branch, except this one,
 # to that branch: a milestone's, or a task's own (doc-6, Land and promote; Tasks with no milestone).
 # Every repo is checked before any moves, and nothing moves while a doc pull request is open here
-# (doc-6, Doc updates), or while the branch's head in a repo with a release workflow is not released
-# (doc-6, Rebuilds).
+# (doc-6, Doc updates), or while the branch's head is not released in a repo that releases (doc-6,
+# Tasks with no milestone).
 # Usage: land-milestone.sh milestone "<Release>: <Deliverable>" true|false
 #        land-milestone.sh branch <type>/<what-it-does> true|false
 # Needs OWNER, GITHUB_REPOSITORY for this repo, and GH_TOKEN for a token that may push to each main.
@@ -39,27 +39,24 @@ stop() {
 
 short() { echo "${1:0:7}"; }
 
-has_release_workflow() {
-  local error
-  error=$(gh api "repos/$owner/$1/contents/.github/workflows/release.yml?ref=$2" --silent 2>&1) && return 0
-  [[ $error == *"HTTP 404"* ]] && return 1
-  stop "$1: could not read its release workflow: $error"
-}
-
-# Released when a v* tag is on the head, or when every commit back to the nearest tagged ancestor is the
-# merge commit of a pull request labelled no-release; a rebased commit belongs to no pull request.
+# Only the repos that release have something to check: an image's tag is the commit it was built from, and
+# canja-infra records it; a package's version is tagged on its commit.
 released() {
-  local repo=$1 head=$2 tagged commits sha no_release failed
+  local repo=$1 head=$2 infra=$owner/canja-infra failed ref values image tagged
   failed="$repo: a GitHub API call failed; the log has its error"
-  tagged=$(gh api --paginate "repos/$owner/$repo/tags" -q '.[] | select(.name | startswith("v")) | .commit.sha') || stop "$failed"
-  commits=$(gh api "repos/$owner/$repo/commits?sha=$head&per_page=100" -q '.[].sha') || stop "$failed"
-  for sha in $commits; do
-    grep -qx "$sha" <<<"$tagged" && return 0
-    no_release=$(gh api "repos/$owner/$repo/commits/$sha/pulls" \
-      -q ".[] | select(.merge_commit_sha == \"$sha\" and .merged_at != null and any(.labels[]; .name == \"no-release\")) | .number") || stop "$failed"
-    [[ -n $no_release ]] || return 1
-  done
-  return 1
+  case $repo in
+    canja-api | canja-cellar)
+      ref=$(gh api "repos/$infra/git/matching-refs/heads/$branch" -q ".[] | select(.ref == \"refs/heads/$branch\") | .ref") || stop "$failed"
+      values=$(gh api -H "Accept: application/vnd.github.raw+json" \
+        "repos/$infra/contents/environments/production/$repo/values.yaml?ref=${ref:-main}") || stop "$failed"
+      image=$(yq .image.tag <<<"$values") || stop "$repo: could not read its image's tag in canja-infra"
+      [[ $image == "$head" ]]
+      ;;
+    canja-tokens | canja-cli)
+      tagged=$(gh api --paginate "repos/$owner/$repo/tags" -q '.[] | select(.name | startswith("v0.0.")) | .commit.sha') || stop "$failed"
+      grep -qx "$head" <<<"$tagged"
+      ;;
+  esac
 }
 
 trap 'echo; echo "**Stopped:** a GitHub API call failed; the log has its error"' ERR
@@ -112,8 +109,8 @@ for repo in $repos; do
     identical | behind) echo "| $repo | $(short "$from") | skip: main already has \`$branch\` |" ;;
     ahead)
       (( ahead == 1 )) && commits="1 commit" || commits="$ahead commits"
-      if has_release_workflow "$repo" "$to" && ! released "$repo" "$to"; then
-        echo "| $repo | $(short "$from") → $(short "$to") | refuse: $(short "$to") has no release |"
+      if ! released "$repo" "$to"; then
+        echo "| $repo | $(short "$from") → $(short "$to") | refuse: $(short "$to") is not released |"
         unreleased+=("$repo")
         continue
       fi
@@ -132,7 +129,7 @@ if (( ${#unreleased[@]} > 0 )); then
   names=$(printf '%s, ' "${unreleased[@]}")
   names=${names%, }
   echo
-  echo "\`$branch\`'s head has no release in $names; rebuild it there with the release workflow (doc-6, Rebuilds), then land again."
+  echo "\`$branch\`'s head is not released in $names; rebuild it there with the release workflow (doc-6, Rebuilds), then land again."
   stop "\`$branch\` is not released in $names"
 fi
 

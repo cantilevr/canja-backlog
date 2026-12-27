@@ -2,7 +2,7 @@
 id: doc-10
 title: canja-cli
 created_date: '2026-11-20T13:32:00Z'
-updated_date: '2026-12-27T03:12:42Z'
+updated_date: '2026-12-27T22:01:58Z'
 type: specification
 ---
 Canja's internal command-line tool. You use it to invite customers and turn products on. It runs on your
@@ -32,7 +32,7 @@ default.
 
 ## Install
 
-Installed globally from GitHub Packages: `npm i -g @cantilevr/lume-cli`. Your machine needs a one-time
+Installed globally from GitHub Packages: `npm i -g @cantilevr/canja-cli`. Your machine needs a one-time
 `.npmrc` entry with a GitHub token.
 
 ## Output

@@ -2,7 +2,7 @@
 id: doc-6
 title: Development lifecycle
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-27T14:51:32Z'
+updated_date: '2026-12-27T22:02:42Z'
 type: guide
 ---
 How work goes from a task to production, across every repo.
@@ -18,7 +18,7 @@ ready.
 ```mermaid
 flowchart LR
   task[Task branch<br/>canja-12/add-wines] -->|squash| int[Integration branch<br/>cellar/catalogue]
-  int -->|version, build| staging[Staging]
+  int -->|release| staging[Staging]
   staging -->|land milestone| main[main in every repo]
   main -->|promote| prod[Production]
 ```
@@ -28,16 +28,16 @@ flowchart LR
 2. **Implement.** Every repo the milestone touches gets an integration branch from `main`, named after
    the milestone (`cellar/catalogue`). Each task is a branch from it (`canja-12/add-wines`) and a
    pull request back into it. CI must pass, and the pull request is squashed: one commit per task.
-3. **Version.** Each task merge versions and builds the repo it changed (see Versions). Packages are
-   published. A deployable's version is committed to `environments/staging/` in `canja-infra`, and Argo
-   CD deploys it to staging. Console's staging is the Cloudflare Pages preview of its
-   integration branch, served at `console.staging.lumeserve.com` so the session cookie reaches
+3. **Release.** Each task merge releases the repo it changed (see Versions). Packages are published. A
+   deployable's image is tagged with its commit, the tag is committed to `environments/staging/` in
+   `canja-infra`, and Argo CD deploys it to staging. Console's staging is the Cloudflare Pages preview
+   of its integration branch, served at `console.staging.lumeserve.com` so the session cookie reaches
    `api.staging.lumeserve.com`.
 4. **Review on staging.** Staging is always `main` plus one integration branch and nothing else: the
    running milestone's, or a task's own while it is reviewed (see Tasks with no milestone). What is on it
    is tried as it will reach production.
 5. **Land and promote.** The "land milestone" workflow fast-forwards every repo's `main` to its
-   integration branch, then copies staging's versions into `environments/production/`. Argo CD deploys them.
+   integration branch, then copies staging's image tags into `environments/production/`. Argo CD deploys them.
    It refuses a branch whose head is not released (see Tasks with no milestone). For a milestone, it
    marks the deliverable Delivered, with the date, in its release document, unless it is told not to
    (`deliver` off), as for a milestone still running (see Until staging exists).
@@ -52,19 +52,24 @@ A code repo's task with no milestone (a chore, bug, docs or spike task) gets an 
 its own from `main`, named after its type and what it does (`chore/renovate-own-packages`); the task's
 description names it (`Integration branch: chore/renovate-own-packages`). Tasks that belong together
 share it in every repo they touch, as a milestone's tasks share theirs. It goes through the same steps
-as a milestone: each task is a branch from it and a pull request back into it, each merge versions and
-builds, and the "land milestone" workflow, given the branch, fast-forwards `main` to it.
+as a milestone: each task is a branch from it and a pull request back into it, each merge releases, and
+the "land milestone" workflow, given the branch, fast-forwards `main` to it.
 
 While it is reviewed, staging runs `main` plus that branch only, and the running milestone comes off
-staging. Once it lands, the running milestone rebases onto the new `main`, its versions are rebuilt, and
+staging. Once it lands, the running milestone rebases onto the new `main`, is rebuilt, and
 staging deploys it again. Either kind of integration branch rebases onto `main` before it lands whenever
 `main` has moved under it.
 
-A rebase leaves the branch's latest release built from the code before it. Its versions are rebuilt by
-running, by hand, the release workflow of each repo it rebased in (see Versions, Rebuilds). The "land
-milestone" workflow refuses, naming each repo, a branch whose head is not released in a repo with a
-release workflow: the head carries no `v*` tag, and not every commit back to its nearest tagged ancestor
-merged with the `no-release` label.
+A rebase gives the branch a new head, not released yet. It is released by running, by hand, the release
+workflow of each repo it rebased in (see Rebuilds). In each repo whose `main` would move, the "land
+milestone" workflow checks that the branch's head is released, and refuses the branch, naming each repo
+where it isn't:
+
+| Repo | The head is released when |
+|---|---|
+| `canja-api`, `canja-cellar` | `canja-infra`'s branch of the same name, or its `main` if there is none, records the head's full SHA as the image's tag, in `environments/production/<repo>/values.yaml` |
+| `canja-tokens`, `canja-cli` | It has a `v0.0.*` tag |
+| Every other repo | Nothing to check |
 
 ## Task status
 
@@ -125,8 +130,8 @@ a `CANJA-0` commit agreed with the user.
 ## While lume becomes Canja
 
 Not renamed yet, so the documents still give the old name: the addresses on `lumeserve.com`, the
-`@cantilevr/lume-*` packages, the `lume` command, the API's and the apps' settings, cookies, metrics and
-storage names, and everything named in the cluster and the infrastructure's accounts.
+`lume` command, the API's and the apps' settings, cookies, metrics and storage names, and everything
+named in the cluster and the infrastructure's accounts.
 
 ## Doc updates
 
@@ -173,76 +178,45 @@ session with the user.
 
 ## Versions
 
-Every repo uses semantic versions kept in git tags, computed by CI when a task merges into the
-integration branch, or when an integration branch is rebuilt (below). Nothing is written back into the
-repo. `canja-site` and `canja-console` also release when a pull request merges into `main`, not only into
-an integration branch, so every version that reaches production has a release.
+What is deployed is named by its commit; what is published as a package has a number. CI sets both, and
+nothing is written back into the repo.
 
-| Repo | How the bump is decided |
-|---|---|
-| `canja-api` | oasdiff: a breaking contract change is major, additions are minor, anything else is a patch |
-| `lume-api-client`, `lume-api-admin-client` | Take `canja-api`'s version. Each is compared with its own latest published version, and published when a major or minor bump changes its part of the spec, when its own code changes (the mutator, the generator, the build), or when GitHub Packages has none yet |
-| `canja-console`, `canja-cellar`, `canja-site` | A patch on every merge |
-| `canja-cli` | The larger of two bumps, and at least a patch: the admin client's, when the pull request upgrades it (its `--json` output is the API's responses), and the command manifest's (a command or flag removed, renamed or made required is major; one added is minor). Both are compared with the release on the branch's own history (the nearest `v*` tag reachable from the commit being released), not the latest release, falling back to the latest with none reachable; the version number is still one bump above the repo's latest release |
-| `canja-tokens` | A label on the pull request, required by CI (see below) |
+| Repo | Named by | When |
+|---|---|---|
+| `canja-api`, `canja-cellar` | The commit's full SHA, as the image's tag | A merge into an integration branch |
+| `canja-console`, `canja-site` | The commit's full SHA; Cloudflare Pages builds it | Every push |
+| `canja-tokens`, `canja-cli` | The next number, tagged `v<version>` | A merge into an integration branch |
+| `canja-api-client`, `canja-api-admin-client` | Each its own next number, tagged `api-client-v<version>` or `admin-client-v<version>` | A merge into an integration branch, when its spec file or its code changed since its newest tag |
 
-Each release stores the files its next release is compared with (`openapi.json` and
-`openapi-admin.json` for `canja-api`, one per client; the manifest for `canja-cli`) as assets on its GitHub
-release, and CI shows the computed version on the pull request before it merges. Tags and releases are
-`v<version>` (`v0.1.0`); images are tagged with the version and the commit SHA, and deploys carry both.
-
-### First versions
-
-A repo's first version is 0.1.0. With no earlier release there is nothing to compare, so the first
-release only stores the file the next one is compared with. A client's first version is `canja-api`'s
-version at the merge that first publishes it.
+- Numbers go 0.0.1, 0.0.2, 0.0.3: one more than the package's highest on GitHub Packages. A number says
+  which is newer, never whether a change breaks: the app's checks say that when it upgrades.
+- A run releases only when its commit is still the head of its integration branch. When two merges come
+  close together, the second's release holds both.
+- `canja-api`'s newest image is also tagged `latest`, which the apps' end-to-end tests run.
+- Removing a token takes two steps: deprecate it, then remove it once no app uses it.
 
 ### Rebuilds
 
 A rebuild is a repo's release workflow run by hand on an integration branch. It releases the branch's
-head as a merge releases its merge commit, with the bump computed the same way against the repo's
-latest release.
+head as a merge releases its merge commit. `canja-console` and `canja-site` have none, as Cloudflare Pages
+builds every commit pushed.
 
-| Repo | What differs from a merge |
-|---|---|
-| `canja-api` | A computed major is refused unless the run's `major` input confirms it. The clients are published by the same rules, and the version is recorded on canja-infra's branch of the same name, under the task of the head commit's subject |
-| `canja-console`, `canja-cellar`, `canja-site` | Nothing: a patch, as on every merge |
-| `canja-cli` | The admin client's bump compares the branch's admin client with the release on the branch's own history (the nearest `v*` tag reachable from the head, falling back to the latest release with none reachable), as there is no pull request; the manifest's bump compares the same way. A computed major is refused unless the run's `major` input confirms it |
-| `canja-tokens` | The run's required `bump` input (`patch`, `minor` or `major`) takes the place of the label |
-
-- Its release note reads `Rebuild of <branch> at <short sha> (<bump>)`.
 - It takes only an existing integration branch: never `main`, `refs/...`, a task branch
   (`canja-<n>/...`), a Renovate branch (`renovate/...`), a tag or a SHA.
-- It refuses a head that is already released, one that carries a `v*` tag.
-
-### canja-tokens labels
-
-The public surface is every token: its name, its value, and the CSS variable and TypeScript name it's
-published under.
-
-| Label | When |
-|---|---|
-| `major` | A token is removed or renamed |
-| `minor` | A token is added, or a value is changed on purpose |
-| `patch` | A wrong value is fixed |
-| `no-release` | Nothing published changes: CI, repo docs |
-
-- When in doubt, take the larger label. An unneeded major costs an upgrade pull request; a breaking
-  change shipped as minor breaks an app.
-- Deprecate first: a `minor` deprecates, the apps move off it, a `major` removes it.
+- A head already released is not released again: the run says so and succeeds.
 
 ## Using another repo's change within a milestone
 
-A task that needs a version published earlier in the same milestone installs it itself; Renovate only
-watches `main`. Versions are public from the moment their task merges. If review later changes that
-code, the fix is the next version; nothing is withdrawn.
+A task that needs a package published earlier in the same milestone installs its number itself; Renovate
+only watches `main`. A number is public from the moment its task merges. If review later changes that
+code, the fix is the next number; nothing is withdrawn.
 
 ## Until staging exists
 
 Production is `main`, in every repo: Argo CD follows `canja-infra`'s `main`, Console's Cloudflare Pages
 production branch is `canja-console`'s `main`, and Terraform applies only from `canja-infra`'s `main`.
 
-- A task merge commits its deployable's version to `environments/production/` on `canja-infra`'s
+- A task merge commits its image's tag to `environments/production/` on `canja-infra`'s
   integration branch. It reaches production when that branch reaches `main`.
 - While a milestone runs, you fast-forward each repo's `main` to its integration branch whenever enough
   of the milestone is worth seeing in production: the "land milestone" workflow with `deliver` off, which
