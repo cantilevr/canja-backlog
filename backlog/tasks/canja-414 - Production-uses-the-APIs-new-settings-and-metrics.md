@@ -1,13 +1,13 @@
 ---
 id: CANJA-414
 title: Production uses the API's new settings and metrics
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:40Z'
-updated_date: '2026-12-27T23:31:20Z'
+updated_date: '2026-12-27T23:33:09Z'
 field_updated_at:
-  status: '2026-12-27T23:31:20.807Z'
-  content: '2026-12-27T23:31:20.807Z'
+  status: '2026-12-27T23:33:09.989Z'
+  content: '2026-12-27T23:33:09.989Z'
 labels:
   - canja-infra
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-27T23:31:20Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T23:33:09Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -41,16 +45,16 @@ Docs to update: canja-infra `docs/README.md` (lume-api's configuration, Alerts, 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The API starts with the new settings, sends email and stores files, and Cellar reads its catalogues from it
-- [ ] #2 Every metric and label an alert's query reads has data after the deploy, apart from failed job runs, which exist only once a job has failed
-- [ ] #3 The Sentry projects are canja-*, with their earlier issues and alerts
+- [x] #1 The API starts with the new settings, sends email and stores files, and Cellar reads its catalogues from it
+- [x] #2 Every metric and label an alert's query reads has data after the deploy, apart from failed job runs, which exist only once a job has failed
+- [x] #3 The Sentry projects are canja-*, with their earlier issues and alerts
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -74,3 +78,9 @@ Docs to update: canja-infra `docs/README.md` (lume-api's configuration, Alerts, 
 - `chore/canja-code` lands only once CANJA-418 has merged and its image is recorded here: until then Cellar reads `LUME_API_URL`, which this removes.
 - The user renamed the two variables in `secrets.sops.yaml` and compared the decrypted file with the one before: only the names changed.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-infra/pull/66
+<!-- SECTION:FINAL_SUMMARY:END -->
