@@ -1,12 +1,13 @@
 ---
 id: CANJA-382
 title: 'canja-api: images are named by their commit'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T14:56:30Z'
-updated_date: '2026-12-26T18:53:07Z'
+updated_date: '2026-12-27T15:53:26Z'
 field_updated_at:
-  content: '2026-12-26T18:53:07.053Z'
+  content: '2026-12-27T15:53:26.935Z'
+  status: '2026-12-27T15:53:26.935Z'
 labels:
   - canja-api
 dependencies:
@@ -16,6 +17,9 @@ ordinal: 303000
 workflow_history:
   - at: '2026-12-26T14:56:30Z'
     status: To Do
+  - at: '2026-12-27T15:53:26Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -50,3 +54,14 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `release.yml`: a merge into an integration branch, or a run by hand with only the branch, builds the image and pushes it under the commit's full SHA only. An image already there under the commit isn't built again. Only a "not found" answer counts as missing.
+- Then, only if the commit is still its integration branch's head, `latest` is pointed at that image (`docker buildx imagetools create`), and the SHA is recorded, quoted, in canja-infra's branch of the same name. Each is checked just before, by one script that the clients' job uses too. Otherwise the run says so and succeeds.
+- `version.yml`, `scripts/version.sh`, `.github/actions/version`, `.github/actions/oasdiff` and its Renovate rule, the `major` input, GitHub releases and the image's version label go away.
+- A merge into another task's branch no longer releases anything, as in canja-tokens.
+- `docs/patterns/testing.md`, `docs/patterns/requests.md` and `docs/conventions.md` follow.
+- Just before the merge, `version` comes out of the ruleset's required checks.
+<!-- SECTION:PLAN:END -->
