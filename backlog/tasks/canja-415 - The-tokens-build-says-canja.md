@@ -1,13 +1,13 @@
 ---
 id: CANJA-415
 title: The tokens' build says canja
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:40Z'
-updated_date: '2026-12-27T23:22:49Z'
+updated_date: '2026-12-27T23:23:29Z'
 field_updated_at:
-  status: '2026-12-27T23:22:49.210Z'
-  content: '2026-12-27T23:22:49.210Z'
+  status: '2026-12-27T23:23:29.457Z'
+  content: '2026-12-27T23:23:29.457Z'
 labels:
   - canja-tokens
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-27T23:22:49Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T23:23:29Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -37,15 +41,15 @@ Docs to update: canja-tokens `docs/README.md`, if it names them.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No lume is left in the repo's code
-- [ ] #2 The package's contents are the same as before, apart from its version
+- [x] #1 No lume is left in the repo's code
+- [x] #2 The package's contents are the same as before, apart from its version
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -61,3 +65,9 @@ Pack the package before and after the change and compare the contents.
 <!-- SECTION:NOTES:BEGIN -->
 `docs/README.md` doesn't name the formats, so no doc changes.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-tokens/pull/14
+<!-- SECTION:FINAL_SUMMARY:END -->
