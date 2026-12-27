@@ -1,12 +1,13 @@
 ---
 id: CANJA-402
 title: 'canja-cellar: the repo uses the new names'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:36Z'
-updated_date: '2026-12-26T20:20:06Z'
+updated_date: '2026-12-27T04:01:21Z'
 field_updated_at:
-  content: '2026-12-26T20:20:06.943Z'
+  content: '2026-12-27T04:01:21.124Z'
+  status: '2026-12-27T04:01:21.124Z'
 labels:
   - canja-cellar
 dependencies:
@@ -16,6 +17,9 @@ ordinal: 323000
 workflow_history:
   - at: '2026-12-26T18:52:37Z'
     status: To Do
+  - at: '2026-12-27T04:01:21Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -43,3 +47,14 @@ Docs to update: canja-cellar `README.md` and `docs/`, where they name a repo or 
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. The first commit, before this opens, holds the commit rule and `report-task-status.yml`, so the title passes and the task moves.
+2. `release.yml` records in `canja-infra` with canja-bot's new secrets. `record-version.sh` writes `environments/production/canja-cellar/values.yaml`, under the `CANJA-<n>` of the title. The image takes its name from the repo, so nothing sets it.
+3. `rebuild-target.sh`'s task branches, `renovate.json`'s prefix and `version.yml`'s comment follow.
+4. `CLAUDE.md`, the README and the docs name the repos, the platform and the tasks as they are now.
+5. Unchanged: the packages (CANJA-386), the end-to-end tests' API image (CANJA-385), and the code's own names: the `x-lume-*` headers, `LUME_API_URL`, the Sentry release and the end-to-end project (chore/canja-code); and the chart's name.
+6. Check: `record-version.sh` run against a local copy of canja-infra, commitlint on both prefixes, the workflows' YAML, and a list of every lume left. After the merge: the image and the version recorded.
+<!-- SECTION:PLAN:END -->
