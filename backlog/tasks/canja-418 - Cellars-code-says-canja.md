@@ -1,13 +1,13 @@
 ---
 id: CANJA-418
 title: Cellar's code says canja
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:41Z'
-updated_date: '2026-12-27T23:28:19Z'
+updated_date: '2026-12-27T23:31:54Z'
 field_updated_at:
-  status: '2026-12-27T23:28:19.637Z'
-  content: '2026-12-27T23:28:19.638Z'
+  status: '2026-12-27T23:31:54.681Z'
+  content: '2026-12-27T23:31:54.681Z'
 labels:
   - canja-cellar
 dependencies:
@@ -24,6 +24,10 @@ workflow_history:
   - at: '2026-12-27T23:28:19Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T23:31:54Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -38,16 +42,16 @@ Docs to update: canja-cellar's docs that name them; doc-4.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No code, setting, cookie, header or browser storage name says lume, apart from the tests' database
-- [ ] #2 A cart and a language choice are kept between visits
-- [ ] #3 All tests pass, end-to-end ones included
+- [x] #1 No code, setting, cookie, header or browser storage name says lume, apart from the tests' database
+- [x] #2 A cart and a language choice are kept between visits
+- [x] #3 All tests pass, end-to-end ones included
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -68,3 +72,9 @@ Docs to update: canja-cellar's docs that name them; doc-4.
 - `docs/conventions.md` still says `charts/lume-cellar`: that is the chart's folder in canja-infra today.
 - The site's privacy policy lists `lume_cart` and `lume_lang` until CANJA-427 changes it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-cellar/pull/55
+<!-- SECTION:FINAL_SUMMARY:END -->
