@@ -1,13 +1,13 @@
 ---
 id: CANJA-398
 title: The documents and skills say Canja
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:35Z'
-updated_date: '2026-12-27T03:16:05Z'
+updated_date: '2026-12-27T03:18:57Z'
 field_updated_at:
-  status: '2026-12-27T03:16:05.062Z'
-  content: '2026-12-27T03:16:05.063Z'
+  status: '2026-12-27T03:18:57.835Z'
+  content: '2026-12-27T03:18:57.835Z'
 labels:
   - canja-backlog
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-27T03:16:05Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T03:18:57Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -35,16 +39,16 @@ Docs to update: all of them, in this task's own pull request.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No document, skill or README calls the platform lume or a repo lume-*, except where it tells history or names something not yet renamed
-- [ ] #2 Brand says the code and the repos use Canja, with product names in English
-- [ ] #3 The skills' commands work with the new repo names and today's folders
+- [x] #1 No document, skill or README calls the platform lume or a repo lume-*, except where it tells history or names something not yet renamed
+- [x] #2 Brand says the code and the repos use Canja, with product names in English
+- [x] #3 The skills' commands work with the new repo names and today's folders
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -65,3 +69,9 @@ Docs to update: all of them, in this task's own pull request.
 - Grafana's two alerts are quoted by the name they have today, `lume-cellar unreachable` and `lume-cellar keeps restarting`.
 - The parent `CLAUDE.md`, in no repo, still says lume: it is not part of this pull request.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-backlog/pull/119
+<!-- SECTION:FINAL_SUMMARY:END -->
