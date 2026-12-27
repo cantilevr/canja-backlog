@@ -1,13 +1,13 @@
 ---
 id: CANJA-404
 title: 'canja-site: the repo uses the new names'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:37Z'
-updated_date: '2026-12-27T04:16:29Z'
+updated_date: '2026-12-27T04:19:07Z'
 field_updated_at:
+  status: '2026-12-27T04:19:07.538Z'
   content: '2026-12-27T04:16:29.934Z'
-  status: '2026-12-27T04:16:29.934Z'
 labels:
   - canja-site
 dependencies:
@@ -21,6 +21,9 @@ workflow_history:
   - at: '2026-12-27T04:16:29Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T04:19:07Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
