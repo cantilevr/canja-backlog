@@ -1,13 +1,13 @@
 ---
 id: CANJA-389
 title: 'canja-site: deploys are named by their commit'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T14:56:32Z'
-updated_date: '2026-12-27T21:31:49Z'
+updated_date: '2026-12-27T21:34:31Z'
 field_updated_at:
+  status: '2026-12-27T21:34:31.440Z'
   content: '2026-12-27T21:31:49.711Z'
-  status: '2026-12-27T21:31:49.711Z'
 labels:
   - canja-site
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-27T21:31:49Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T21:34:31Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
