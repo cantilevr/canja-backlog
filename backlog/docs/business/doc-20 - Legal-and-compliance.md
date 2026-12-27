@@ -2,7 +2,7 @@
 id: doc-20
 title: Legal and compliance
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-12-27T03:12:40Z'
+updated_date: '2026-12-27T23:33:04Z'
 type: other
 ---
 What Canja must have and do to sell legally, starting with Portugal. This doc organises the work; the
@@ -96,8 +96,8 @@ No page asks for consent: every cookie Canja sets is needed for what the person 
 |---|---|---|---|
 | `lume_session` | Console, set for every `lumeserve.com` address | Until the session ends, or 30 days unused | Signing in, which the person asked for |
 | `sidebar_state` | Console | 7 days | Remembers a choice the person made |
-| `lume_cart` | `canja-cellar` | 30 days from the last change, for one seller's address | The cart the buyer is filling in |
-| `lume_lang` | `canja-cellar` | 6 months | Set only when the buyer picks a language, remembering that choice |
+| `canja_cart` | `canja-cellar` | 30 days from the last change, for one seller's address | The cart the buyer is filling in |
+| `canja_lang` | `canja-cellar` | 6 months | Set only when the buyer picks a language, remembering that choice |
 
 The browser's storage also keeps Console's `lume.lastAccount` (until sign-out) and `lume.language`, and
 a catalogue's place in the tab's storage.
