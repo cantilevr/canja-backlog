@@ -1,13 +1,13 @@
 ---
 id: CANJA-384
 title: 'canja-cli: every merge publishes the next number'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T14:56:31Z'
-updated_date: '2026-12-27T16:32:32Z'
+updated_date: '2026-12-27T16:38:28Z'
 field_updated_at:
-  status: '2026-12-27T16:32:32.670Z'
-  content: '2026-12-27T16:32:32.670Z'
+  status: '2026-12-27T16:38:28.618Z'
+  content: '2026-12-27T16:38:28.618Z'
 labels:
   - canja-cli
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-27T16:32:32Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T16:38:28Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3, 4], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -48,17 +52,17 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A merge publishes the next 0.0.x and tags its commit, whatever changed
-- [ ] #2 Installing canja-cli without naming a version gets the newest 0.0.x, and its commands work
-- [ ] #3 Re-running an older release publishes nothing, and a rebuild asks only for the branch
-- [ ] #4 A command refused for too many requests says so in its own sentence
+- [x] #1 A merge publishes the next 0.0.x and tags its commit, whatever changed
+- [x] #2 Installing canja-cli without naming a version gets the newest 0.0.x, and its commands work
+- [x] #3 Re-running an older release publishes nothing, and a rebuild asks only for the branch
+- [x] #4 A command refused for too many requests says so in its own sentence
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -81,3 +85,9 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - The sentences that name the package say canja-cli; the command, `LUME_API_KEY` and `LUME_API_URL` stay until CANJA-416.
 - actionlint rejects `queue`, which GitHub documents under `concurrency`; CI doesn't run it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-cli/pull/21
+<!-- SECTION:FINAL_SUMMARY:END -->
