@@ -1,13 +1,13 @@
 ---
 id: CANJA-434
 title: 'canja-infra: the repo uses the new names'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T20:20:02Z'
-updated_date: '2026-12-27T03:30:44Z'
+updated_date: '2026-12-27T03:34:27Z'
 field_updated_at:
-  status: '2026-12-27T03:30:44.754Z'
-  content: '2026-12-27T03:30:44.755Z'
+  status: '2026-12-27T03:34:27.365Z'
+  content: '2026-12-27T03:34:27.365Z'
 labels:
   - canja-infra
 dependencies:
@@ -21,6 +21,9 @@ workflow_history:
   - at: '2026-12-27T03:30:44Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T03:34:27Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -57,3 +60,11 @@ Docs to update: canja-infra `README.md`, `docs/README.md`, `docs/conventions.md`
 4. Left to CANJA-400: the repo address Argo CD reads, its repository credential, the images, the `environments/production/` folders and the deploys shown in GitHub, with the docs of each. Left to CANJA-435: the Pages projects.
 5. Check: this pull request's own checks and task status, commitlint on both prefixes, no change in the plan or the rendered charts, and a list of every lume left in the docs.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- A new resource's name starts with `canja-` from here on (`docs/conventions.md`), as CANJA-435 and CANJA-439 need; those made before keep `lume-`.
+- The plan's one change, the order of the files bucket's two lifecycle rules, is on `main` too and comes from no file here.
+- The pull request template named neither lume nor a prefix, so it is unchanged.
+<!-- SECTION:NOTES:END -->
