@@ -1,13 +1,13 @@
 ---
 id: CANJA-385
 title: 'canja-cellar: images are named by their commit'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T14:56:31Z'
-updated_date: '2026-12-27T16:56:06Z'
+updated_date: '2026-12-27T16:56:46Z'
 field_updated_at:
-  status: '2026-12-27T16:56:06.887Z'
-  content: '2026-12-27T16:56:06.887Z'
+  status: '2026-12-27T16:56:46.354Z'
+  content: '2026-12-27T16:56:46.354Z'
 labels:
   - canja-cellar
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-27T16:56:06Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T16:56:46Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3, 4], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -46,17 +50,17 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A merge publishes the image under its commit and records it in canja-infra
-- [ ] #2 Re-running an older release, also after a rebase, doesn't change the recorded commit
-- [ ] #3 An error in Sentry shows the commit it happened on
-- [ ] #4 The e2e tests run canja-api's newest image
+- [x] #1 A merge publishes the image under its commit and records it in canja-infra
+- [x] #2 Re-running an older release, also after a rebase, doesn't change the recorded commit
+- [x] #3 An error in Sentry shows the commit it happened on
+- [x] #4 The e2e tests run canja-api's newest image
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -78,3 +82,9 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - `.env.local` stays ignored by git. A copy on someone's machine is no longer needed, though Next.js still loads it; it can be deleted.
 - The tests' Sentry release is a plain value, since the app only passes on what it is given.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-cellar/pull/53
+<!-- SECTION:FINAL_SUMMARY:END -->
