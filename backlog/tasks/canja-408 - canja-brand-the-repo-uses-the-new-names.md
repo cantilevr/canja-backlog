@@ -1,13 +1,13 @@
 ---
 id: CANJA-408
 title: 'canja-brand: the repo uses the new names'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:38Z'
-updated_date: '2026-12-27T04:35:12Z'
+updated_date: '2026-12-27T04:37:14Z'
 field_updated_at:
+  status: '2026-12-27T04:37:14.749Z'
   content: '2026-12-27T04:35:12.680Z'
-  status: '2026-12-27T04:35:12.680Z'
 labels:
   - canja-brand
 dependencies:
@@ -21,6 +21,9 @@ workflow_history:
   - at: '2026-12-27T04:35:12Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T04:37:14Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
