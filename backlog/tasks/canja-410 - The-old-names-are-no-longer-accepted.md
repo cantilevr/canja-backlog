@@ -1,13 +1,13 @@
 ---
 id: CANJA-410
 title: The old names are no longer accepted
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:39Z'
-updated_date: '2026-12-27T14:51:54Z'
+updated_date: '2026-12-27T14:58:29Z'
 field_updated_at:
-  content: '2026-12-27T14:51:54.946Z'
-  status: '2026-12-27T14:51:54.945Z'
+  status: '2026-12-27T14:58:29.943Z'
+  content: '2026-12-27T14:58:29.943Z'
 labels:
   - canja-backlog
 dependencies:
@@ -21,6 +21,9 @@ workflow_history:
   - at: '2026-12-27T14:51:54Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T14:58:29Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -55,3 +58,11 @@ Docs to update: doc-6.
 - doc-6's "While lume becomes Canja" keeps only what is not renamed yet.
 - Settings, changed with the user's approval: the ruleset "main and integration branches" stops excluding `lume-*/*` in the eight repos that have it, and the organisation's `LUME_BOT_CLIENT_ID` and `LUME_BOT_PRIVATE_KEY` are deleted.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The code repos need no change: nothing on their `main` accepts an old name.
+- The review found two leftovers of CANJA-395 with no job left, both removed: the docs job's `task` output, and the step that worked out this repo's name.
+- `canja-infra`'s old branch `lume-114/match-lifecycle-rule-order` (7298451, from pull request 35, closed without merging) was deleted on GitHub before the ruleset change, with the user's approval.
+<!-- SECTION:NOTES:END -->
