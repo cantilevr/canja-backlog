@@ -1,12 +1,13 @@
 ---
 id: CANJA-409
 title: The folders on this Mac are called canja
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:39Z'
-updated_date: '2026-12-26T20:20:09Z'
+updated_date: '2026-12-27T12:49:44Z'
 field_updated_at:
-  content: '2026-12-26T20:20:09.533Z'
+  content: '2026-12-27T12:49:44.997Z'
+  status: '2026-12-27T12:49:44.997Z'
 labels:
   - canja-backlog
 dependencies:
@@ -26,6 +27,9 @@ ordinal: 330000
 workflow_history:
   - at: '2026-12-26T18:52:39Z'
     status: To Do
+  - at: '2026-12-27T12:49:44Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -51,3 +55,18 @@ Docs to update: doc-11 and the skills, in its own pull request.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- A script moves the checkouts, run by the user in a plain terminal with every Claude session closed: a session can't move the folder it runs in, and a running one can rewrite `~/.claude.json`. It is a one-off, so it is not committed.
+- It moves the whole folder and renames each checkout, repairs both git worktrees, points each remote at the repo's new address, updates the parent `CLAUDE.md` and Claude's settings, and renames Claude's memory and session folders. It lists branches, tags, stashes and untracked files before and after and compares them. It deletes nothing, and backs up what it changes outside the folder.
+- Documents: doc-11 (Layout, Agents, Setup) and the `cantilevr:task` skill use the new folders. This merges after the move, since the skills load from the checkout.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The script was tested on a copy: clones of six repos with a sibling worktree, one outside the folder, ignored files and a copy of the settings.
+- Both existing worktrees are kept. `lume-backlog-372`'s pull request is merged; the one of canja-cellar's in `/private/tmp` has uncommitted changes.
+<!-- SECTION:NOTES:END -->
