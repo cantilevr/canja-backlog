@@ -1,13 +1,13 @@
 ---
 id: CANJA-400
 title: Production runs images from the canja repos
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:36Z'
-updated_date: '2026-12-27T03:31:49Z'
+updated_date: '2026-12-27T03:44:50Z'
 field_updated_at:
-  content: '2026-12-27T03:31:49.650Z'
-  status: '2026-12-27T03:31:49.650Z'
+  status: '2026-12-27T03:44:50.427Z'
+  content: '2026-12-27T03:44:50.427Z'
 labels:
   - canja-infra
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-27T03:31:49Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T03:44:50Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -67,3 +70,13 @@ Stacked on CANJA-434, which brings the commit rule and the task status this pull
 
 **Not to be landed before CANJA-401 and CANJA-402 merge:** until their first release there is no image under the new names, and the versions recorded here are the old images'.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Argo CD matches its credential by the repo's address. The repo is public, so Argo CD can read either address while the two change, in any order.
+- Until the landing has synced: canja-bot's old key stays active in GitHub, since the credential in the cluster holds it, and the repo stays public.
+- Before landing, both images must exist and the cluster must be able to pull them. CANJA-401 has a criterion for it; CANJA-402 has none, so canja-cellar's is checked too. If a pull fails, the old pod keeps serving.
+- Between the landing and the root application's sync, a few minutes, `lume-api` and `lume-cellar` may show an error, since their old folders are gone. Nothing is pruned.
+- The plan's one change, the order of the files bucket's two lifecycle rules, is on `main` too and comes from no file here.
+<!-- SECTION:NOTES:END -->
