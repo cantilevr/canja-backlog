@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# Fast-forwards the main of every lume-* and canja-* repo with the integration branch, except this one, to that
-# branch: a milestone's, or a task's own (doc-6, Land and promote; Tasks with no milestone). Every repo is
-# checked before any moves, and nothing moves while a doc pull request is open here (doc-6, Doc
-# updates), or while the branch's head in a repo with a release workflow is not released (doc-6, Rebuilds).
+# Fast-forwards the main of every lume-* and canja-* repo with the integration branch, except this one,
+# to that branch: a milestone's, or a task's own (doc-6, Land and promote; Tasks with no milestone).
+# Every repo is checked before any moves, and nothing moves while a doc pull request is open here
+# (doc-6, Doc updates), or while the branch's head in a repo with a release workflow is not released
+# (doc-6, Rebuilds).
 # Usage: land-milestone.sh milestone "<Release>: <Deliverable>" true|false
 #        land-milestone.sh branch <type>/<what-it-does> true|false
-# Needs OWNER, GITHUB_REPOSITORY for this repo, and GH_TOKEN for a token that may push to each main. Prints a markdown report.
+# Needs OWNER, GITHUB_REPOSITORY for this repo, and GH_TOKEN for a token that may push to each main.
+# Prints a markdown report.
 set -euo pipefail
 
 kind=${1:?milestone or branch}

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # The task-status event a pull_request event gives (doc-6, Task status).
 # Usage: task-event.sh <repo> <head branch> <base branch> <action> <draft> <merged>
-# Prints "<LUME|CANJA>-<n> <stage>", the prefix as in the branch's name, or nothing when the pull request is not a task's or the action is no stage.
+# Prints "<LUME|CANJA>-<n> <stage>", the prefix as in the branch's name, or nothing when the pull
+# request is not a task's or the action is no stage.
 set -euo pipefail
 
 repo=${1:?repo}
