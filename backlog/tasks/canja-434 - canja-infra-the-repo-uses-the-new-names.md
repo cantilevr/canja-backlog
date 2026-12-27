@@ -1,13 +1,13 @@
 ---
 id: CANJA-434
 title: 'canja-infra: the repo uses the new names'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T20:20:02Z'
-updated_date: '2026-12-27T03:34:27Z'
+updated_date: '2026-12-27T03:41:59Z'
 field_updated_at:
-  status: '2026-12-27T03:34:27.365Z'
-  content: '2026-12-27T03:34:27.365Z'
+  status: '2026-12-27T03:41:59.768Z'
+  content: '2026-12-27T03:41:59.768Z'
 labels:
   - canja-infra
 dependencies:
@@ -24,6 +24,10 @@ workflow_history:
   - at: '2026-12-27T03:34:27Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T03:41:59Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -40,15 +44,15 @@ Docs to update: canja-infra `README.md`, `docs/README.md`, `docs/conventions.md`
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A CANJA- pull request passes its checks and moves its task, and a LUME- title is refused
-- [ ] #2 Its workflows and scripts name no lume-* repo or LUME_BOT_* secret, and its README and docs name none except for what still runs under that name
+- [x] #1 A CANJA- pull request passes its checks and moves its task, and a LUME- title is refused
+- [x] #2 Its workflows and scripts name no lume-* repo or LUME_BOT_* secret, and its README and docs name none except for what still runs under that name
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -68,3 +72,9 @@ Docs to update: canja-infra `README.md`, `docs/README.md`, `docs/conventions.md`
 - The plan's one change, the order of the files bucket's two lifecycle rules, is on `main` too and comes from no file here.
 - The pull request template named neither lume nor a prefix, so it is unchanged.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-infra/pull/58
+<!-- SECTION:FINAL_SUMMARY:END -->
