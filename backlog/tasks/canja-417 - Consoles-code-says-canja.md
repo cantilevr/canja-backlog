@@ -1,13 +1,13 @@
 ---
 id: CANJA-417
 title: Console's code says canja
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:41Z'
-updated_date: '2026-12-27T23:25:39Z'
+updated_date: '2026-12-27T23:30:12Z'
 field_updated_at:
-  content: '2026-12-27T23:25:39.628Z'
-  status: '2026-12-27T23:25:39.628Z'
+  status: '2026-12-27T23:30:12.739Z'
+  content: '2026-12-27T23:30:12.739Z'
 labels:
   - canja-console
 dependencies:
@@ -21,6 +21,9 @@ workflow_history:
   - at: '2026-12-27T23:25:39Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T23:30:12Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -55,7 +58,16 @@ Docs to update: canja-console's docs that name them.
 - Keep the last account and the language under `canja.lastAccount` and `canja.language`. The old names aren't read or cleaned up: what they held is forgotten.
 - Rename the lint plugin to `canja/`, the package to `canja-console`, the Vite plugin, and the translation keys that name lume (`goToCanja`, `canja`), whose text stays "lume".
 - End-to-end tests: the API's `CANJA_` settings, the Compose project, bucket, keys and test domains say canja. The database and its roles stay (CANJA-441).
-- Take the `canja` command, `CANJA_API_URL` and `CANJA_API_KEY` for inviting the tests' owner, once CANJA-416 merges and publishes its package. Until then this stays a draft.
+- Take the `canja` command, `CANJA_API_URL` and `CANJA_API_KEY` for inviting the tests' owner (canja-cli 0.0.2, from CANJA-416).
 - Update `docs/` to match.
 - Left alone: what people read, which stays "lume", and the addresses on `lumeserve.com`.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The translation keys `goToCanja` and `canja` are code names, so they change; their text stays "lume".
+- The tests' email sender keeps the display name "lume", which people read, as production's does.
+- The tests' admin key changed, so its hash in `e2e/compose.yaml` did too.
+- Once this lands, a browser that used Console starts afresh, once: the language is the browser's until you sign in, and with several accounts `/` shows the list. You also sign in again, as CANJA-412 renamed the API's session cookie.
+<!-- SECTION:NOTES:END -->
