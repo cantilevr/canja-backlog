@@ -1,9 +1,9 @@
 ---
 id: doc-6
 title: Development lifecycle
-type: guide
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-26T01:17:00Z'
+updated_date: '2026-12-27T02:38:14Z'
+type: guide
 ---
 How work goes from a task to production, across every repo.
 
@@ -121,6 +121,16 @@ A task in `lume-backlog` (its workflows, scripts and skills) has no integration 
 comes from `main` and its pull request goes back into `main`, since GitHub runs its workflows only from
 there. It changes the documents it makes stale in its own pull request; any other change to a document is
 a `LUME-0` commit agreed with the user.
+
+## While lume becomes Canja
+
+The repos and the task prefix change one after the other, so for a while the workflows and
+scripts here take the old names and the new ones alike:
+
+- Repos: `lume-*` and `canja-*`, in task events, in landing, and as a task's repo label.
+- Tasks: `LUME-<n>` and `CANJA-<n>`, in commits, pull request titles and task events, and `lume-<n>/`
+  and `canja-<n>/` task branches. A task keeps its number, so an event finds it under either prefix, and
+  what the workflows commit carries the prefix `backlog/config.yml` has.
 
 ## Doc updates
 

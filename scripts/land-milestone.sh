@@ -1,17 +1,18 @@
 #!/usr/bin/env bash
-# Fast-forwards the main of every lume repo with the integration branch, except lume-backlog, to that
+# Fast-forwards the main of every lume-* and canja-* repo with the integration branch, except this one, to that
 # branch: a milestone's, or a task's own (doc-6, Land and promote; Tasks with no milestone). Every repo is
-# checked before any moves, and nothing moves while a doc pull request is open in lume-backlog (doc-6, Doc
+# checked before any moves, and nothing moves while a doc pull request is open here (doc-6, Doc
 # updates), or while the branch's head in a repo with a release workflow is not released (doc-6, Rebuilds).
 # Usage: land-milestone.sh milestone "<Release>: <Deliverable>" true|false
 #        land-milestone.sh branch <type>/<what-it-does> true|false
-# Needs OWNER, and GH_TOKEN for a token that may push to each main. Prints a markdown report.
+# Needs OWNER, GITHUB_REPOSITORY for this repo, and GH_TOKEN for a token that may push to each main. Prints a markdown report.
 set -euo pipefail
 
 kind=${1:?milestone or branch}
 target=${2:?milestone title or branch}
 dry_run=${3:?dry run: true or false}
 owner=${OWNER:?OWNER}
+backlog=${GITHUB_REPOSITORY:?GITHUB_REPOSITORY}
 
 [[ $dry_run == true || $dry_run == false ]] || { echo "dry run is true or false, not $dry_run" >&2; exit 1; }
 
@@ -62,19 +63,19 @@ released() {
 trap 'echo; echo "**Stopped:** a GitHub API call failed; the log has its error"' ERR
 
 repos=$(gh api --paginate "orgs/$owner/repos" \
-  -q '.[] | select(.archived | not) | .name | select(startswith("lume-") and . != "lume-backlog")' |
-  sort | awk '$0 == "lume-infra" { last = $0; next } { print } END { if (last) print last }')
+  -q '.[] | select(.archived | not) | .name | select(startswith("lume-") or startswith("canja-")) | select(endswith("-backlog") | not)' |
+  sort | awk '/-infra$/ { last = $0; next } { print } END { if (last) print last }')
 
-open_docs=$(gh pr list -R "$owner/lume-backlog" --state open --limit 200 --json number,headRefName,url \
+open_docs=$(gh pr list -R "$backlog" --state open --limit 200 --json number,headRefName,url \
   -q '.[] | select(.headRefName | startswith("docs/")) | "- \(.url)"')
 if [[ -n $open_docs ]]; then
-  echo "Doc pull requests still open in lume-backlog; merge or close them first:"
+  echo "Doc pull requests still open in ${backlog#*/}; merge or close them first:"
   echo
   echo "$open_docs"
   stop "doc pull requests are open"
 fi
 running=$(for status in queued in_progress; do
-  gh run list -R "$owner/lume-backlog" --workflow task-status.yml --status "$status" --json url -q '.[] | "- \(.url)"'
+  gh run list -R "$backlog" --workflow task-status.yml --status "$status" --json url -q '.[] | "- \(.url)"'
 done)
 if [[ -n $running ]]; then
   echo "Task status runs, which open the doc pull requests, are still running; wait for them:"
