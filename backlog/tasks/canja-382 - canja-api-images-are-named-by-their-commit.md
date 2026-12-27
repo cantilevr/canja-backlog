@@ -1,13 +1,13 @@
 ---
 id: CANJA-382
 title: 'canja-api: images are named by their commit'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T14:56:30Z'
-updated_date: '2026-12-27T15:53:26Z'
+updated_date: '2026-12-27T16:07:54Z'
 field_updated_at:
-  content: '2026-12-27T15:53:26.935Z'
-  status: '2026-12-27T15:53:26.935Z'
+  status: '2026-12-27T16:07:54.996Z'
+  content: '2026-12-27T16:07:54.996Z'
 labels:
   - canja-api
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-27T15:53:26Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T16:07:54Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -65,3 +68,12 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - `docs/patterns/testing.md`, `docs/patterns/requests.md` and `docs/conventions.md` follow.
 - Just before the merge, `version` comes out of the ruleset's required checks.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `scripts/still-head.sh` replaces the check CANJA-381 wrote inside the clients' job, so `latest`, the clients and the record are checked alike, each just before it changes something.
+- `record-version.sh` keeps its name, as canja-cellar's will (CANJA-385). Its commits name the short SHA, since the full one would nearly fill the 72 characters; the file holds the full one, quoted.
+- The commit this branch starts from already has its image under its SHA: today's releases push that tag too.
+- `docs/patterns/testing.md` has a new "Releasing" section, in place of the rebuild's paragraph under "The contract".
+<!-- SECTION:NOTES:END -->
