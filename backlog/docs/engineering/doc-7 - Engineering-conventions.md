@@ -2,7 +2,7 @@
 id: doc-7
 title: Engineering conventions
 created_date: '2026-11-20T12:34:00Z'
-updated_date: '2026-12-27T03:12:40Z'
+updated_date: '2026-12-27T03:21:50Z'
 type: guide
 ---
 The rules every Canja repo follows. A repo's own conventions (its language style, its folder layout) live
@@ -13,7 +13,7 @@ in that repo. How work moves from a task to production is in the Development lif
 - The subject is `CANJA-<n>: <what it does>`, with the id of the task in `canja-backlog`. Work with no
   task uses `CANJA-0`.
 - A subject line only: no description and no trailers (no `Co-Authored-By`).
-- You author every commit, except those of `lume-bot`, Canja's GitHub App: a version recorded in
+- You author every commit, except those of `canja-bot`, Canja's GitHub App: a version recorded in
   `canja-infra`, a task's status in `canja-backlog`, and landing's fast-forwards (see `canja-infra`'s
   docs).
 - commitlint enforces these rules, with a copy of the same configuration in each repo:
