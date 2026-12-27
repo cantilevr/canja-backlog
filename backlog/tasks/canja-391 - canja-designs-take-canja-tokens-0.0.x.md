@@ -1,12 +1,13 @@
 ---
 id: CANJA-391
 title: 'canja-designs: take canja-tokens 0.0.x'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T14:56:33Z'
-updated_date: '2026-12-26T18:53:08Z'
+updated_date: '2026-12-27T21:44:46Z'
 field_updated_at:
-  content: '2026-12-26T18:53:08.836Z'
+  content: '2026-12-27T21:44:46.829Z'
+  status: '2026-12-27T21:44:46.829Z'
 labels:
   - canja-designs
 dependencies:
@@ -16,6 +17,9 @@ ordinal: 312000
 workflow_history:
   - at: '2026-12-26T14:56:33Z'
     status: To Do
+  - at: '2026-12-27T21:44:46Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -42,3 +46,10 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `@cantilevr/canja-tokens` 0.0.1 takes the place of `lume-tokens` 0.1.0, in `package.json`, the style import and the README.
+- The repo holds no design now, each milestone's being deleted once it lands. So the last designs, restored from git history in a scratch copy, are built with both packages and compared in every state, language and size.
+<!-- SECTION:PLAN:END -->
