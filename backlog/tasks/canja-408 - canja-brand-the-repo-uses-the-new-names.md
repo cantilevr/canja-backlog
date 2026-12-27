@@ -1,13 +1,13 @@
 ---
 id: CANJA-408
 title: 'canja-brand: the repo uses the new names'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:38Z'
-updated_date: '2026-12-27T04:37:14Z'
+updated_date: '2026-12-27T04:38:40Z'
 field_updated_at:
-  status: '2026-12-27T04:37:14.749Z'
-  content: '2026-12-27T04:35:12.680Z'
+  status: '2026-12-27T04:38:40.228Z'
+  content: '2026-12-27T04:38:40.228Z'
 labels:
   - canja-brand
 dependencies:
@@ -24,6 +24,10 @@ workflow_history:
   - at: '2026-12-27T04:37:14Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T04:38:40Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -40,15 +44,15 @@ Docs to update: canja-brand `README.md` and `docs/`, where they name a repo or a
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A CANJA- pull request passes its checks and moves its task, and a LUME- title is refused
-- [ ] #2 Its workflows, scripts, README and docs name no lume-* repo or LUME_BOT_* secret
+- [x] #1 A CANJA- pull request passes its checks and moves its task, and a LUME- title is refused
+- [x] #2 Its workflows, scripts, README and docs name no lume-* repo or LUME_BOT_* secret
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -60,3 +64,9 @@ Docs to update: canja-brand `README.md` and `docs/`, where they name a repo or a
 4. Unchanged: the brand's files and boards. `private/` isn't in git and isn't touched.
 5. Check: commitlint on both prefixes, and a search for every lume left.
 <!-- SECTION:PLAN:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-brand/pull/5
+<!-- SECTION:FINAL_SUMMARY:END -->
