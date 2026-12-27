@@ -1,13 +1,13 @@
 ---
 id: CANJA-385
 title: 'canja-cellar: images are named by their commit'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T14:56:31Z'
-updated_date: '2026-12-27T16:47:12Z'
+updated_date: '2026-12-27T16:56:06Z'
 field_updated_at:
-  content: '2026-12-27T16:47:12.216Z'
-  status: '2026-12-27T16:47:12.216Z'
+  status: '2026-12-27T16:56:06.887Z'
+  content: '2026-12-27T16:56:06.887Z'
 labels:
   - canja-cellar
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-27T16:47:12Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T16:56:06Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -66,3 +69,12 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - The end-to-end tests run `ghcr.io/cantilevr/canja-api:latest`, pulled every time; `e2e/api-version.sh`, `LUME_API_VERSION` and `.env.local.example` go.
 - `docs/conventions.md`, `docs/patterns/testing.md` and the README match.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The workflow's own token only reads the repo now (`contents: read`), since a release no longer writes a tag or a GitHub release.
+- `queue: max` keeps every waiting release, as in the other repos: without it, a newer waiting run cancels an older one. actionlint rejects it, though GitHub documents it; CI doesn't run actionlint.
+- `.env.local` stays ignored by git. A copy on someone's machine is no longer needed, though Next.js still loads it; it can be deleted.
+- The tests' Sentry release is a plain value, since the app only passes on what it is given.
+<!-- SECTION:NOTES:END -->
