@@ -1,13 +1,13 @@
 ---
 id: CANJA-398
 title: The documents and skills say Canja
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:35Z'
-updated_date: '2026-12-27T03:13:23Z'
+updated_date: '2026-12-27T03:16:05Z'
 field_updated_at:
-  content: '2026-12-27T03:13:23.405Z'
-  status: '2026-12-27T03:13:23.405Z'
+  status: '2026-12-27T03:16:05.062Z'
+  content: '2026-12-27T03:16:05.063Z'
 labels:
   - canja-backlog
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-27T03:13:23Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T03:16:05Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -53,3 +56,12 @@ Docs to update: all of them, in this task's own pull request.
 4. The places in this repo that say the same and no other task covers: the pull request template, the workflows' comments that name this repo, the plugin's descriptions, and the board's title.
 5. Check by listing every lume left and why it stays, and by running the skills' commands that only read, with the new repo names, from today's folders.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- doc-10's title is now canja-cli, the repo's name. CANJA-416 names that title in its "Docs to update": only the command is left for it.
+- The backlog CLI changes a document's title but keeps its file name, so the six app documents' files were renamed with git.
+- Grafana's two alerts are quoted by the name they have today, `lume-cellar unreachable` and `lume-cellar keeps restarting`.
+- The parent `CLAUDE.md`, in no repo, still says lume: it is not part of this pull request.
+<!-- SECTION:NOTES:END -->
