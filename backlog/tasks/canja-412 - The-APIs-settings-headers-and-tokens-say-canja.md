@@ -1,13 +1,13 @@
 ---
 id: CANJA-412
 title: The API's settings, headers and tokens say canja
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:40Z'
-updated_date: '2026-12-27T23:02:34Z'
+updated_date: '2026-12-27T23:04:00Z'
 field_updated_at:
-  status: '2026-12-27T23:02:34.904Z'
-  content: '2026-12-27T23:02:34.904Z'
+  status: '2026-12-27T23:04:00.649Z'
+  content: '2026-12-27T23:04:00.649Z'
 labels:
   - canja-api
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-27T23:02:34Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T23:04:00Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -43,16 +47,16 @@ Docs to update: canja-api's docs that name them; doc-5, doc-7, doc-46.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No setting, header, cookie, token prefix, metric or name in the code says lume, apart from the database's
-- [ ] #2 Signing in, connecting an agent and calling the admin API work with the new names
-- [ ] #3 The agents page and the nightly sweeps work with agents and sessions from before the change
+- [x] #1 No setting, header, cookie, token prefix, metric or name in the code says lume, apart from the database's
+- [x] #2 Signing in, connecting an agent and calling the admin API work with the new names
+- [x] #3 The agents page and the nightly sweeps work with agents and sessions from before the change
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -76,3 +80,9 @@ Docs to update: canja-api's docs that name them; doc-5, doc-7, doc-46.
 - `afterMigrate.sql`'s advisory lock is renamed too. Flyway keeps no checksum of a callback.
 - This can't reach production before CANJA-414: with the old settings, the new image doesn't start.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-api/pull/163
+<!-- SECTION:FINAL_SUMMARY:END -->
