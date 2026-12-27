@@ -1,12 +1,13 @@
 ---
 id: CANJA-381
 title: 'canja-api: each client counts its own versions'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T14:56:30Z'
-updated_date: '2026-12-26T20:20:09Z'
+updated_date: '2026-12-27T15:35:03Z'
 field_updated_at:
-  content: '2026-12-26T20:20:09.893Z'
+  content: '2026-12-27T15:35:03.124Z'
+  status: '2026-12-27T15:35:03.124Z'
 labels:
   - canja-api
 dependencies:
@@ -16,6 +17,9 @@ ordinal: 302000
 workflow_history:
   - at: '2026-12-26T14:56:30Z'
     status: To Do
+  - at: '2026-12-27T15:35:03Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -53,3 +57,14 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- The packages become `@cantilevr/canja-api-client` and `@cantilevr/canja-api-admin-client`, with `repository.url` naming the canja repo. What they export, and the mutator's name, which is never published, stay until CANJA-413.
+- `scripts/clients.sh` picks the clients from git alone: one with no tag of its own yet, or whose spec file or code differs from its newest tag (`api-client-v*`, `admin-client-v*`). oasdiff, the release's spec files and `x-held-outside-accounts` leave it.
+- `scripts/client-version.sh` prints a client's next number, one more than its highest on GitHub Packages, 0.0.1 first, as canja-tokens' `version.sh` does.
+- `release.yml`'s `clients` job builds, checks once that the commit is still its integration branch's head, and then, for each client, publishes and tags through GitHub's API. The runs wait in a queue, as in canja-tokens, so none is cancelled by another.
+- `version.yml` no longer mentions clients. `.github/actions/clients` goes away whole: without oasdiff and the version it would only run one script, in one place.
+- `docs/modules/platform/web/openapi.md` (Publishing) and the other mentions of the packages follow. canja-api's own version is CANJA-382's.
+<!-- SECTION:PLAN:END -->
