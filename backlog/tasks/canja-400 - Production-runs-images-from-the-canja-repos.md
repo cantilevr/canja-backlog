@@ -1,12 +1,13 @@
 ---
 id: CANJA-400
 title: Production runs images from the canja repos
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:36Z'
-updated_date: '2026-12-26T20:20:06Z'
+updated_date: '2026-12-27T03:31:49Z'
 field_updated_at:
-  content: '2026-12-26T20:20:06.587Z'
+  content: '2026-12-27T03:31:49.650Z'
+  status: '2026-12-27T03:31:49.650Z'
 labels:
   - canja-infra
 dependencies:
@@ -16,6 +17,9 @@ ordinal: 321000
 workflow_history:
   - at: '2026-12-26T18:52:36Z'
     status: To Do
+  - at: '2026-12-27T03:31:49Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -48,3 +52,18 @@ Docs to update: canja-infra `README.md`, `docs/README.md`, `docs/conventions.md`
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Stacked on CANJA-434, which brings the commit rule and the task status this pull request needs.
+
+1. The charts `lume-api` and `lume-cellar` pull `ghcr.io/cantilevr/canja-api` and `canja-cellar`. The charts, applications, services, containers and namespace keep their names until CANJA-439.
+2. `environments/production/lume-api/` and `lume-cellar/` become `canja-api/` and `canja-cellar/`, where the releases of CANJA-401 and CANJA-402 record their versions. `lume-db/` is no repo's and stays. `check-charts.sh`, `make-api-secrets.sh` and the applications follow.
+3. Argo CD reads `canja-infra`: `apps/values.yaml` and `make-repo-secret.sh`. The user writes the encrypted credential again with that script and canja-bot's new key; the Secret in the cluster keeps its name, `lume-infra-repo`.
+4. Deploys in GitHub: the template makes the repo's name from the application's, so it turns `lume-` into `canja-` until the applications are renamed.
+5. The docs of each.
+6. Check: the rendered charts and applications before and after differ only in the image, the paths and the address, no Kubernetes object changes name, and the Terraform plan has no change.
+
+**Not to be landed before CANJA-401 and CANJA-402 merge:** until their first release there is no image under the new names, and the versions recorded here are the old images'.
+<!-- SECTION:PLAN:END -->
