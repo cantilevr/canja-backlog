@@ -1,9 +1,13 @@
 ---
 id: CANJA-416
 title: The command is canja
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:41Z'
+updated_date: '2026-12-27T23:19:47Z'
+field_updated_at:
+  status: '2026-12-27T23:19:47.195Z'
+  content: '2026-12-27T23:19:47.195Z'
 labels:
   - canja-cli
 dependencies:
@@ -13,6 +17,9 @@ ordinal: 337000
 workflow_history:
   - at: '2026-12-26T18:52:41Z'
     status: To Do
+  - at: '2026-12-27T23:19:47Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -38,3 +45,15 @@ Docs to update: canja-cli's README and docs; doc-10, whose title is the old name
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- Take the admin client CANJA-413 publishes, and its `CanjaApiError`; send the key in `Canja-Api-Key`, and read `Canja-Trace-Id` in the tests' fake API.
+- Rename the command to `canja`: the package's `bin`, oclif's `bin` and `dirname`, and the `--help` that CI runs on the installed tarball.
+- Read `CANJA_API_KEY` and `CANJA_API_URL`; the old names stop working, with no alias.
+- Rename the code's own names and files: `CanjaCommand` in `src/canja-command.ts`, and the lint plugin and its rules in `eslint/canja-plugin.ts`.
+- What the tool prints says Canja too: its sentences name `canja` commands, and "new to lume" becomes "new to Canja". No later task covers this repo's texts, and the third criterion leaves only the address.
+- Update the README and `docs/` to match.
+- Left alone: the default address, `api.lumeserve.com` (CANJA-423).
+<!-- SECTION:PLAN:END -->
