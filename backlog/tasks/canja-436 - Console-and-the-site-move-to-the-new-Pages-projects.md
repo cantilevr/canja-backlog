@@ -4,10 +4,10 @@ title: Console and the site move to the new Pages projects
 status: Done
 assignee: []
 created_date: '2026-12-26T20:20:03Z'
-updated_date: '2026-12-27T12:39:36Z'
+updated_date: '2026-12-27T12:40:23Z'
 field_updated_at:
   status: '2026-12-27T05:20:35.354Z'
-  content: '2026-12-27T12:39:36.507Z'
+  content: '2026-12-27T12:40:23.658Z'
 labels:
   - canja-infra
 dependencies:
@@ -73,5 +73,5 @@ CANJA-436 moved the site to the Pages project `canja-site` (cantilevr/canja-infr
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-https://github.com/cantilevr/canja-infra/pull/64
+https://github.com/cantilevr/canja-site/pull/23
 <!-- SECTION:FINAL_SUMMARY:END -->
