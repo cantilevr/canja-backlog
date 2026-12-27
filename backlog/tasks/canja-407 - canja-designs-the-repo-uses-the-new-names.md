@@ -1,13 +1,13 @@
 ---
 id: CANJA-407
 title: 'canja-designs: the repo uses the new names'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:38Z'
-updated_date: '2026-12-27T04:31:23Z'
+updated_date: '2026-12-27T04:32:56Z'
 field_updated_at:
-  content: '2026-12-27T04:31:23.076Z'
-  status: '2026-12-27T04:31:23.076Z'
+  status: '2026-12-27T04:32:56.786Z'
+  content: '2026-12-27T04:32:56.786Z'
 labels:
   - canja-designs
 dependencies:
@@ -21,6 +21,9 @@ workflow_history:
   - at: '2026-12-27T04:31:23Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T04:32:56Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -59,3 +62,9 @@ Docs to update: canja-designs `README.md` and `docs/`, where they name a repo or
 6. Unchanged: the designs' texts in `src/console/text.ts` (the new brand's designs) and the tokens package (the version tasks).
 7. Check: commitlint on both prefixes, the build, the viewer in a browser, and a list of every lume left.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The repo holds no designs now, so the viewer shows only that. Its titles were checked in a browser on a copy with one sample design.
+<!-- SECTION:NOTES:END -->
