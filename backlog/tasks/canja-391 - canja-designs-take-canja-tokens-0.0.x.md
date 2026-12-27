@@ -1,13 +1,13 @@
 ---
 id: CANJA-391
 title: 'canja-designs: take canja-tokens 0.0.x'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T14:56:33Z'
-updated_date: '2026-12-27T21:44:46Z'
+updated_date: '2026-12-27T21:50:30Z'
 field_updated_at:
-  content: '2026-12-27T21:44:46.829Z'
-  status: '2026-12-27T21:44:46.829Z'
+  status: '2026-12-27T21:50:30.939Z'
+  content: '2026-12-27T21:50:30.939Z'
 labels:
   - canja-designs
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-27T21:44:46Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T21:50:30Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -53,3 +56,10 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - `@cantilevr/canja-tokens` 0.0.1 takes the place of `lume-tokens` 0.1.0, in `package.json`, the style import and the README.
 - The repo holds no design now, each milestone's being deleted once it lands. So the last designs, restored from git history in a scratch copy, are built with both packages and compared in every state, language and size.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- lume-tokens 0.1.0 had only the colours, the font, the radius and the control height. canja-tokens 0.0.1 has the same ones, the sizes in rem, and also defines Tailwind's own spacing and text sizes, with the values Tailwind gives them.
+- canja-tokens also gives touch-sized controls to any page opened on a touch device. On an iPad, that drew the laptop and desktop designs, which are for a mouse, with 44px controls instead of 36px. `Viewer.tsx` now sets the control height of the frame shown, from the tokens' `size`, so a design looks the same wherever it's opened.
+<!-- SECTION:NOTES:END -->
