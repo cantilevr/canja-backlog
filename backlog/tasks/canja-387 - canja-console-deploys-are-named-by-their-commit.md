@@ -1,13 +1,13 @@
 ---
 id: CANJA-387
 title: 'canja-console: deploys are named by their commit'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T14:56:32Z'
-updated_date: '2026-12-27T17:10:41Z'
+updated_date: '2026-12-27T17:16:14Z'
 field_updated_at:
-  content: '2026-12-27T17:10:41.235Z'
-  status: '2026-12-27T17:10:41.235Z'
+  status: '2026-12-27T17:16:14.681Z'
+  content: '2026-12-27T17:16:14.681Z'
 labels:
   - canja-console
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-27T17:10:41Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T17:16:14Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -61,3 +64,12 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - The end-to-end tests run `ghcr.io/cantilevr/canja-api:latest`, pulled every time; `e2e/api-version.sh`, `LUME_API_VERSION` and `.env.local.example` go.
 - `docs/conventions.md`, `docs/patterns/testing.md` and the README match.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- A deployment now appears as soon as `main` moves: before, it waited up to five minutes for the release's tag, and a commit without one got no deployment.
+- How it reads Cloudflare's build, leaving out the branch previews' checks, is unchanged.
+- `.env.local` stays ignored by git. A copy on someone's machine is no longer needed, though Vite still loads it; it can be deleted.
+- Sentry's release was already the commit.
+<!-- SECTION:NOTES:END -->
