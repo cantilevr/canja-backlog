@@ -39,7 +39,8 @@ Tasks with no milestone). If a move is refused, its summary gives GitHub's reaso
 It also refuses, in a dry run too, a branch whose head is not released in a repo that releases:
 `canja-api`, `canja-cellar`, `canja-tokens` or `canja-cli` (doc-6, Tasks with no milestone). Its summary
 marks each such repo `refuse` and names them. This happens after a rebase, which gives the branch a new
-head. Rebuild the branch in each repo it names, wait for each run to finish, and land again:
+head, or when the last merge's release is still running or failed. If one is running, wait for it.
+Otherwise rebuild the branch in each repo it names, wait for each run to finish, and land again:
 
 ```sh
 gh workflow run release.yml -R cantilevr/<repo> -f branch=<integration branch>

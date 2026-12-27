@@ -2,7 +2,7 @@
 id: doc-6
 title: Development lifecycle
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-27T22:02:42Z'
+updated_date: '2026-12-27T22:09:46Z'
 type: guide
 ---
 How work goes from a task to production, across every repo.
@@ -61,7 +61,7 @@ staging deploys it again. Either kind of integration branch rebases onto `main` 
 `main` has moved under it.
 
 A rebase gives the branch a new head, not released yet. It is released by running, by hand, the release
-workflow of each repo it rebased in (see Rebuilds). In each repo whose `main` would move, the "land
+workflow of each repo it rebased in that has one (see Rebuilds). In each repo whose `main` would move, the "land
 milestone" workflow checks that the branch's head is released, and refuses the branch, naming each repo
 where it isn't:
 

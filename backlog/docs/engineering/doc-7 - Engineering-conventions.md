@@ -2,7 +2,7 @@
 id: doc-7
 title: Engineering conventions
 created_date: '2026-11-20T12:34:00Z'
-updated_date: '2026-12-27T22:02:42Z'
+updated_date: '2026-12-27T22:09:46Z'
 type: guide
 ---
 The rules every Canja repo follows. A repo's own conventions (its language style, its folder layout) live
@@ -40,11 +40,11 @@ a file. The build and the end-to-end tests stay in CI.
 
 - Renovate runs on every repo. Minor and patch updates come grouped in one weekly pull request. Its
   commits and titles start `CANJA-0:`, through its `commitMessagePrefix`, so commitlint passes them.
-- New versions of every `@cantilevr` package get their own pull request in each app.
+- New versions of every `@cantilevr` package get their own pull request in each app. Their numbers never
+  say which breaks: the app's checks do.
 - Every Renovate pull request is merged by hand. An upgrade that breaks something gets fixed in the
-  same pull request, and so does one that deprecates something a repo uses. The numbers of our own
-  packages never say which breaks: the app's checks do. Lint enforces it in canja-console,
-  canja-cli, canja-tokens and canja-site (`@typescript-eslint/no-deprecated`) and the build in canja-api
+  same pull request, and so does one that deprecates something a repo uses. Lint enforces the second
+  in canja-console, canja-cli, canja-tokens and canja-site (`@typescript-eslint/no-deprecated`) and the build in canja-api
   (`allWarningsAsErrors`); elsewhere it is left to review.
 
 ## Testing
