@@ -1,9 +1,13 @@
 ---
 id: CANJA-434
 title: 'canja-infra: the repo uses the new names'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T20:20:02Z'
+updated_date: '2026-12-27T03:30:44Z'
+field_updated_at:
+  status: '2026-12-27T03:30:44.754Z'
+  content: '2026-12-27T03:30:44.755Z'
 labels:
   - canja-infra
 dependencies:
@@ -14,6 +18,9 @@ ordinal: 355000
 workflow_history:
   - at: '2026-12-26T20:20:02Z'
     status: To Do
+  - at: '2026-12-27T03:30:44Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -40,3 +47,13 @@ Docs to update: canja-infra `README.md`, `docs/README.md`, `docs/conventions.md`
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. The first commit, before this opens, holds the commit rule and `report-task-status.yml`, so the title passes and the task moves.
+2. `renovate.json`'s prefix, and `terraform.yml`'s bot secrets, take the new names.
+3. `CLAUDE.md`, the README, the docs and `bootstrap/make-repo-secret.sh`'s usage name the repos, the platform, the bot and its secrets as they are now. A repo's name and a running app's are the same word here, so each use is read: the repo changes, and what runs in the cluster, the charts, the infrastructure's names, addresses and settings keep theirs.
+4. Left to CANJA-400: the repo address Argo CD reads, its repository credential, the images, the `environments/production/` folders and the deploys shown in GitHub, with the docs of each. Left to CANJA-435: the Pages projects.
+5. Check: this pull request's own checks and task status, commitlint on both prefixes, no change in the plan or the rendered charts, and a list of every lume left in the docs.
+<!-- SECTION:PLAN:END -->
