@@ -4,10 +4,10 @@ title: Console and the site move to the new Pages projects
 status: Done
 assignee: []
 created_date: '2026-12-26T20:20:03Z'
-updated_date: '2026-12-27T12:27:51Z'
+updated_date: '2026-12-27T12:32:23Z'
 field_updated_at:
   status: '2026-12-27T05:20:35.354Z'
-  content: '2026-12-27T12:27:51.943Z'
+  content: '2026-12-27T12:32:23.938Z'
 labels:
   - canja-infra
 dependencies:
@@ -78,5 +78,5 @@ CANJA-436's second pull request. The first, #63, moved the domains to `canja-con
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-https://github.com/cantilevr/canja-infra/pull/63
+https://github.com/cantilevr/canja-infra/pull/64
 <!-- SECTION:FINAL_SUMMARY:END -->
