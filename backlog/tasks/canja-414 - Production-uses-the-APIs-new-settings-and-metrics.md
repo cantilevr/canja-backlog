@@ -1,13 +1,13 @@
 ---
 id: CANJA-414
 title: Production uses the API's new settings and metrics
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:40Z'
-updated_date: '2026-12-27T23:20:09Z'
+updated_date: '2026-12-27T23:31:20Z'
 field_updated_at:
-  content: '2026-12-27T23:20:09.812Z'
-  status: '2026-12-27T23:20:09.812Z'
+  status: '2026-12-27T23:31:20.807Z'
+  content: '2026-12-27T23:31:20.807Z'
 labels:
   - canja-infra
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-27T23:20:09Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T23:31:20Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -62,3 +65,12 @@ Docs to update: canja-infra `docs/README.md` (lume-api's configuration, Alerts, 
 - `docs/README.md` follows.
 - Left alone: the namespace, charts, services, Secrets' names, database and container names (CANJA-439), addresses and the sender (chore/canja-domain), and the files bucket (CANJA-430).
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The Sentry provider (0.18.0) renames a project's slug and a key in place, so the DSNs stay the same.
+- On landing, Argo CD may start the new API before Terraform has written `CANJA_FILES_*`. That pod fails to start and retries until the apply is done, while the old pod keeps serving. "API keeps restarting" may page meanwhile.
+- `chore/canja-code` lands only once CANJA-418 has merged and its image is recorded here: until then Cellar reads `LUME_API_URL`, which this removes.
+- The user renamed the two variables in `secrets.sops.yaml` and compared the decrypted file with the one before: only the names changed.
+<!-- SECTION:NOTES:END -->
