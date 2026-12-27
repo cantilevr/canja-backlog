@@ -1,13 +1,13 @@
 ---
 id: CANJA-392
 title: 'canja-infra: deploys link to their commit'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T14:56:33Z'
-updated_date: '2026-12-27T21:59:52Z'
+updated_date: '2026-12-27T22:00:47Z'
 field_updated_at:
-  status: '2026-12-27T21:59:52.390Z'
-  content: '2026-12-27T21:59:52.391Z'
+  status: '2026-12-27T22:00:47.513Z'
+  content: '2026-12-27T22:00:47.513Z'
 labels:
   - canja-infra
 dependencies:
@@ -24,6 +24,10 @@ workflow_history:
   - at: '2026-12-27T21:59:52Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T22:00:47Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -42,15 +46,15 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 canja-api's and canja-cellar's production deployments in GitHub are on the commit deployed and link to it
-- [ ] #2 A sync that fails, or a pod that never gets ready, still shows as failed on its commit
+- [x] #1 canja-api's and canja-cellar's production deployments in GitHub are on the commit deployed and link to it
+- [x] #2 A sync that fails, or a pod that never gets ready, still shows as failed on its commit
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -68,3 +72,9 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - This has to reach `main` with the image tags already on this branch: with the old template, a SHA would become the tag `v<sha>`, which GitHub refuses.
 - At the landing, the apps can sync before the controller has the new template. In progress is sent once per sync, so it can be missing for that first deploy; an outcome GitHub refuses is sent again at the application's next update.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-infra/pull/65
+<!-- SECTION:FINAL_SUMMARY:END -->
