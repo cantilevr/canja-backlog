@@ -1,12 +1,13 @@
 ---
 id: CANJA-384
 title: 'canja-cli: every merge publishes the next number'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T14:56:31Z'
-updated_date: '2026-12-26T20:20:10Z'
+updated_date: '2026-12-27T16:27:42Z'
 field_updated_at:
-  content: '2026-12-26T20:20:10.076Z'
+  content: '2026-12-27T16:27:42.970Z'
+  status: '2026-12-27T16:27:42.970Z'
 labels:
   - canja-cli
 dependencies:
@@ -16,6 +17,9 @@ ordinal: 305000
 workflow_history:
   - at: '2026-12-26T14:56:31Z'
     status: To Do
+  - at: '2026-12-27T16:27:42Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -53,3 +57,13 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- The package becomes `@cantilevr/canja-cli`, with `repository.url` naming this repo. The command stays `lume`.
+- `release.yml` follows canja-tokens' (CANJA-380): one more than the highest version on GitHub Packages, 0.0.1 first; publish, then tag `v<version>` through GitHub's API. A run publishes only when its commit is still its integration branch's head and has no `v0.0.*` tag. A rebuild takes only the branch. `oclif manifest` still runs before publishing.
+- `scripts/version.ts`, `.github/actions/version` and `version.yml` go, with the comparisons, the `major` input and GitHub releases.
+- The admin client goes from `lume-api-admin-client` 2.0.3 to `canja-api-admin-client` 0.0.1, with a sentence for each refusal code it adds.
+- `docs/conventions.md`, `docs/patterns/` and the README match.
+<!-- SECTION:PLAN:END -->
