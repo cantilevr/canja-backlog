@@ -1,13 +1,13 @@
 ---
 id: CANJA-380
 title: 'canja-tokens: every merge publishes the next number'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T14:56:29Z'
-updated_date: '2026-12-27T15:15:50Z'
+updated_date: '2026-12-27T15:20:52Z'
 field_updated_at:
-  content: '2026-12-27T15:15:50.714Z'
-  status: '2026-12-27T15:15:50.714Z'
+  status: '2026-12-27T15:20:52.402Z'
+  content: '2026-12-27T15:20:52.402Z'
 labels:
   - canja-tokens
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-27T15:15:50Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T15:20:52Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -71,3 +74,12 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - `docs/README.md` (Versions, Checks and releases) and `README.md` follow.
 - Just before the merge, `version` comes out of the ruleset's required checks. After it, the package's access is set to match the old one's, and the criteria are checked on the real releases.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The release runs wait in a queue (`queue: max`). By default GitHub keeps one waiting run and cancels it when another arrives, even one that has nothing to release, so a merge could have been left with no version. Found in the review.
+- A merge into another task's branch (`canja-<n>/...`), as in a stack, releases nothing: it isn't an integration branch.
+- GitHub's own token can tag a commit that changes workflows: it did for `v0.5.1`.
+- `version` is still a required check here, and fails or never reports, since this pull request deletes it. It comes out of the ruleset just before the merge.
+<!-- SECTION:NOTES:END -->
