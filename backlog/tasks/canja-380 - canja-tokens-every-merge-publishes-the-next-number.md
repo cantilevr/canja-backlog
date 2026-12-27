@@ -1,12 +1,13 @@
 ---
 id: CANJA-380
 title: 'canja-tokens: every merge publishes the next number'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T14:56:29Z'
-updated_date: '2026-12-26T20:20:09Z'
+updated_date: '2026-12-27T15:15:50Z'
 field_updated_at:
-  content: '2026-12-26T20:20:09.713Z'
+  content: '2026-12-27T15:15:50.714Z'
+  status: '2026-12-27T15:15:50.714Z'
 labels:
   - canja-tokens
 dependencies:
@@ -16,6 +17,9 @@ ordinal: 301000
 workflow_history:
   - at: '2026-12-26T14:56:30Z'
     status: To Do
+  - at: '2026-12-27T15:15:50Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -56,3 +60,14 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- The package becomes `@cantilevr/canja-tokens`, with `repository.url` naming the canja repo.
+- `scripts/version.sh` prints the next number: one more than the package's highest on GitHub Packages, 0.0.1 when there is none. Only a "not found" answer counts as none; any other error stops the release.
+- `release.yml`, on a merge into an integration branch or by hand with only the branch: checks out the merge commit, or the branch's head; builds; then, just before publishing, checks that the commit is still the branch's head and has no `v0.0.*` tag, and otherwise says so, publishes nothing and succeeds. It publishes, then creates the tag through GitHub's API.
+- `version.yml`, the labels in `scripts/version.sh`, the `bump` input, the GitHub release and Renovate's `no-release` label go away.
+- `docs/README.md` (Versions, Checks and releases) and `README.md` follow.
+- Just before the merge, `version` comes out of the ruleset's required checks. After it, the package's access is set to match the old one's, and the criteria are checked on the real releases.
+<!-- SECTION:PLAN:END -->
