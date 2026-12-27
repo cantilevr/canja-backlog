@@ -4,9 +4,9 @@ title: Landing checks the commit
 status: To Do
 assignee: []
 created_date: '2026-12-26T14:56:34Z'
-updated_date: '2026-12-26T18:53:09Z'
+updated_date: '2026-12-27T16:39:04Z'
 field_updated_at:
-  content: '2026-12-26T18:53:09.187Z'
+  content: '2026-12-27T16:39:04.171Z'
 labels:
   - canja-backlog
 dependencies:
@@ -45,6 +45,7 @@ Goes away: the walk back through `no-release` commits, and the check for a relea
 Documents, in the same pull request. The Versions text below is agreed with the user; the rest is made to match it:
 - doc-6: From task to production, Tasks with no milestone, Versions (First versions, Rebuilds and canja-tokens labels included), Using another repo's change, Until staging exists.
 - doc-7: Commits, where `canja-bot` records a version; CI's oasdiff, label and manifest; Dependencies, where a major upgrade no longer marks a breaking lume package.
+- doc-10: the install command names `@cantilevr/canja-cli`.
 - README: "commits between two release tags".
 - Skills: landing (`bump`, `major`, what is refused), task (the canja-tokens label).
 
