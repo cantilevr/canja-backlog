@@ -1,12 +1,13 @@
 ---
 id: CANJA-404
 title: 'canja-site: the repo uses the new names'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:37Z'
-updated_date: '2026-12-26T20:20:07Z'
+updated_date: '2026-12-27T04:16:29Z'
 field_updated_at:
-  content: '2026-12-26T20:20:07.684Z'
+  content: '2026-12-27T04:16:29.934Z'
+  status: '2026-12-27T04:16:29.934Z'
 labels:
   - canja-site
 dependencies:
@@ -17,6 +18,9 @@ ordinal: 325000
 workflow_history:
   - at: '2026-12-26T18:52:37Z'
     status: To Do
+  - at: '2026-12-27T04:16:29Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -43,3 +47,19 @@ Docs to update: canja-site `README.md` and `docs/`, where they name a repo or a 
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. The first commit, before this opens, holds the commit rule and `report-task-status.yml`, so the title passes and the task moves.
+2. `rebuild-target.sh`'s task branches, `renovate.json`'s prefix and `version.yml`'s comment follow. No workflow here uses the bot's secrets.
+3. `CLAUDE.md`, the README and the docs name the repos and the platform as they are now.
+4. Unchanged: what the site says, and the page docs' tables that record it (chore/canja-domain); the packages (chore/commit-hash-versions); the Cloudflare Pages project `lume-site` (CANJA-435, CANJA-436); the code's own names (chore/canja-code).
+5. Check: commitlint on both prefixes, the rebuild's branch pattern, the workflows' YAML, and a list of every lume left. After the merge: the release.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Until chore/canja-names lands, a rebuild needs `--ref chore/canja-names`.
+<!-- SECTION:NOTES:END -->
