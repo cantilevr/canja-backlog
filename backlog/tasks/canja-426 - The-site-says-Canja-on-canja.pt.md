@@ -1,13 +1,13 @@
 ---
 id: CANJA-426
 title: The site says Canja, on canja.pt
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:44Z'
-updated_date: '2026-12-27T23:33:37Z'
+updated_date: '2026-12-27T23:37:12Z'
 field_updated_at:
-  status: '2026-12-27T23:33:37.485Z'
-  content: '2026-12-27T23:33:37.485Z'
+  status: '2026-12-27T23:37:12.799Z'
+  content: '2026-12-27T23:37:12.799Z'
 labels:
   - canja-site
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-27T23:33:37Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T23:37:12Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -37,15 +41,15 @@ Docs to update: canja-site's docs, where they show the texts.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The home page, header, titles and not-found page say Canja, in both languages
-- [ ] #2 Canonical addresses, the sitemap and robots.txt use canja.pt
+- [x] #1 The home page, header, titles and not-found page say Canja, in both languages
+- [x] #2 Canonical addresses, the sitemap and robots.txt use canja.pt
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -66,3 +70,9 @@ Docs to update: canja-site's docs, where they show the texts.
 - The docs give `canja.pt` as production's address, which is true once CANJA-420 lands with this branch.
 - The Portuguese home still says "Cellar", where doc-47 says "Garrafeira": not in this task, left to the user.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-site/pull/26
+<!-- SECTION:FINAL_SUMMARY:END -->
