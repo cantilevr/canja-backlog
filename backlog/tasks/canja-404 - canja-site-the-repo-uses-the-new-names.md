@@ -1,13 +1,13 @@
 ---
 id: CANJA-404
 title: 'canja-site: the repo uses the new names'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:37Z'
-updated_date: '2026-12-27T04:19:07Z'
+updated_date: '2026-12-27T04:21:00Z'
 field_updated_at:
-  status: '2026-12-27T04:19:07.538Z'
-  content: '2026-12-27T04:16:29.934Z'
+  status: '2026-12-27T04:21:00.735Z'
+  content: '2026-12-27T04:21:00.735Z'
 labels:
   - canja-site
 dependencies:
@@ -24,6 +24,10 @@ workflow_history:
   - at: '2026-12-27T04:19:07Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T04:21:00Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -40,15 +44,15 @@ Docs to update: canja-site `README.md` and `docs/`, where they name a repo or a 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A CANJA- pull request passes its checks and moves its task, and a LUME- title is refused
-- [ ] #2 Its workflows, scripts, README and docs name no lume-* repo or LUME_BOT_* secret
+- [x] #1 A CANJA- pull request passes its checks and moves its task, and a LUME- title is refused
+- [x] #2 Its workflows, scripts, README and docs name no lume-* repo or LUME_BOT_* secret
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -66,3 +70,9 @@ Docs to update: canja-site `README.md` and `docs/`, where they name a repo or a 
 <!-- SECTION:NOTES:BEGIN -->
 - Until chore/canja-names lands, a rebuild needs `--ref chore/canja-names`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-site/pull/22
+<!-- SECTION:FINAL_SUMMARY:END -->
