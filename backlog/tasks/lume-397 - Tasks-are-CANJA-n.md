@@ -1,13 +1,13 @@
 ---
 id: LUME-397
 title: Tasks are CANJA-<n>
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:35Z'
-updated_date: '2026-12-27T02:57:22Z'
+updated_date: '2026-12-27T03:04:42Z'
 field_updated_at:
-  content: '2026-12-27T02:57:22.695Z'
-  status: '2026-12-27T02:57:22.695Z'
+  status: '2026-12-27T03:04:42.032Z'
+  content: '2026-12-27T03:04:42.032Z'
 labels:
   - lume-backlog
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-27T02:57:22Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T03:04:42Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -61,3 +64,11 @@ Docs to update: README, doc-6, doc-7.
 
 This pull request's commits and title already use the new prefix: its own commit rule refuses the old one.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The code repos still refuse the new prefix in commits: each takes it with its own rename task, whose first commit changes its rule.
+- An old id is no longer found: `backlog task view` with the old prefix answers "not found". `CLAUDE.md` in the folder above the repos, which is in no repo, names it and changes by hand when this merges.
+- Two finished tasks (276 and 315) are quoted by commit subject; those quotes keep the old prefix, as the commits do.
+<!-- SECTION:NOTES:END -->
