@@ -1,12 +1,13 @@
 ---
 id: LUME-397
 title: Tasks are CANJA-<n>
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:35Z'
-updated_date: '2026-12-26T20:20:05Z'
+updated_date: '2026-12-27T02:57:22Z'
 field_updated_at:
-  content: '2026-12-26T20:20:05.862Z'
+  content: '2026-12-27T02:57:22.695Z'
+  status: '2026-12-27T02:57:22.695Z'
 labels:
   - lume-backlog
 dependencies:
@@ -16,6 +17,9 @@ ordinal: 318000
 workflow_history:
   - at: '2026-12-26T18:52:35Z'
     status: To Do
+  - at: '2026-12-27T02:57:22Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -45,3 +49,15 @@ Docs to update: README, doc-6, doc-7.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. One script, run once and not kept, changes `backlog/`: `task_prefix` and the repo labels in `config.yml`; each task's file name, id and repo label, the archive's and the drafts' included; and every task reference with a number, in tasks, drafts, milestones, the archive and documents. Dates, statuses, notes and line order are not touched.
+2. In task text, the old prefix with no task number stays: the commit rule quoted by finished tasks, the no-task prefix, and old branch names. They say what was true, or, in the rename's own tasks, name the old prefix on purpose.
+3. `commitlint.config.mjs` takes only the new prefix, and `renovate.json` uses it. The other scripts and workflows keep taking both, until CANJA-410.
+4. README, doc-6, doc-7 and the skills give the new ids, branches and repo labels. The README says what an old id in a commit is.
+5. Check by comparing every task's JSON before and after, field by field; creating a task in a copy; running the task checks and commitlint; and merging a status commit made on `main` after the branch was cut, since the workflow edits this task's file under its old name while the pull request is open.
+
+This pull request's commits and title already use the new prefix: its own commit rule refuses the old one.
+<!-- SECTION:PLAN:END -->
