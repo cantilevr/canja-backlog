@@ -1,13 +1,15 @@
 ---
 name: task
-description: How a lume task is implemented in a code repo, from reading it to its pull request. Read before starting, implementing, committing or opening a pull request for a CANJA task in lume-api, lume-console, lume-cellar, lume-site, lume-tokens, lume-cli, lume-designs, lume-brand, lume-infra or lume-backlog, and before answering a review on one.
+description: How a Canja task is implemented in a code repo, from reading it to its pull request. Read before starting, implementing, committing or opening a pull request for a CANJA task in canja-api, canja-console, canja-cellar, canja-site, canja-tokens, canja-cli, canja-designs, canja-brand, canja-infra or canja-backlog, and before answering a review on one.
 ---
 
-# Implementing a lume task
+# Implementing a Canja task
 
 ## 1. Read first
 
-- Pull `lume-backlog`, then read the task: `BACKLOG_CWD=../lume-backlog backlog task view CANJA-<n> --plain`.
+- Pull `canja-backlog`, then read the task:
+  `BACKLOG_CWD=../lume-backlog backlog task view CANJA-<n> --plain`. The folders on disk still have the
+  repos' old names: `canja-api` is in `lume-api` (doc-11).
 - Its deliverable in the release document, and the product and app documents it names.
 - The Glossary; the System overview if the task touches a deployable, a package, an address or the
   infrastructure; the Engineering conventions; and this repo's own docs.
@@ -19,8 +21,8 @@ description: How a lume task is implemented in a code repo, from reading it to i
   for a task with no milestone, the one its description names (`Integration branch: chore/...`; doc-6,
   Tasks with no milestone). If it does not exist in this repo yet, create it from `main` and push it.
 - Name the task branch `canja-<n>/<what-it-does>` (`canja-12/add-wines`).
-- In `lume-backlog`, the task branch comes from `main` and its pull request goes back into `main`
-  (doc-6, "lume-backlog's own tasks").
+- In `canja-backlog`, the task branch comes from `main` and its pull request goes back into `main`
+  (doc-6, "canja-backlog's own tasks").
 
 ## 3. Plan
 
@@ -34,7 +36,7 @@ description: How a lume task is implemented in a code repo, from reading it to i
 - Build the task's one outcome and nothing else. Something else worth doing becomes a draft for the
   user, not part of this pull request.
 - This repo's own docs (its README and `docs/`) are updated to match the code, in the same pull request.
-- In `lume-api`, the module's docs (its layer files, and each use case's file) are updated to match the
+- In `canja-api`, the module's docs (its layer files, and each use case's file) are updated to match the
   code, in the same pull request; the reviewer checks they match.
 - In an app, its patterns and page docs are updated to match the code, in the same pull request; the
   reviewer checks they match. Each task links the page doc and the design states it implements.
@@ -76,12 +78,12 @@ description: How a lume task is implemented in a code repo, from reading it to i
 - When it is reviewed (§5), mark it ready for review; the task moves to In Review, and to Done when it
   merges, with the plan and notes copied again each time.
 - Its description lists each acceptance criterion and the test or check that verifies it, and a "Docs to
-  update" section: what this task changed in a `lume-backlog` document, each item naming the document
-  and the section, or "none". It is applied in a `lume-backlog` pull request when this one merges
-  (doc-6, Doc updates). In `lume-backlog`, the documents change in the task's own pull request instead.
-- In `lume-tokens`, add the release label (doc-6).
+  update" section: what this task changed in a `canja-backlog` document, each item naming the document
+  and the section, or "none". It is applied in a `canja-backlog` pull request when this one merges
+  (doc-6, Doc updates). In `canja-backlog`, the documents change in the task's own pull request instead.
+- In `canja-tokens`, add the release label (doc-6).
 
 ## 8. Never
 
-- Write to `lume-backlog`, except in a `lume-backlog` task. Task status follows the pull request.
+- Write to `canja-backlog`, except in a `canja-backlog` task. Task status follows the pull request.
 - Merge the pull request. The user does.

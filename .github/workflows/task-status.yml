@@ -67,8 +67,8 @@ jobs:
           TASK: ${{ github.event.client_payload.task }}
           STAGE: ${{ github.event.client_payload.stage }}
           URL: ${{ steps.pr.outputs.url }}
-  # A merged task pull request's "Docs to update", applied by an agent in a lume-backlog pull request for
-  # the user to review, stacked on the doc pull requests still open (doc-6, Doc updates). lume-backlog's
+  # A merged task pull request's "Docs to update", applied by an agent in a canja-backlog pull request for
+  # the user to review, stacked on the doc pull requests still open (doc-6, Doc updates). canja-backlog's
   # own tasks change their docs in their own pull request. When the agent changes nothing, its
   # description goes on the task pull request as a comment instead, so no empty pull request joins the
   # stack.

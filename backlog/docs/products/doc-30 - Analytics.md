@@ -1,11 +1,11 @@
 ---
 id: doc-30
 title: Analytics
-type: specification
 created_date: '2026-11-21T01:20:00Z'
-updated_date: '2026-11-26T02:43:00Z'
+updated_date: '2026-12-27T03:12:41Z'
+type: specification
 ---
-What the restaurant learns from everything lume sees: what it sells, how its room and its bookings
+What the restaurant learns from everything Canja sees: what it sells, how its room and its bookings
 work, what things cost, who comes back, and what guests want.
 
 ## Who uses it
@@ -69,7 +69,7 @@ uc10 ..> : extend uc2
 | Guests | How many return, and how often | CRM |
 | Delivery | Sales by platform, and what the platforms' commissions cost | Delivery |
 | Staff | Hours worked against sales; tips | Team, Payments |
-| The guest menu | Which dishes guests open and filter for, and which they want but end up not getting, to set prices well | `lume-guest` |
+| The guest menu | Which dishes guests open and filter for, and which they want but end up not getting, to set prices well | `canja-guest` |
 
 ## Capabilities
 
@@ -89,6 +89,6 @@ In order of priority. How the order is set is in the README, under "How work is 
 | 10 | What changed and why, pointed out in the summary ("the steak's margin fell 8% since the supplier's price rose") | Medium | Medium | 2 |
 | 11 | Notices worth acting on, by email or WhatsApp | Medium | Medium | 1 |
 | 12 | The room: guests served, how long tables are used and how often they turn over, occupancy through the day, waiting time for guests who had to wait | Medium | Medium | 1, Floor 2 |
-| 13 | The guest menu: which dishes guests open and filter for, and which they want but end up not getting, recorded in `lume-guest` | Medium | Medium | 1, Menu 1 |
+| 13 | The guest menu: which dishes guests open and filter for, and which they want but end up not getting, recorded in `canja-guest` | Medium | Medium | 1, Menu 1 |
 | 14 | An agent that answers questions about the numbers in plain words | Medium | High | 1 |
 | 15 | A weekly look back in Console, made to be enjoyed | Medium | High | 1 |

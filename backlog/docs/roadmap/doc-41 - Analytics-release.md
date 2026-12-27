@@ -1,9 +1,9 @@
 ---
 id: doc-41
 title: Analytics release
-type: specification
 created_date: '2026-11-23T23:58:00Z'
-updated_date: '2026-11-26T02:43:00Z'
+updated_date: '2026-12-27T03:12:42Z'
+type: specification
 ---
 The deliverables of the Analytics release, in order. Each deliverable is one milestone, named after it
 ("Analytics: Weekly summary"). The numbers are capabilities in the product and app docs named before
@@ -23,6 +23,6 @@ them.
 | 10 | What changed and why | **Analytics:** 10 what changed and why, pointed out in the summary | Planned |
 | 11 | Notices | **Analytics:** 11 notices worth acting on, by email or WhatsApp | Planned |
 | 12 | The room | **Analytics:** 12 guests served, table use and turnover, occupancy, waiting times | Planned |
-| 13 | The guest menu | **Analytics:** 13 which dishes guests open, filter for and miss, recorded in `lume-guest` | Planned |
+| 13 | The guest menu | **Analytics:** 13 which dishes guests open, filter for and miss, recorded in `canja-guest` | Planned |
 | 14 | The agent | **Analytics:** 14 an agent that answers questions about the numbers | Planned |
 | 15 | The look back | **Analytics:** 15 a weekly look back in Console | Planned |

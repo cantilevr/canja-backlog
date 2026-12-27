@@ -1,9 +1,9 @@
 ---
 id: doc-29
 title: Stock
-type: specification
 created_date: '2026-11-21T01:08:00Z'
-updated_date: '2026-11-26T02:43:00Z'
+updated_date: '2026-12-27T03:12:41Z'
+type: specification
 ---
 What the restaurant holds, drawn down by what it sells and topped up from its suppliers.
 
@@ -49,7 +49,7 @@ uc11 ..> : extend uc9
 | Where | What happens there |
 |---|---|
 | Stock's module in Console | Items, recipes, suppliers, alert levels, orders to suppliers |
-| `lume-staff` | Receiving deliveries, recording waste, stocktakes, on a phone in the storeroom |
+| `canja-staff` | Receiving deliveries, recording waste, stocktakes, on a phone in the storeroom |
 
 ## What stock holds
 
@@ -67,14 +67,14 @@ In order of priority. How the order is set is in the README, under "How work is 
 |---|---|---|---|---|
 | 1 | Items, recipes for the dishes the restaurant tracks, and suppliers | High | Medium | Console 1 |
 | 2 | Sales draw stock down, through the recipes of tracked dishes | High | Medium | 1, Orders 1 |
-| 3 | Deliveries received by hand in `lume-staff`, with the prices paid | High | Medium | 1, Team 1 |
-| 4 | Stocktakes in `lume-staff`, which correct lume's numbers to what is on the shelves | High | Medium | 1, Team 1 |
+| 3 | Deliveries received by hand in `canja-staff`, with the prices paid | High | Medium | 1, Team 1 |
+| 4 | Stocktakes in `canja-staff`, which correct Canja's numbers to what is on the shelves | High | Medium | 1, Team 1 |
 | 5 | A dish turned off automatically when an ingredient runs out | Medium | Low | 2, Menu 4 |
 | 6 | A low-stock alert at a level set per item, with a default | Medium | Low | 2, Console 10 |
 | 7 | Waste and breakage recorded | Medium | Low | 1 |
 | 8 | Deliveries filled in by an agent that reads a photo or PDF of the supplier's invoice, prices included, for review | Medium | Medium | 3 |
 | 9 | Orders to suppliers, sent by email or WhatsApp | Medium | Medium | 1 |
-| 10 | Undo: the last delivery received, count or waste record undone, in `lume-staff` | Low | Low | 3 |
+| 10 | Undo: the last delivery received, count or waste record undone, in `canja-staff` | Low | Low | 3 |
 | 11 | Suggested quantities on orders to suppliers, which the user can change | Low | Medium | 9 |
 | 12 | How a dish's options change its recipe | Low | Medium | 1, Menu 6 |
 

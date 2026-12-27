@@ -1,9 +1,9 @@
 ---
 id: doc-32
-title: lume-pos
-type: specification
+title: canja-pos
 created_date: '2026-11-21T01:42:00Z'
-updated_date: '2026-11-21T01:42:00Z'
+updated_date: '2026-12-27T03:12:42Z'
+type: specification
 ---
 The shared tablet or screen at the counter, where staff take orders and payments. Several people use one
 device.
@@ -28,16 +28,16 @@ Everything is gated by a permission the staff member's role grants.
 
 ## Working offline
 
-When the internet drops, `lume-pos` keeps working on its own and catches up when the connection
+When the internet drops, `canja-pos` keeps working on its own and catches up when the connection
 returns:
 
-- Orders are taken as usual. Kitchen screens cannot receive them, so `lume-pos` prints them on a
+- Orders are taken as usual. Kitchen screens cannot receive them, so `canja-pos` prints them on a
   printer on the restaurant's local network.
 - Cash is taken as usual, and card payments are queued by the card reader.
 - Invoices: staff fill in a paper invoice from the restaurant's pre-printed book for the guest and
-  record its number on the sale. When the connection returns, lume records each one as a recovered
+  record its number on the sale. When the connection returns, Canja records each one as a recovered
   paper invoice, with nothing typed in again. A restaurant can skip the paper invoice and its number;
-  lume then issues the invoice when the connection returns.
+  Canja then issues the invoice when the connection returns.
 
 A 4G backup router is recommended alongside.
 
@@ -52,4 +52,4 @@ Portuguese and English.
 
 ## Look
 
-lume's branding.
+Canja's branding.

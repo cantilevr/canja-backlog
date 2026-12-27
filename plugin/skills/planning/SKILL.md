@@ -1,9 +1,9 @@
 ---
 name: planning
-description: How lume's work is planned into milestones and tasks, and the rules every task meets. Read before creating, changing, splitting or reordering a milestone, task or draft in lume-backlog, before cutting a release's next deliverable into a milestone, and before starting a milestone.
+description: How Canja's work is planned into milestones and tasks, and the rules every task meets. Read before creating, changing, splitting or reordering a milestone, task or draft in canja-backlog, before cutting a release's next deliverable into a milestone, and before starting a milestone.
 ---
 
-# Planning lume's work
+# Planning Canja's work
 
 ## 1. Read first
 
@@ -19,10 +19,10 @@ description: How lume's work is planned into milestones and tasks, and the rules
 - Only the next deliverable gets a milestone. One milestone is implemented at a time; while it is, the
   next one is prepared.
 - Before a release's first milestone, its whole design is drawn and signed off together. In
-  `lume-api`: every class it builds, `shared`'s and `platform`'s included, by module and layer, and
+  `canja-api`: every class it builds, `shared`'s and `platform`'s included, by module and layer, and
   every use case's own file with its complete flow through every class. In each app it touches: its
   patterns, every page's doc (each state, with its text in both languages), and every state's design
-  in `lume-designs`. Each task's diagrams, page docs and design states are cut from them.
+  in `canja-designs`. Each task's diagrams, page docs and design states are cut from them.
 
 ## 3. Tasks
 
@@ -30,7 +30,7 @@ description: How lume's work is planned into milestones and tasks, and the rules
   sitting. If it needs a description of several things to make sense, it is two tasks.
 - Work across repos is split into one task per repo, linked by dependencies (CANJA-13 depends on
   CANJA-12).
-- A task that creates or changes structure in `lume-api` carries a mermaid `classDiagram` of it, and
+- A task that creates or changes structure in `canja-api` carries a mermaid `classDiagram` of it, and
   the `sequenceDiagram` of each flow it changes inside the server, signed off with the task.
 - What a guest or staff member goes through (the user-facing flows) is settled in the task's acceptance
   criteria; when the task merges, those flows move into the product document through "Docs to

@@ -1,9 +1,9 @@
 ---
 id: doc-17
-title: lume-staff
-type: specification
+title: canja-staff
 created_date: '2026-11-20T20:09:00Z'
-updated_date: '2026-11-21T01:08:00Z'
+updated_date: '2026-12-27T03:12:42Z'
+type: specification
 ---
 The app each staff member uses on their own phone, signed in as themselves. It gives them their part of
 Team, and the products their role allows.
@@ -40,4 +40,4 @@ Portuguese and English.
 
 ## Look
 
-lume's branding.
+Canja's branding.

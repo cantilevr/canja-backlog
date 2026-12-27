@@ -1,15 +1,16 @@
 ---
 id: doc-11
 title: Workspace
-type: guide
 created_date: '2026-11-20T14:12:00Z'
-updated_date: '2026-12-23T20:47:51Z'
+updated_date: '2026-12-27T03:13:20Z'
+type: guide
 ---
-How lume's repos sit on disk and how agents work in them.
+How Canja's repos sit on disk and how agents work in them.
 
 ## Layout
 
-Every repo is a sibling directory under `~/projects/cantilevr/lume/`:
+Every repo is a sibling directory under `~/projects/cantilevr/lume/`. The folders have the repos' old
+names: `canja-api` is in `lume-api/`.
 
 ```
 ~/projects/cantilevr/lume/
@@ -30,20 +31,20 @@ Every repo is a sibling directory under `~/projects/cantilevr/lume/`:
 
 - An agent runs inside the repo it changes, so that repo's `CLAUDE.md`, hooks and permissions apply. A
   task that touches two repos gets one session per repo.
-- The parent `CLAUDE.md` says the docs are in `lume-backlog` and points to the `cantilevr` skills.
-- The skills are in the `cantilevr` plugin, whose source is `lume-backlog/plugin/`. Each lume repo
+- The parent `CLAUDE.md` says the docs are in `canja-backlog` and points to the `cantilevr` skills.
+- The skills are in the `cantilevr` plugin, whose source is `canja-backlog`'s `plugin/`. Each Canja repo
   enables it in its committed `.claude/settings.json`, so other projects never see it. It loads in place
-  from the `lume-backlog` checkout, so a changed skill applies from the next session (or
+  from the `canja-backlog` checkout, so a changed skill applies from the next session (or
   `/reload-plugins`), with no version bump.
 - Worktrees stay under `~/projects/cantilevr/lume/`, so the parent `CLAUDE.md` still applies. Claude
   Code's default, inside the repo, already does.
 - It works in the terminal, the desktop app and VS Code on this machine. Cloud sessions load no plugins,
-  so lume's agent workflow is local.
+  so Canja's agent workflow is local.
 
 ## Setup
 
-Once per machine, add `lume-backlog` as a local marketplace. This makes the plugin available and turns
-nothing on:
+Once per machine, add `canja-backlog`'s folder as a local marketplace. This makes the plugin available
+and turns nothing on:
 
 ```
 claude plugin marketplace add ~/projects/cantilevr/lume/lume-backlog

@@ -1,9 +1,9 @@
 ---
 id: doc-18
 title: Floor
-type: specification
 created_date: '2026-11-20T20:29:00Z'
-updated_date: '2026-11-26T02:43:00Z'
+updated_date: '2026-12-27T03:12:40Z'
+type: specification
 ---
 The restaurant's room: its tables, where they are, and what is happening at each one. The manager draws
 the room in Console, and the room manager runs it live at the entrance.
@@ -46,8 +46,8 @@ room --> uc9
 | Where | What happens there |
 |---|---|
 | Floor's module in Console | Drawing rooms and tables on the floor plan; the expected length of stay |
-| `lume-floor` | Running the room live, on a shared tablet at the entrance |
-| `lume-staff` | The same as `lume-floor`, on a phone |
+| `canja-floor` | Running the room live, on a shared tablet at the entrance |
+| `canja-staff` | The same as `canja-floor`, on a phone |
 
 ## What the floor holds
 
@@ -74,13 +74,13 @@ In order of priority. How the order is set is in the README, under "How work is 
 | # | Capability | Value | Effort | Needs |
 |---|---|---|---|---|
 | 1 | Rooms and tables drawn on a floor plan, in Console | High | Medium | Console 1 |
-| 2 | Every table's state, live in `lume-floor`, set by hand (free, seated, cleaning); seating walk-ins | High | High | 1, Team 2, Team 3 |
+| 2 | Every table's state, live in `canja-floor`, set by hand (free, seated, cleaning); seating walk-ins | High | High | 1, Team 2, Team 3 |
 | 3 | A waiting list for walk-ins when the restaurant is full, with a text message sent automatically when their table is free | High | Medium | 2 |
 | 4 | An expected length of stay, set by the restaurant, used to estimate when tables free up, and an estimated wait for each party on the waiting list. A table can be used more than once in a service, and bookings are not tied to fixed times | Medium | Low | 3 |
 | 5 | Tables joined for bigger groups | Medium | Medium | 2 |
 | 6 | A suggested table for arriving guests, from their party size and the tables free | Medium | Low | 2 |
-| 7 | Undo: the last change to a table undone, in `lume-floor` | Low | Low | 2 |
-| 8 | The floor in `lume-staff`, on a phone | Low | Medium | 2, Team 1 |
+| 7 | Undo: the last change to a table undone, in `canja-floor` | Low | Low | 2 |
+| 8 | The floor in `canja-staff`, on a phone | Low | Medium | 2, Team 1 |
 | 9 | The Ordered and Paying states, set automatically | Medium | Low | 2, Orders 1, Payments 1 |
 
 Bookings on the floor are Reservations': the Reserved state and seating from a booking (Reservations 1), bookings placed on tables and the suggested table taking bookings into account (Reservations 5, 11). The consent to marketing asked when a guest joins the waiting list is CRM's (CRM 2).

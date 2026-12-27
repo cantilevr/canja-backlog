@@ -14,6 +14,6 @@
 
 ## Docs to update
 
-<!-- What this task changed in a lume-backlog document, each item naming the document and the section; or "none". A lume-backlog task changes them in this pull request. -->
+<!-- What this task changed in a canja-backlog document, each item naming the document and the section; or "none". A canja-backlog task changes them in this pull request. -->
 
 none

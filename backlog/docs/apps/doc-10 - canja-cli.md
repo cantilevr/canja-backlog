@@ -1,12 +1,12 @@
 ---
 id: doc-10
-title: lume-cli
-type: specification
+title: canja-cli
 created_date: '2026-11-20T13:32:00Z'
-updated_date: '2026-12-03T11:47:51Z'
+updated_date: '2026-12-27T03:12:42Z'
+type: specification
 ---
-lume's internal command-line tool. You use it to invite customers and turn products on. It runs on your
-machine and calls `lume-api`'s admin endpoints with an API key, given to it from the environment.
+Canja's internal command-line tool. You use it to invite customers and turn products on. It runs on your
+machine and calls `canja-api`'s admin endpoints with an API key, given to it from the environment.
 
 ## Who uses it
 

@@ -1,9 +1,9 @@
 ---
 id: doc-25
-title: lume-kitchen
-type: specification
+title: canja-kitchen
 created_date: '2026-11-20T21:51:00Z'
-updated_date: '2026-11-20T23:25:00Z'
+updated_date: '2026-12-27T03:12:42Z'
+type: specification
 ---
 The screen at a kitchen station. Shared by everyone working the station, with no sign-in of their own.
 
@@ -28,4 +28,4 @@ Portuguese and English.
 
 ## Look
 
-lume's branding.
+Canja's branding.

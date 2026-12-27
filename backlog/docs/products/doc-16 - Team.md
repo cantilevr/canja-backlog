@@ -1,12 +1,12 @@
 ---
 id: doc-16
 title: Team
-type: specification
 created_date: '2026-11-20T20:05:00Z'
-updated_date: '2026-11-26T02:43:00Z'
+updated_date: '2026-12-27T03:12:40Z'
+type: specification
 ---
 The restaurant's team: who works there, in which role, and when. The owner or manager runs it in
-Console; staff see their part in `lume-staff`.
+Console; staff see their part in `canja-staff`.
 
 ## Who uses it
 
@@ -23,7 +23,7 @@ systemBoundary team["Team"]
   uc5("5 See their schedule")
   uc6("6 Clock in and out")
   uc7("7 Undo a clock-in or clock-out")
-  uc8("8 Clock in by signing in to lume-pos")
+  uc8("8 Clock in by signing in to canja-pos")
 end
 owner --> uc1
 owner --> uc2
@@ -41,7 +41,7 @@ uc8 --|> uc6
 | Where | What happens there |
 |---|---|
 | Team's module in Console | Team members, roles and shifts |
-| `lume-staff` | A staff member's schedule, clocking in and out |
+| `canja-staff` | A staff member's schedule, clocking in and out |
 | The POS app | Signing in with a PIN clocks a staff member in; signing out clocks them out |
 
 ## Capabilities
@@ -50,14 +50,14 @@ In order of priority. How the order is set is in the README, under "How work is 
 
 | # | Capability | Value | Effort | Needs |
 |---|---|---|---|---|
-| 1 | Team members, invited by the owner or manager, who sign in to `lume-staff` | High | Medium | Console 1 |
+| 1 | Team members, invited by the owner or manager, who sign in to `canja-staff` | High | Medium | Console 1 |
 | 2 | Roles: a fixed set every account has, which decide what each person can do in each product | High | Medium | 1 |
 | 3 | A personal PIN for each team member, for the shared devices | High | Low | 1 |
 | 4 | Shifts: who works when | High | Medium | 1 |
-| 5 | Schedule: staff see their own shifts in `lume-staff` | Medium | Low | 4 |
-| 6 | Clocking in and out in `lume-staff` | Medium | Medium | 1 |
-| 7 | Undo: the last clock-in or clock-out undone, in `lume-staff` and `lume-pos` | Low | Low | 6 |
-| 8 | Clocking in and out by signing in to and out of `lume-pos` with a PIN | Medium | Low | 3, Orders 1 |
+| 5 | Schedule: staff see their own shifts in `canja-staff` | Medium | Low | 4 |
+| 6 | Clocking in and out in `canja-staff` | Medium | Medium | 1 |
+| 7 | Undo: the last clock-in or clock-out undone, in `canja-staff` and `canja-pos` | Low | Low | 6 |
+| 8 | Clocking in and out by signing in to and out of `canja-pos` with a PIN | Medium | Low | 3, Orders 1 |
 
 Venues, with each team member assigned to one or more of them, are Console's (Console 13).
 

@@ -1,11 +1,11 @@
 ---
 id: doc-45
 title: Use case views
-type: other
 created_date: '2026-11-25T22:15:00Z'
-updated_date: '2026-12-17T22:49:55Z'
+updated_date: '2026-12-27T03:12:40Z'
+type: other
 ---
-Which of the API's use cases each capability is built from. The API's own docs, in `lume-api`,
+Which of the API's use cases each capability is built from. The API's own docs, in `canja-api`,
 describe its use cases without naming clients; this maps them back. Rows are added as each release is
 designed.
 
@@ -21,6 +21,6 @@ designed.
 | Cellar 3, the catalogue from the seller's agent | List the wines, Get a wine, Add a wine, Add wines, Change a wine, Remove a wine, Publish a wine, Unpublish a wine, Suggest producers, regions and grapes |
 | Cellar 4, the cart | Get a seller, List a seller's wines, by their ids |
 | Cellar 6, import | Prepare an import upload, Start an import, Run an import, Get an import, Delete finished imports |
-| `lume-cli` 1, invite | Invite the owner, and through it, Send a sign-in email |
-| `lume-cli` 2, products on or off | Turn a product on, Turn a product off |
-| `lume-cli` 4, list accounts | List every account |
+| `canja-cli` 1, invite | Invite the owner, and through it, Send a sign-in email |
+| `canja-cli` 2, products on or off | Turn a product on, Turn a product off |
+| `canja-cli` 4, list accounts | List every account |

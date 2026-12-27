@@ -11,7 +11,7 @@ This project uses Backlog.md for tasks (plans, acceptance criteria, Q&A), drafts
 
 ## This repo
 
-This repo holds lume's business documents, the vision and roadmap, decisions that cross deployables,
+This repo holds Canja's business documents, the vision and roadmap, decisions that cross deployables,
 and every task for every repo. A doc or decision that concerns only one deployable goes in that
 deployable's repo instead. README.md describes the layout.
 

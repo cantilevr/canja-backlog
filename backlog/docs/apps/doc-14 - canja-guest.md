@@ -1,9 +1,9 @@
 ---
 id: doc-14
-title: lume-guest
-type: specification
+title: canja-guest
 created_date: '2026-11-20T16:50:00Z'
-updated_date: '2026-11-21T00:59:00Z'
+updated_date: '2026-12-27T03:12:42Z'
+type: specification
 ---
 The app restaurant guests use, for every product that faces them. It is web-only: a guest opens it from
 a QR code or a link, does what they came for, and needs no account.
@@ -35,7 +35,7 @@ offers it.
 
 ## Look
 
-Every restaurant's guest app carries lume's branding.
+Every restaurant's guest app carries Canja's branding.
 
 ## Not planned
 

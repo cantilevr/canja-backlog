@@ -1,11 +1,11 @@
 ---
 id: doc-47
 title: Brand
-type: other
 created_date: '2026-12-23T16:08:12Z'
-updated_date: '2026-12-23T20:47:51Z'
+updated_date: '2026-12-27T03:13:08Z'
+type: other
 ---
-How Canja, the new name of lume, is named, speaks and appears.
+How Canja is named, speaks and appears.
 
 ## Name
 
@@ -67,12 +67,13 @@ Plain words, translated into the reader's language. Only "Canja" is the same eve
 | App do restaurante | Restaurant app |
 | Agentes | Agents |
 
-Console is shown to customers as Canja. Code and repos keep their own names.
+Console is shown to customers as Canja. The code and the repos use Canja too, with product names in
+English: customers read Garrafeira, and its repo is `canja-cellar`.
 
 ## Logo
 
 The word "canja." in its own letters: the C hugs the a, and the full stop is tomato. The files are
-in [`lume-brand`](https://github.com/cantilevr/lume-brand), with the drawing's measurements in its
+in [`canja-brand`](https://github.com/cantilevr/canja-brand), with the drawing's measurements in its
 `RULES.md` and the boards that show how it got there in `canvas/`.
 
 | Version | Used |

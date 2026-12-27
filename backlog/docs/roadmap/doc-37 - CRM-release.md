@@ -1,9 +1,9 @@
 ---
 id: doc-37
 title: CRM release
-type: specification
 created_date: '2026-11-23T23:47:00Z'
-updated_date: '2026-11-26T02:43:00Z'
+updated_date: '2026-12-27T03:12:41Z'
+type: specification
 ---
 The deliverables of the CRM release, in order. Each deliverable is one milestone, named after it
 ("CRM: Campaigns"). The numbers are capabilities in the product and app docs named before them.
@@ -12,7 +12,7 @@ The deliverables of the CRM release, in order. Each deliverable is one milestone
 |---|---|---|---|
 | 1 | Guest records | **CRM:** 1 guest records built from bookings, matched by phone number | Planned |
 | 2 | Consent | **CRM:** 2 consent to marketing, asked when a guest books or joins the waiting list | Planned |
-| 3 | History at arrival | **CRM:** 3 a guest's history shown to staff when they arrive, in `lume-floor` | Planned |
+| 3 | History at arrival | **CRM:** 3 a guest's history shown to staff when they arrive, in `canja-floor` | Planned |
 | 4 | Campaigns | **CRM:** 4 campaigns by SMS and WhatsApp, to guests who consented | Planned |
 | 5 | Waiting-list guests | **CRM:** 5 guest records from the waiting list | Planned |
 | 6 | Review request | **CRM:** 6 a review request after a visit | Planned |
@@ -29,5 +29,5 @@ Low-value deliverables, in the order customers ask for them.
 
 | Deliverable | Brings |
 |---|---|
-| History on a phone | **CRM:** 10 a guest's history in `lume-staff` |
+| History on a phone | **CRM:** 10 a guest's history in `canja-staff` |
 | TheFork reviews | **CRM:** 11 reviews from TheFork, with partner access |
