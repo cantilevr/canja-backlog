@@ -1,12 +1,13 @@
 ---
 id: CANJA-435
 title: New Pages projects build Console and the site
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T20:20:02Z'
-updated_date: '2026-12-26T20:27:39Z'
+updated_date: '2026-12-27T04:53:31Z'
 field_updated_at:
-  content: '2026-12-26T20:27:39.336Z'
+  content: '2026-12-27T04:53:31.684Z'
+  status: '2026-12-27T04:53:31.683Z'
 labels:
   - canja-infra
 dependencies:
@@ -21,6 +22,9 @@ ordinal: 356000
 workflow_history:
   - at: '2026-12-26T20:20:03Z'
     status: To Do
+  - at: '2026-12-27T04:53:31Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -51,3 +55,12 @@ Docs to update: canja-infra `docs/README.md` (Console, The site).
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `terraform/cloudflare.tf`: add two `cloudflare_pages_project` resources, `canja_console` and `canja_site`, named `canja-console` and `canja-site` and built from the renamed repos. Their build settings and variables equal the old projects'.
+- `lume-console`, `lume-site`, their domains and their DNS records are left as they are, so the plan should be 2 to add, 0 to change, 0 to destroy.
+- The old resources are not turned into a `for_each` with the new ones: CANJA-436 deletes them, and moving their addresses in the state would put the projects that serve production in this plan.
+- `docs/README.md` (Console, The site): the two projects of each repo, and which one serves the domain.
+<!-- SECTION:PLAN:END -->
