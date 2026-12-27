@@ -2,7 +2,7 @@
 id: doc-6
 title: Development lifecycle
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-27T02:58:34Z'
+updated_date: '2026-12-27T03:03:02Z'
 type: guide
 ---
 How work goes from a task to production, across every repo.
@@ -131,8 +131,9 @@ workflows and scripts here take the old names and the new ones alike:
 - Tasks: every task is `CANJA-<n>`, with the number it had as `LUME-<n>`. Task events and task branches
   take either prefix (`lume-<n>/` and `canja-<n>/`), an event finds its task by number, and what the
   workflows commit carries the prefix `backlog/config.yml` has.
-- Commits and pull request titles: this repo takes `CANJA-<n>` only. A code repo takes `LUME-<n>` until
-  the task that renames its contents changes its commit rule.
+- Commits and pull request titles: this repo takes `CANJA-<n>` only. A code repo takes `LUME-<n>`,
+  and its release workflow knows a task branch only as `lume-<n>/`, until the task that renames its
+  contents.
 
 ## Doc updates
 

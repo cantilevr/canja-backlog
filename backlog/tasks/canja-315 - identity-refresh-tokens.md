@@ -105,7 +105,7 @@ From identity's `use-cases/refresh-tokens.md`, `application.md`, `domain.md` and
 - `Role` has only `OWNER`, so `MEMBERSHIP_GONE` is tested by removing the membership.
 - CI's `check` ran out of memory compiling the tests (`GC overhead limit exceeded`), as it had on CANJA-308 and CANJA-314: the repo had no `gradle.properties`. Agreed with the user to add one here, giving Gradle and the Kotlin compiler 2 GB each, noted in `patterns/testing.md`.
 - `GetAccountToolTest`'s logging test then failed in CI as it had on CANJA-308: `RequestBoundary` writes a request's line after the answer is sent, so a test calling over HTTP could read the output before it. `LogLines.afterRequest`/`requestLine` wait for that line (the request's last), used by `GetAccountToolTest`, `McpEndpointTest` and `RequestBoundaryTest`. Fixed here, as the user asked.
-- Reviewed by a fresh-context reviewer: four findings (a redundant `isEnded` guard, two `refresh-tokens.md` mismatches, the 429 web test sharing its address with the class), all fixed in `CANJA-315: refresh checks only what its flow names`; nothing open.
+- Reviewed by a fresh-context reviewer: four findings (a redundant `isEnded` guard, two `refresh-tokens.md` mismatches, the 429 web test sharing its address with the class), all fixed in `LUME-315: refresh checks only what its flow names`; nothing open.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

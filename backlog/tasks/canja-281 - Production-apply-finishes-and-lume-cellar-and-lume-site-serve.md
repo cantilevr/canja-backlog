@@ -17,7 +17,7 @@ ordinal: 226000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-When Cellar: Shared catalogue landed (2026-12-17), the terraform apply on lume-infra's main (run 50143131259, "CANJA-276: record lume-api 4.15.2") failed partway. Resources that depended on a failed one were never made, so production is half up: console.lumeserve.com and the API serve, but cellar.lumeserve.com and lumeserve.com do not.
+When Cellar: Shared catalogue landed (2026-12-17), the terraform apply on lume-infra's main (run 50143131259, "LUME-276: record lume-api 4.15.2") failed partway. Resources that depended on a failed one were never made, so production is half up: console.lumeserve.com and the API serve, but cellar.lumeserve.com and lumeserve.com do not.
 
 The apply's errors:
 - `sentry_project.cellar`: "Unable to remove default key", 403 "You do not have permission to perform this action". So `sentry_key.cellar` and the Kubernetes Secret `lume-cellar-terraform` (its only value is `SENTRY_DSN`) were never made, and the lume-cellar pod sits in `CreateContainerConfigError`: secret "lume-cellar-terraform" not found. Argo CD shows lume-cellar Progressing.
