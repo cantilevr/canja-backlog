@@ -1,13 +1,13 @@
 ---
 id: CANJA-390
 title: 'canja-site: take canja-tokens 0.0.x'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T14:56:32Z'
-updated_date: '2026-12-27T21:35:55Z'
+updated_date: '2026-12-27T21:43:03Z'
 field_updated_at:
-  content: '2026-12-27T21:35:55.058Z'
-  status: '2026-12-27T21:35:55.058Z'
+  status: '2026-12-27T21:43:03.402Z'
+  content: '2026-12-27T21:43:03.402Z'
 labels:
   - canja-site
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-27T21:35:55Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T21:43:03Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -52,3 +55,11 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - `@cantilevr/canja-tokens` 0.0.1 takes the place of `lume-tokens` 0.3.0, in `package.json`, the style import, the PostCSS, Stylelint and ESLint settings, and the docs.
 - Its sizes are in rem where they were in px. Every page is compared before and after at a 16px root, in both languages, on a phone and on a desktop, in Chromium and WebKit.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Between lume-tokens 0.3.0 and canja-tokens 0.0.1, the values the site uses are the same at a 16px root, written in rem. The new `--breakpoint-sm` and the control height for touch screens aren't used here.
+- Text, spacing and the breakpoint now follow the text size set in the browser, where most stayed fixed before. At double the default size on a 390px phone, 8 of the 11 pages scroll sideways: by 30 to 51px before this change, 46 to 67px after. On a 320px one, by up to 121px before and 137px after, and two pages that didn't now do, by 26px. The provider's email address, which doesn't wrap, is a cause. Left as it is.
+- The docs give the breakpoint and the column in rem, and say the tokens have more than one breakpoint: lint now accepts `--breakpoint-sm` too.
+<!-- SECTION:NOTES:END -->
