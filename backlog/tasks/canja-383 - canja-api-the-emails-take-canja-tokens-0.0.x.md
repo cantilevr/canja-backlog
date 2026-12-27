@@ -1,13 +1,13 @@
 ---
 id: CANJA-383
 title: 'canja-api: the emails take canja-tokens 0.0.x'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T14:56:30Z'
-updated_date: '2026-12-27T16:15:00Z'
+updated_date: '2026-12-27T16:23:52Z'
 field_updated_at:
-  content: '2026-12-27T16:15:00.293Z'
-  status: '2026-12-27T16:15:00.293Z'
+  status: '2026-12-27T16:23:52.421Z'
+  content: '2026-12-27T16:23:52.421Z'
 labels:
   - canja-api
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-27T16:15:00Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T16:23:52Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -56,3 +59,9 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - The test that renders every email also checks that no size is in rem.
 - `docs/modules/notification/emails.md` says where px comes from; the README and the emails action name the new package.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- 0.0.1's colours and font are the ones 0.1.0 had; only the sizes changed, from px to rem.
+<!-- SECTION:NOTES:END -->
