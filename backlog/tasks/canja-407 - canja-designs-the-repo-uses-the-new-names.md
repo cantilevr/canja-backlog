@@ -1,12 +1,13 @@
 ---
 id: CANJA-407
 title: 'canja-designs: the repo uses the new names'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:38Z'
-updated_date: '2026-12-26T20:20:09Z'
+updated_date: '2026-12-27T04:31:23Z'
 field_updated_at:
-  content: '2026-12-26T20:20:09.159Z'
+  content: '2026-12-27T04:31:23.076Z'
+  status: '2026-12-27T04:31:23.076Z'
 labels:
   - canja-designs
 dependencies:
@@ -17,6 +18,9 @@ ordinal: 328000
 workflow_history:
   - at: '2026-12-26T18:52:38Z'
     status: To Do
+  - at: '2026-12-27T04:31:23Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -43,3 +47,15 @@ Docs to update: canja-designs `README.md` and `docs/`, where they name a repo or
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. The first commit, before this opens, holds the commit rule and `report-task-status.yml`, so the title passes and the task moves.
+2. `renovate.json`'s prefix follows. This repo has no release, no bot secrets and no task-branch pattern.
+3. `CLAUDE.md` and the README name the repos and the platform as they are now.
+4. The viewer's own titles: the page's title, its heading and the apps' names.
+5. `package.json`'s own name, since no later task covers it.
+6. Unchanged: the designs' texts in `src/console/text.ts` (the new brand's designs) and the tokens package (the version tasks).
+7. Check: commitlint on both prefixes, the build, the viewer in a browser, and a list of every lume left.
+<!-- SECTION:PLAN:END -->
