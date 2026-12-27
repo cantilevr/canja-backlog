@@ -1,13 +1,13 @@
 ---
 id: CANJA-402
 title: 'canja-cellar: the repo uses the new names'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:36Z'
-updated_date: '2026-12-27T04:01:21Z'
+updated_date: '2026-12-27T04:04:58Z'
 field_updated_at:
-  content: '2026-12-27T04:01:21.124Z'
-  status: '2026-12-27T04:01:21.124Z'
+  status: '2026-12-27T04:04:58.508Z'
+  content: '2026-12-27T04:04:58.509Z'
 labels:
   - canja-cellar
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-27T04:01:21Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T04:04:58Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -58,3 +61,12 @@ Docs to update: canja-cellar `README.md` and `docs/`, where they name a repo or 
 5. Unchanged: the packages (CANJA-386), the end-to-end tests' API image (CANJA-385), and the code's own names: the `x-lume-*` headers, `LUME_API_URL`, the Sentry release and the end-to-end project (chore/canja-code); and the chart's name.
 6. Check: `record-version.sh` run against a local copy of canja-infra, commitlint on both prefixes, the workflows' YAML, and a list of every lume left. After the merge: the image and the version recorded.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The docs call the platform Canja, except where they quote what buyers see today, such as "Made with lume" (CANJA-425), or a name the code uses (CANJA-418).
+- `e2e/` still runs the `lume-api` image, whose newest version stays 7.0.0 now that the API publishes as `canja-api`; CANJA-385 changes it.
+- Until chore/canja-names lands, a rebuild needs `--ref chore/canja-names`, as the task says; `docs/conventions.md` gives the command for after it.
+- The release this merge makes writes to `environments/production/canja-cellar` on canja-infra's `chore/canja-names`, where CANJA-400 made it.
+<!-- SECTION:NOTES:END -->
