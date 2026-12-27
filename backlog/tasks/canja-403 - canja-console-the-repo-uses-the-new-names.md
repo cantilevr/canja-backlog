@@ -1,13 +1,13 @@
 ---
 id: CANJA-403
 title: 'canja-console: the repo uses the new names'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:37Z'
-updated_date: '2026-12-27T04:07:30Z'
+updated_date: '2026-12-27T04:13:27Z'
 field_updated_at:
-  content: '2026-12-27T04:07:30.766Z'
-  status: '2026-12-27T04:07:30.766Z'
+  status: '2026-12-27T04:13:27.095Z'
+  content: '2026-12-27T04:13:27.095Z'
 labels:
   - canja-console
 dependencies:
@@ -21,6 +21,9 @@ workflow_history:
   - at: '2026-12-27T04:07:30Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T04:13:27Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -57,3 +60,11 @@ Docs to update: canja-console `README.md` and `docs/`, where they name a repo or
 4. Unchanged: the packages (CANJA-388), the end-to-end tests' API image (CANJA-387), what people read (chore/canja-domain), and the code's, scripts' and tests' own names (chore/canja-code).
 5. Check: commitlint on both prefixes, the release's branch pattern, the workflows' YAML, and a list of every lume left. After the merge: the release.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The docs call the platform Canja, except where they quote what people read today, such as the tab titles (chore/canja-domain), or a name in use.
+- `e2e/` still runs the `lume-api` image, whose newest version stays 7.0.0 now that the API publishes as `canja-api`. `docs/patterns/testing.md` said it was the running milestone's latest, and now says this. CANJA-387 changes the image.
+- Until chore/canja-names lands, a rebuild needs `--ref chore/canja-names`.
+<!-- SECTION:NOTES:END -->
