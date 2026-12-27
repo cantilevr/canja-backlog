@@ -1,13 +1,13 @@
 ---
 id: CANJA-401
 title: 'canja-api: the repo uses the new names'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:36Z'
-updated_date: '2026-12-27T03:58:53Z'
+updated_date: '2026-12-27T04:00:14Z'
 field_updated_at:
-  status: '2026-12-27T03:58:53.046Z'
-  content: '2026-12-27T03:58:53.047Z'
+  status: '2026-12-27T04:00:14.064Z'
+  content: '2026-12-27T04:00:14.064Z'
 labels:
   - canja-api
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-27T03:58:53Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T04:00:14Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3, 4], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -39,17 +43,17 @@ Docs to update: canja-api `README.md` and `docs/`, where they name a repo or a t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A CANJA- pull request passes its checks and moves its task, and a LUME- title is refused
-- [ ] #2 Its workflows, scripts, README and docs name no lume-* repo or LUME_BOT_* secret
-- [ ] #3 A merge publishes ghcr.io/cantilevr/canja-api and records its version in canja-infra
-- [ ] #4 PACKAGES_READ_TOKEN and the cluster can pull the new image
+- [x] #1 A CANJA- pull request passes its checks and moves its task, and a LUME- title is refused
+- [x] #2 Its workflows, scripts, README and docs name no lume-* repo or LUME_BOT_* secret
+- [x] #3 A merge publishes ghcr.io/cantilevr/canja-api and records its version in canja-infra
+- [x] #4 PACKAGES_READ_TOKEN and the cluster can pull the new image
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -72,3 +76,9 @@ Docs to update: canja-api `README.md` and `docs/`, where they name a repo or a t
 - Until chore/canja-names lands, a rebuild needs `--ref chore/canja-names`, as the task says; `docs/patterns/testing.md` gives the command for after it.
 - The release this merge makes writes to `environments/production/canja-api` on canja-infra's `chore/canja-names`, where CANJA-400 made it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-api/pull/158
+<!-- SECTION:FINAL_SUMMARY:END -->
