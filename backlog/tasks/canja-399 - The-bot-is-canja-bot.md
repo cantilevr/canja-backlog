@@ -1,13 +1,13 @@
 ---
 id: CANJA-399
 title: The bot is canja-bot
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:35Z'
-updated_date: '2026-12-27T03:27:16Z'
+updated_date: '2026-12-27T03:29:09Z'
 field_updated_at:
-  status: '2026-12-27T03:27:16.873Z'
-  content: '2026-12-27T03:22:29.696Z'
+  status: '2026-12-27T03:29:09.786Z'
+  content: '2026-12-27T03:29:09.786Z'
 labels:
   - canja-backlog
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-27T03:27:16Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T03:29:09Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -37,16 +41,16 @@ Docs to update: doc-6, doc-7, and the infra repo's `docs/README.md` (The GitHub 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The bot's commits and pull requests are canja-bot's
-- [ ] #2 The organisation has the CANJA_BOT_* secrets, with the same access as the old ones, and this repo's workflows use them
-- [ ] #3 The bot still bypasses the rulesets it bypassed, and Argo CD still reads the infra repo
+- [x] #1 The bot's commits and pull requests are canja-bot's
+- [x] #2 The organisation has the CANJA_BOT_* secrets, with the same access as the old ones, and this repo's workflows use them
+- [x] #3 The bot still bypasses the rulesets it bypassed, and Argo CD still reads the infra repo
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -60,3 +64,17 @@ Docs to update: doc-6, doc-7, and the infra repo's `docs/README.md` (The GitHub 
 
 It merges only once the App is renamed and both secrets exist: the merged workflows read nothing else.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The name canja-bot was free. The App kept its id, client ID, installation and permissions.
+- The old key is still active in GitHub: Argo CD signs in with it, and the code repos' workflows until each one's rename task.
+- `allowed_bots` is only used when a code repo's task merges with docs to update, so its first real run is the first such merge.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-backlog/pull/120
+<!-- SECTION:FINAL_SUMMARY:END -->
