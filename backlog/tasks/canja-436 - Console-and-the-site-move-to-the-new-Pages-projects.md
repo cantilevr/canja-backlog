@@ -4,10 +4,10 @@ title: Console and the site move to the new Pages projects
 status: Done
 assignee: []
 created_date: '2026-12-26T20:20:03Z'
-updated_date: '2026-12-27T12:32:46Z'
+updated_date: '2026-12-27T12:39:36Z'
 field_updated_at:
   status: '2026-12-27T05:20:35.354Z'
-  content: '2026-12-27T12:32:46.678Z'
+  content: '2026-12-27T12:39:36.507Z'
 labels:
   - canja-infra
 dependencies:
@@ -58,14 +58,15 @@ Docs to update: canja-infra `docs/README.md` (Console, The site).
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-CANJA-436 moved the site to the Pages project `canja-site` (cantilevr/canja-infra#63) and deletes the old ones (cantilevr/canja-infra#64). `docs/conventions.md`, Deploys, names the new project. No code changes.
+CANJA-436 moved the site to the Pages project `canja-site` (cantilevr/canja-infra#63) and deleted the old ones (cantilevr/canja-infra#64). `docs/conventions.md`, Deploys, names the new project. No code changes.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-- The task has said Done since canja-infra#63 merged, with every criterion ticked, and the workflow never moves a task back (doc-6, Task status). #2 and #3 are not true until canja-infra#64 has landed and a push has been seen to build, so CANJA-409 waits for that.
-- This is the first push to the repo since `canja-site` was made, so it also shows whether the project builds on a push. canja-infra#64 waits for that.
+- The task has said Done since canja-infra#63 merged, with every criterion ticked, and the workflow never moves a task back (doc-6, Task status). #3 is true since canja-infra#64 landed; #2 is not until a push to each repo's `main` has been seen to build and show, so CANJA-409 waits for that.
+- This is the first push to the repo since `canja-site` was made, and the project built it: a push does build in the new project.
+- While a repo has two Pages projects, Cloudflare names their checks "Cloudflare Pages: <project>", which `scripts/record-deployment.sh` does not read. canja-infra#64 has since landed and the old projects are deleted; the next push to this branch (`c6f9889`) has one check, named "Cloudflare Pages", from `canja-site`. So the script needs no change, here or in Console.
 - `package.json` keeps the name `lume-site`; it is not part of this task.
 <!-- SECTION:NOTES:END -->
 
