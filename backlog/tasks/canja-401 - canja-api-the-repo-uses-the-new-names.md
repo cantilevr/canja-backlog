@@ -1,13 +1,13 @@
 ---
 id: CANJA-401
 title: 'canja-api: the repo uses the new names'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:36Z'
-updated_date: '2026-12-27T03:49:40Z'
+updated_date: '2026-12-27T03:58:53Z'
 field_updated_at:
-  content: '2026-12-27T03:49:40.159Z'
-  status: '2026-12-27T03:49:40.159Z'
+  status: '2026-12-27T03:58:53.046Z'
+  content: '2026-12-27T03:58:53.047Z'
 labels:
   - canja-api
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-27T03:49:40Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T03:58:53Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -56,6 +59,16 @@ Docs to update: canja-api `README.md` and `docs/`, where they name a repo or a t
 2. `release.yml` records in `canja-infra` with canja-bot's new secrets, and refuses `canja-*` task branches. `record-version.sh` writes `environments/production/canja-api/values.yaml`, under the `CANJA-<n>` of the title. The image takes its name from the repo, so nothing sets it.
 3. `renovate.json`'s prefix, `version.yml`'s comment and the image's local tag in `check.yml` follow.
 4. `CLAUDE.md`, the README and the docs name the repos, the platform and the tasks as they are now.
-5. Unchanged: the packages and their files (CANJA-381, CANJA-380), since a changed client file publishes a new version; and the code's own names, the jar, settings, headers and prefixes (CANJA-411, CANJA-412).
+5. Unchanged: the packages and their files (CANJA-380, CANJA-381); and the code's own names, the jar, settings, headers and prefixes (CANJA-411, CANJA-412).
 6. Check: `record-version.sh` run against a local copy of canja-infra, commitlint on both prefixes, the workflows' YAML, and a list of every lume left. After the merge: the image, the version recorded, and a pull with the packages token and from the cluster.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The docs call the platform Canja, except where they quote what the product shows today: the emails, the agents' texts, the spec's title and the database (CANJA-421, CANJA-422, CANJA-412).
+- The packages keep their names and `clients/` and `emails/` are untouched (CANJA-380, CANJA-381, CANJA-383).
+- This merge also publishes `@cantilevr/lume-api-client` 7.0.1, with nothing in it changed. `scripts/clients.sh` compares `x-held-outside-accounts` with an unquoted right side, which bash reads as a pattern, so that client looks changed at every release. It was so before this task, and CANJA-381 removes the comparison.
+- Until chore/canja-names lands, a rebuild needs `--ref chore/canja-names`, as the task says; `docs/patterns/testing.md` gives the command for after it.
+- The release this merge makes writes to `environments/production/canja-api` on canja-infra's `chore/canja-names`, where CANJA-400 made it.
+<!-- SECTION:NOTES:END -->
