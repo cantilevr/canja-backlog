@@ -1,13 +1,13 @@
 ---
 id: CANJA-436
 title: Console and the site move to the new Pages projects
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T20:20:03Z'
-updated_date: '2026-12-27T05:19:26Z'
+updated_date: '2026-12-27T05:20:35Z'
 field_updated_at:
-  status: '2026-12-27T05:19:26.811Z'
-  content: '2026-12-27T05:19:26.811Z'
+  status: '2026-12-27T05:20:35.354Z'
+  content: '2026-12-27T05:20:35.355Z'
 labels:
   - canja-infra
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-27T05:19:26Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T05:20:35Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -39,16 +43,16 @@ Docs to update: canja-infra `docs/README.md` (Console, The site).
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Console and the site are served by the new projects on today's addresses
-- [ ] #2 A push to either repo's main builds, and its deployment shows in that repo
-- [ ] #3 The old projects are gone
+- [x] #1 Console and the site are served by the new projects on today's addresses
+- [x] #2 A push to either repo's main builds, and its deployment shows in that repo
+- [x] #3 The old projects are gone
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -71,3 +75,9 @@ CANJA-436 takes two pull requests, landed one after the other. This is the first
 - The plan's change to `cloudflare_r2_bucket_lifecycle.files` only swaps the order of its two rules, as in earlier plans (#57, #58, #62).
 - Merging this moves the task to Done and ticks every criterion, and the workflow never moves a task back (doc-6, Task status). #2 and #3 are not true until the second pull request has landed, so CANJA-409 waits for that, not for Done.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-infra/pull/63
+<!-- SECTION:FINAL_SUMMARY:END -->
