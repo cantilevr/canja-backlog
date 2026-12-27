@@ -1,9 +1,13 @@
 ---
 id: CANJA-413
 title: The clients say canja
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:40Z'
+updated_date: '2026-12-27T23:04:47Z'
+field_updated_at:
+  status: '2026-12-27T23:04:47.293Z'
+  content: '2026-12-27T23:04:47.293Z'
 labels:
   - canja-api
 dependencies:
@@ -13,6 +17,9 @@ ordinal: 334000
 workflow_history:
   - at: '2026-12-26T18:52:40Z'
     status: To Do
+  - at: '2026-12-27T23:04:47Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -38,3 +45,19 @@ Docs to update: canja-api `docs/modules/platform/web/openapi.md`.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- Rename what the clients export: `LumeApiError`, `LumeRequestInit` and `lumeFetch` become `CanjaApiError`, `CanjaRequestInit` and `canjaFetch`, and the error's `name` follows.
+- Read the trace id from `Canja-Trace-Id`, the header the API sends since CANJA-412. The admin key's header comes from whoever calls `configure`, so only the tests and docs name it.
+- Rename the private workspace packages too: `canja-api-mutator` and `canja-api-clients`.
+- Test that a refusal, a gateway failure and an unexpected answer each carry the trace id of that header.
+- Update `docs/modules/platform/web/openapi.md`.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+In progress.
+<!-- SECTION:NOTES:END -->
