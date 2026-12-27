@@ -1,13 +1,13 @@
 ---
 id: CANJA-402
 title: 'canja-cellar: the repo uses the new names'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:36Z'
-updated_date: '2026-12-27T04:04:58Z'
+updated_date: '2026-12-27T04:06:12Z'
 field_updated_at:
-  status: '2026-12-27T04:04:58.508Z'
-  content: '2026-12-27T04:04:58.509Z'
+  status: '2026-12-27T04:06:12.706Z'
+  content: '2026-12-27T04:06:12.706Z'
 labels:
   - canja-cellar
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-27T04:04:58Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T04:06:12Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -39,16 +43,16 @@ Docs to update: canja-cellar `README.md` and `docs/`, where they name a repo or 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A CANJA- pull request passes its checks and moves its task, and a LUME- title is refused
-- [ ] #2 Its workflows, scripts, README and docs name no lume-* repo or LUME_BOT_* secret
-- [ ] #3 A merge publishes ghcr.io/cantilevr/canja-cellar and records its version in canja-infra
+- [x] #1 A CANJA- pull request passes its checks and moves its task, and a LUME- title is refused
+- [x] #2 Its workflows, scripts, README and docs name no lume-* repo or LUME_BOT_* secret
+- [x] #3 A merge publishes ghcr.io/cantilevr/canja-cellar and records its version in canja-infra
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -70,3 +74,9 @@ Docs to update: canja-cellar `README.md` and `docs/`, where they name a repo or 
 - Until chore/canja-names lands, a rebuild needs `--ref chore/canja-names`, as the task says; `docs/conventions.md` gives the command for after it.
 - The release this merge makes writes to `environments/production/canja-cellar` on canja-infra's `chore/canja-names`, where CANJA-400 made it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-cellar/pull/52
+<!-- SECTION:FINAL_SUMMARY:END -->
