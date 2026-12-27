@@ -1,13 +1,13 @@
 ---
 id: CANJA-393
 title: Landing checks the commit
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T14:56:34Z'
-updated_date: '2026-12-27T22:02:26Z'
+updated_date: '2026-12-27T22:11:08Z'
 field_updated_at:
-  content: '2026-12-27T22:02:26.991Z'
-  status: '2026-12-27T22:02:26.991Z'
+  status: '2026-12-27T22:11:08.248Z'
+  content: '2026-12-27T22:11:08.248Z'
 labels:
   - canja-backlog
 dependencies:
@@ -32,6 +32,9 @@ workflow_history:
   - at: '2026-12-27T22:02:26Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T22:11:08Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -108,3 +111,12 @@ builds every commit pushed.
 - doc-6's Versions becomes the text agreed in the task, and the rest of doc-6, doc-7, doc-10, the README and the landing and task skills are made to match it.
 - The script is run as a dry run against the real branches, and against altered answers from GitHub for what it must refuse.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- A head is checked only where `main` would move, so landing a branch again, or going on after a landing that stopped halfway, isn't refused for a repo that already landed.
+- `gh` can't read the image's tag out of canja-infra's YAML, so the script uses `yq`, which GitHub's Ubuntu runners have.
+- Two documents the task doesn't list went stale with it, so they change here too: doc-5 names the packages `canja-api-client`, `canja-api-admin-client` and `canja-tokens`, and doc-6's "While lume becomes Canja" no longer says the packages keep the old name.
+- doc-6's Versions, up to "Using another repo's change within a milestone", is the task's text as agreed.
+<!-- SECTION:NOTES:END -->
