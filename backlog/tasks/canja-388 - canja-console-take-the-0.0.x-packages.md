@@ -1,13 +1,13 @@
 ---
 id: CANJA-388
 title: 'canja-console: take the 0.0.x packages'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T14:56:32Z'
-updated_date: '2026-12-27T17:36:00Z'
+updated_date: '2026-12-27T17:36:10Z'
 field_updated_at:
-  status: '2026-12-27T17:36:00.994Z'
-  content: '2026-12-27T17:36:00.994Z'
+  status: '2026-12-27T17:36:10.696Z'
+  content: '2026-12-27T17:36:10.696Z'
 labels:
   - canja-console
 dependencies:
@@ -25,6 +25,10 @@ workflow_history:
   - at: '2026-12-27T17:36:00Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T17:36:10Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -41,16 +45,16 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every @cantilevr package it installs is a canja-* one, at 0.0.x
-- [ ] #2 Connecting an agent and disconnecting it work as before
-- [ ] #3 The e2e tests invite their owner through the new canja-cli
+- [x] #1 Every @cantilevr package it installs is a canja-* one, at 0.0.x
+- [x] #2 Connecting an agent and disconnecting it work as before
+- [x] #3 The e2e tests invite their owner through the new canja-cli
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -71,3 +75,9 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - `vitest.config.ts` no longer lists `zod`: Console's own code loads it only through the client now.
 - Most of the changed files change only an import. Some are laid out on more lines, since the new name is longer.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-console/pull/97
+<!-- SECTION:FINAL_SUMMARY:END -->
