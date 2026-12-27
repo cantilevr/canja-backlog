@@ -1,13 +1,13 @@
 ---
 id: CANJA-435
 title: New Pages projects build Console and the site
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T20:20:02Z'
-updated_date: '2026-12-27T04:58:06Z'
+updated_date: '2026-12-27T05:01:19Z'
 field_updated_at:
-  status: '2026-12-27T04:58:06.160Z'
-  content: '2026-12-27T04:58:06.160Z'
+  status: '2026-12-27T05:01:19.674Z'
+  content: '2026-12-27T05:01:19.674Z'
 labels:
   - canja-infra
 dependencies:
@@ -28,6 +28,10 @@ workflow_history:
   - at: '2026-12-27T04:58:06Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T05:01:19Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -48,15 +52,15 @@ Docs to update: canja-infra `docs/README.md` (Console, The site).
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The two new projects have a production build of each repo's main, and open on their pages.dev addresses
-- [ ] #2 Today's addresses are still served by the old projects
+- [x] #1 The two new projects have a production build of each repo's main, and open on their pages.dev addresses
+- [x] #2 Today's addresses are still served by the old projects
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -76,3 +80,9 @@ Docs to update: canja-infra `docs/README.md` (Console, The site).
 - On its `pages.dev` address Console should open but not load data or sign in: the API allows only `https://console.lumeserve.com` as its web origin. This was read from the configuration, not tested.
 - Until CANJA-436, each push and pull request in the two repos builds in both projects.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-infra/pull/62
+<!-- SECTION:FINAL_SUMMARY:END -->
