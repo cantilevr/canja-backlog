@@ -1,13 +1,13 @@
 ---
 id: CANJA-406
 title: 'canja-cli: the repo uses the new names'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:38Z'
-updated_date: '2026-12-27T04:27:22Z'
+updated_date: '2026-12-27T04:29:13Z'
 field_updated_at:
+  status: '2026-12-27T04:29:13.358Z'
   content: '2026-12-27T04:27:22.619Z'
-  status: '2026-12-27T04:27:22.619Z'
 labels:
   - canja-cli
 dependencies:
@@ -21,6 +21,9 @@ workflow_history:
   - at: '2026-12-27T04:27:22Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T04:29:13Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
