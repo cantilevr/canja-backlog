@@ -91,7 +91,6 @@ jobs:
         id: pr
         run: |
           [[ $REPO =~ ^canja-[a-z]+$ && $PR =~ ^[1-9][0-9]*$ && $TASK =~ ^CANJA-[1-9][0-9]*$ ]] || { echo "bad event: $TASK $REPO #$PR" >&2; exit 1; }
-          echo "task=$TASK" >>"$GITHUB_OUTPUT"
           branch="docs/$REPO-$PR"
           echo "branch=$branch" >>"$GITHUB_OUTPUT"
           if [ -n "$(gh pr list --head "$branch" --state all --json number --jq '.[]')" ]; then
@@ -140,11 +139,11 @@ jobs:
           github_token: ${{ steps.token.outputs.token }}
           allowed_bots: canja-bot
           prompt: |
-            ${{ steps.pr.outputs.task }}'s pull request ${{ steps.pr.outputs.url }} merged. Apply its
+            ${{ github.event.client_payload.task }}'s pull request ${{ steps.pr.outputs.url }} merged. Apply its
             "Docs to update" to this repository, following plugin/skills/doc-updates/SKILL.md, which points
             you to the other skills to read. Its description is in ${{ runner.temp }}/description.md, and its
             "Docs to update" section alone in ${{ runner.temp }}/docs.md. Read the task with
-            `backlog task view ${{ steps.pr.outputs.task }} --plain`.
+            `backlog task view ${{ github.event.client_payload.task }} --plain`.
 
             Change a document under backlog/docs only by writing its whole new content to a file in
             ${{ runner.temp }} and running `scripts/save-doc.sh doc-<n> <that file>`; never edit those
@@ -186,7 +185,7 @@ jobs:
           BRANCH: ${{ steps.pr.outputs.branch }}
           BASE: ${{ steps.stack.outputs.base }}
           URL: ${{ steps.pr.outputs.url }}
-          TITLE: "${{ steps.pr.outputs.task }}: apply the docs of ${{ github.event.client_payload.repo }}#${{ github.event.client_payload.pr }}"
+          TITLE: "${{ github.event.client_payload.task }}: apply the docs of ${{ github.event.client_payload.repo }}#${{ github.event.client_payload.pr }}"
       # Whatever failed, a draft pull request names the docs still to apply, so landing waits for them.
       - name: Ask for the docs by hand
         if: failure() && steps.pr.outputs.apply == 'true' && steps.late-token.outputs.token != ''
@@ -216,4 +215,4 @@ jobs:
           BASE: ${{ steps.stack.outputs.base }}
           URL: ${{ steps.pr.outputs.url }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          TITLE: "${{ steps.pr.outputs.task }}: apply the docs of ${{ github.event.client_payload.repo }}#${{ github.event.client_payload.pr }}"
+          TITLE: "${{ github.event.client_payload.task }}: apply the docs of ${{ github.event.client_payload.repo }}#${{ github.event.client_payload.pr }}"
