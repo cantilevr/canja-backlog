@@ -1,12 +1,13 @@
 ---
 id: CANJA-414
 title: Production uses the API's new settings and metrics
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:40Z'
-updated_date: '2026-12-26T20:27:38Z'
+updated_date: '2026-12-27T23:20:09Z'
 field_updated_at:
-  content: '2026-12-26T20:27:38.741Z'
+  content: '2026-12-27T23:20:09.812Z'
+  status: '2026-12-27T23:20:09.812Z'
 labels:
   - canja-infra
 dependencies:
@@ -16,6 +17,9 @@ ordinal: 335000
 workflow_history:
   - at: '2026-12-26T18:52:40Z'
     status: To Do
+  - at: '2026-12-27T23:20:09Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -45,3 +49,16 @@ Docs to update: canja-infra `docs/README.md` (lume-api's configuration, Alerts, 
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- The API's settings in `environments/production/canja-api/values.yaml` go from `lume.*` to `canja.*`, with the same values. The chart makes the environment variables from them, so it doesn't change.
+- `LUME_FILES_*` become `CANJA_FILES_*` in the Secret Terraform writes. Cellar's `LUME_API_URL` becomes `CANJA_API_URL`.
+- `bootstrap/make-api-secrets.sh` writes `CANJA_EMAIL_RESENDAPIKEY` and `CANJA_ADMIN_APIKEYHASH`, and reads `CANJA_API_KEY`, the name the command takes in CANJA-416.
+- `secrets.sops.yaml` needs the age key, so the user renames its two variables, with their values unchanged, in a commit on this branch.
+- The alert rules read `canja_event_stuck`, `canja_job_run_seconds_count`, `canja_job_last_success_seconds` and `canja_job_interval_seconds`, the names the API's code gives them.
+- The Sentry projects, and their keys' names, become `canja-*`. The plan must show them updated in place, never replaced.
+- `docs/README.md` follows.
+- Left alone: the namespace, charts, services, Secrets' names, database and container names (CANJA-439), addresses and the sender (chore/canja-domain), and the files bucket (CANJA-430).
+<!-- SECTION:PLAN:END -->
