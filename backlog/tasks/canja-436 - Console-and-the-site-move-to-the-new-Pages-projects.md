@@ -1,12 +1,13 @@
 ---
 id: CANJA-436
 title: Console and the site move to the new Pages projects
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T20:20:03Z'
-updated_date: '2026-12-26T20:27:40Z'
+updated_date: '2026-12-27T05:13:59Z'
 field_updated_at:
-  content: '2026-12-26T20:27:40.399Z'
+  content: '2026-12-27T05:13:59.207Z'
+  status: '2026-12-27T05:13:59.207Z'
 labels:
   - canja-infra
 dependencies:
@@ -16,6 +17,9 @@ ordinal: 357000
 workflow_history:
   - at: '2026-12-26T20:20:03Z'
     status: To Do
+  - at: '2026-12-27T05:13:59Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -43,3 +47,11 @@ Docs to update: canja-infra `docs/README.md` (Console, The site).
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `terraform/cloudflare.tf`: `cloudflare_pages_domain.console` and `.site`, and the two CNAMEs, take their project from `canja_console` and `canja_site`. The resources `console` and `site` (`lume-console`, `lume-site`) are removed.
+- Order in the apply: changing a domain's project replaces the domain, and Terraform destroys before it creates, so the domain leaves the old project before it joins the new one. The old project is destroyed only after its domain is, since the domain depends on it in the state. No `create_before_destroy`: Cloudflare may refuse a domain that is still attached elsewhere.
+- `docs/README.md` (Console, The site): the new projects only.
+<!-- SECTION:PLAN:END -->
