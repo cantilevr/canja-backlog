@@ -1,12 +1,13 @@
 ---
 id: CANJA-389
 title: 'canja-site: deploys are named by their commit'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T14:56:32Z'
-updated_date: '2026-12-26T18:53:08Z'
+updated_date: '2026-12-27T21:31:49Z'
 field_updated_at:
-  content: '2026-12-26T18:53:08.481Z'
+  content: '2026-12-27T21:31:49.711Z'
+  status: '2026-12-27T21:31:49.711Z'
 labels:
   - canja-site
 dependencies:
@@ -16,6 +17,9 @@ ordinal: 310000
 workflow_history:
   - at: '2026-12-26T14:56:32Z'
     status: To Do
+  - at: '2026-12-27T21:31:49Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -43,3 +47,21 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `scripts/record-deployment.sh` creates the GitHub deployment on the pushed commit's SHA at once and links to that commit, with no wait for a release tag, as canja-console's does since CANJA-387.
+- `version.yml`, `release.yml`, `scripts/version.sh` and `scripts/rebuild-target.sh` go away.
+- `docs/conventions.md`, `docs/patterns/layout.md` and `docs/README.md` follow.
+- `version` leaves the ruleset's required checks just before this merges.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `scripts/record-deployment.sh` is the same file as canja-console's. How it reads Cloudflare's checks is unchanged.
+- `docs/conventions.md` no longer says the packages token goes in `.env.local`, listed by `.env.local.example`: this repo never had that file, and pnpm reads the token from `~/.npmrc`, as the README says.
+- `docs/patterns/layout.md` now lists `record-deployment.sh`, the one script left.
+- The ruleset still requires `version`, which nothing reports any more; it is removed just before this merges.
+<!-- SECTION:NOTES:END -->
