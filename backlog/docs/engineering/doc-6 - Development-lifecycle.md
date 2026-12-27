@@ -2,7 +2,7 @@
 id: doc-6
 title: Development lifecycle
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-27T03:13:08Z'
+updated_date: '2026-12-27T03:21:50Z'
 type: guide
 ---
 How work goes from a task to production, across every repo.
@@ -81,7 +81,7 @@ type `task-status`, whose payload names the task, the stage and the pull request
 
 Agents write a task's plan and implementation notes in its pull request's "Plan" and "Implementation
 notes" sections. On every event, `canja-backlog`'s own workflow copies them into the task's
-implementation plan and implementation notes, and commits as `lume-bot`, one event at a time:
+implementation plan and implementation notes, and commits as `canja-bot`, one event at a time:
 `CANJA-<n>: move to <status>`, or `CANJA-<n>: update the plan and notes` when only they changed. An
 event that changes nothing makes no commit. A task never moves back: an event for a stage behind the
 task's status leaves the status as it is.
@@ -135,7 +135,7 @@ workflows and scripts here take the old names and the new ones alike:
   and its release workflow knows a task branch only as `lume-<n>/`, until the task that renames its
   contents.
 - Not renamed yet, so the documents still give the old name: the addresses on `lumeserve.com`, the
-  `@cantilevr/lume-*` packages, the `lume` command, `lume-bot`, the API's and the apps' settings,
+  `@cantilevr/lume-*` packages, the `lume` command, the API's and the apps' settings,
   cookies, metrics and storage names, everything named in the cluster and the infrastructure's
   accounts, and the folders on disk (doc-11).
 
