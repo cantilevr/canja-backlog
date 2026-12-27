@@ -1,13 +1,13 @@
 ---
 id: CANJA-387
 title: 'canja-console: deploys are named by their commit'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T14:56:32Z'
-updated_date: '2026-12-27T17:16:14Z'
+updated_date: '2026-12-27T17:20:08Z'
 field_updated_at:
-  status: '2026-12-27T17:16:14.681Z'
-  content: '2026-12-27T17:16:14.681Z'
+  status: '2026-12-27T17:20:08.683Z'
+  content: '2026-12-27T17:20:08.683Z'
 labels:
   - canja-console
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-27T17:16:14Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T17:20:08Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -44,16 +48,16 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A merge creates no version, tag or release
-- [ ] #2 A production deployment in GitHub is on its commit and links to it
-- [ ] #3 The e2e tests run canja-api's newest image
+- [x] #1 A merge creates no version, tag or release
+- [x] #2 A production deployment in GitHub is on its commit and links to it
+- [x] #3 The e2e tests run canja-api's newest image
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -73,3 +77,9 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - `.env.local` stays ignored by git. A copy on someone's machine is no longer needed, though Vite still loads it; it can be deleted.
 - Sentry's release was already the commit.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-console/pull/96
+<!-- SECTION:FINAL_SUMMARY:END -->
