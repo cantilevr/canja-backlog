@@ -5,7 +5,7 @@ status: Draft
 assignee: []
 created_date: '2026-12-21T02:35:34Z'
 labels:
-  - lume-designs
+  - canja-designs
 dependencies: []
 type: chore
 ---

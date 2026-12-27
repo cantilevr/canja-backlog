@@ -5,7 +5,7 @@ status: Draft
 assignee: []
 created_date: '2026-12-26T12:39:53Z'
 labels:
-  - lume-cellar
+  - canja-cellar
 dependencies: []
 type: feature
 ---

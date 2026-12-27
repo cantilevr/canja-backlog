@@ -2,7 +2,7 @@
 id: doc-6
 title: Development lifecycle
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-27T02:38:14Z'
+updated_date: '2026-12-27T02:58:34Z'
 type: guide
 ---
 How work goes from a task to production, across every repo.
@@ -17,16 +17,16 @@ ready.
 
 ```mermaid
 flowchart LR
-  task[Task branch<br/>lume-12/add-wines] -->|squash| int[Integration branch<br/>cellar/catalogue]
+  task[Task branch<br/>canja-12/add-wines] -->|squash| int[Integration branch<br/>cellar/catalogue]
   int -->|version, build| staging[Staging]
   staging -->|land milestone| main[main in every repo]
   main -->|promote| prod[Production]
 ```
 
 1. **Plan.** The milestone and its tasks are in `lume-backlog`. A task that needs another repo's change
-   depends on that task (LUME-13 depends on LUME-12).
+   depends on that task (CANJA-13 depends on CANJA-12).
 2. **Implement.** Every repo the milestone touches gets an integration branch from `main`, named after
-   the milestone (`cellar/catalogue`). Each task is a branch from it (`lume-12/add-wines`) and a
+   the milestone (`cellar/catalogue`). Each task is a branch from it (`canja-12/add-wines`) and a
    pull request back into it. CI must pass, and the pull request is squashed: one commit per task.
 3. **Version.** Each task merge versions and builds the repo it changed (see Versions). Packages are
    published. A deployable's version is committed to `environments/staging/` in `lume-infra`, and Argo
@@ -71,7 +71,7 @@ merged with the `no-release` label.
 A task's status follows its pull request; nobody moves it by hand, except to Blocked. A code repo's
 CI tells `lume-backlog` each stage of the task's pull request with a `repository_dispatch` event of
 type `task-status`, whose payload names the task, the stage and the pull request:
-`{"task": "LUME-<n>", "stage": "<stage>", "repo": "<repo>", "pr": <number>}`.
+`{"task": "CANJA-<n>", "stage": "<stage>", "repo": "<repo>", "pr": <number>}`.
 
 | Stage | Sent when | Status |
 |---|---|---|
@@ -82,7 +82,7 @@ type `task-status`, whose payload names the task, the stage and the pull request
 Agents write a task's plan and implementation notes in its pull request's "Plan" and "Implementation
 notes" sections. On every event, `lume-backlog`'s own workflow copies them into the task's
 implementation plan and implementation notes, and commits as `lume-bot`, one event at a time:
-`LUME-<n>: move to <status>`, or `LUME-<n>: update the plan and notes` when only they changed. An
+`CANJA-<n>: move to <status>`, or `CANJA-<n>: update the plan and notes` when only they changed. An
 event that changes nothing makes no commit. A task never moves back: an event for a stage behind the
 task's status leaves the status as it is.
 
@@ -107,7 +107,7 @@ jobs:
 `lume-backlog`'s own file calls it as `./.github/workflows/send-task-status.yml`, so its pull requests
 run the version they change.
 
-A task branch is `lume-<n>/<what-it-does>`; its pull request's base is its integration branch: its
+A task branch is `canja-<n>/<what-it-does>`; its pull request's base is its integration branch: its
 milestone's, or its own when it has no milestone (see Tasks with no milestone). That is any base other
 than `main`, except in `lume-backlog`, where it is `main`.
 A task updates its own repo's docs in its pull request. Agents never write to `lume-backlog` from a code
@@ -120,17 +120,19 @@ request's title only. Anything reading the board pulls `lume-backlog` first.
 A task in `lume-backlog` (its workflows, scripts and skills) has no integration branch: its branch
 comes from `main` and its pull request goes back into `main`, since GitHub runs its workflows only from
 there. It changes the documents it makes stale in its own pull request; any other change to a document is
-a `LUME-0` commit agreed with the user.
+a `CANJA-0` commit agreed with the user.
 
 ## While lume becomes Canja
 
-The repos and the task prefix change one after the other, so for a while the workflows and
-scripts here take the old names and the new ones alike:
+The repos and the task prefix changed first, and each repo's contents follow, so for a while the
+workflows and scripts here take the old names and the new ones alike:
 
-- Repos: `lume-*` and `canja-*`, in task events, in landing, and as a task's repo label.
-- Tasks: `LUME-<n>` and `CANJA-<n>`, in commits, pull request titles and task events, and `lume-<n>/`
-  and `canja-<n>/` task branches. A task keeps its number, so an event finds it under either prefix, and
-  what the workflows commit carries the prefix `backlog/config.yml` has.
+- Repos: `lume-*` and `canja-*`, in task events and in landing. A task's repo label is `canja-*`.
+- Tasks: every task is `CANJA-<n>`, with the number it had as `LUME-<n>`. Task events and task branches
+  take either prefix (`lume-<n>/` and `canja-<n>/`), an event finds its task by number, and what the
+  workflows commit carries the prefix `backlog/config.yml` has.
+- Commits and pull request titles: this repo takes `CANJA-<n>` only. A code repo takes `LUME-<n>` until
+  the task that renames its contents changes its commit rule.
 
 ## Doc updates
 
@@ -160,7 +162,7 @@ flowchart BT
 1. It reads the section; "none" ends here.
 2. An agent (Claude Code's GitHub Action, on the user's subscription token) applies it, following
    `plugin/skills/doc-updates/SKILL.md`.
-3. The result is a pull request in `lume-backlog`, `LUME-<n>: apply the docs of <repo>#<pr>`, from the
+3. The result is a pull request in `lume-backlog`, `CANJA-<n>: apply the docs of <repo>#<pr>`, from the
    branch `docs/<repo>-<pr>`, on top of the stack. Its description lists what was applied, and asks
    about any item it could not settle, or that concerns another code repo's docs. If the agent fails, a
    draft pull request on the same branch, also on top of the stack, lists the items to apply by hand.
@@ -216,7 +218,7 @@ latest release.
 
 - Its release note reads `Rebuild of <branch> at <short sha> (<bump>)`.
 - It takes only an existing integration branch: never `main`, `refs/...`, a task branch
-  (`lume-<n>/...`), a Renovate branch (`renovate/...`), a tag or a SHA.
+  (`canja-<n>/...`), a Renovate branch (`renovate/...`), a tag or a SHA.
 - It refuses a head that is already released, one that carries a `v*` tag.
 
 ### lume-tokens labels

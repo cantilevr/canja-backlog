@@ -1,0 +1,43 @@
+---
+id: CANJA-399
+title: The bot is canja-bot
+status: To Do
+assignee: []
+created_date: '2026-12-26T18:52:35Z'
+updated_date: '2026-12-26T20:20:06Z'
+field_updated_at:
+  content: '2026-12-26T20:20:06.220Z'
+labels:
+  - canja-backlog
+dependencies:
+  - CANJA-396
+type: chore
+ordinal: 320000
+workflow_history:
+  - at: '2026-12-26T18:52:36Z'
+    status: To Do
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+The `cantilevr-lume-bot` GitHub App records versions, moves tasks and lands milestones, with the organisation secrets `LUME_BOT_CLIENT_ID` and `LUME_BOT_PRIVATE_KEY`. It becomes `canja-bot`, or `cantilevr-canja-bot` only if that name is taken. The user renames the App and supplies a private key, since GitHub never shows an existing secret. The new secrets are added beside the old ones, which CANJA-410 deletes once no repo reads them.
+
+This repo's own workflows switch to the new secrets here, and `send-task-status.yml` takes either pair until CANJA-410. The App's name is also in its commits' identity and in doc updates' `allowed_bots`. Argo CD signs in with the App's id and private key, so the old key isn't deleted in GitHub while Argo CD's secret holds it.
+
+Docs to update: doc-6, doc-7, and the infra repo's `docs/README.md` (The GitHub App), through CANJA-400.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 The bot's commits and pull requests are canja-bot's
+- [ ] #2 The organisation has the CANJA_BOT_* secrets, with the same access as the old ones, and this repo's workflows use them
+- [ ] #3 The bot still bypasses the rulesets it bypassed, and Argo CD still reads the infra repo
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Acceptance criteria verified
+- [ ] #2 CI green
+- [ ] #3 Docs to update noted, or none needed
+<!-- DOD:END -->

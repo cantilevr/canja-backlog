@@ -28,8 +28,8 @@ description: How lume's work is planned into milestones and tasks, and the rules
 
 - A task is one outcome someone can check, in one repo, small enough for the user to review in one
   sitting. If it needs a description of several things to make sense, it is two tasks.
-- Work across repos is split into one task per repo, linked by dependencies (LUME-13 depends on
-  LUME-12).
+- Work across repos is split into one task per repo, linked by dependencies (CANJA-13 depends on
+  CANJA-12).
 - A task that creates or changes structure in `lume-api` carries a mermaid `classDiagram` of it, and
   the `sequenceDiagram` of each flow it changes inside the server, signed off with the task.
 - What a guest or staff member goes through (the user-facing flows) is settled in the task's acceptance
@@ -43,9 +43,9 @@ description: How lume's work is planned into milestones and tasks, and the rules
 | Field | Rule |
 |---|---|
 | Type | Required. `feature`: new behaviour. `bug`: works differently from what a document or criterion says. `chore`: upkeep with no change in behaviour (dependencies, tooling, infrastructure). `docs`: documents only. `spike`: a time-boxed investigation whose result is a finding, not code |
-| Repo | Required: exactly one repo label, the repo the task changes (`lume-api`) |
+| Repo | Required: exactly one repo label, the repo the task changes (`canja-api`) |
 | Milestone | Required for a `feature`. A task of another type may have none; in a code repo, its description then names its integration branch, `Integration branch: <type>/<what-it-does>`, shared by the tasks that land together (doc-6, Tasks with no milestone) |
-| Labels | The product or app the outcome is for: `cellar`, `console`, `cli`, `site`; left out when it only repeats the repo (`cellar` in `lume-cellar`), kept on any other repo's task. A new product's or repo's label is added to `backlog/config.yml` when it starts |
+| Labels | The product or app the outcome is for: `cellar`, `console`, `cli`, `site`; left out when it only repeats the repo (`cellar` in `canja-cellar`), kept on any other repo's task. A new product's or repo's label is added to `backlog/config.yml` when it starts |
 | Acceptance criteria | One to five, written as behaviour someone can check, never as implementation. Each becomes a test or a check on staging |
 | Status | `To Do`, `In Progress` (draft pull request open), `Blocked` (parked, set by hand), `In Review` (pull request ready for review, waiting for the user), `Done`; it follows the pull request (doc-6) |
 
