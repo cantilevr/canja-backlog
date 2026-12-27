@@ -1,13 +1,13 @@
 ---
 id: LUME-395
 title: Workflows accept lume and canja names
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:34Z'
-updated_date: '2026-12-27T02:38:25Z'
+updated_date: '2026-12-27T02:42:56Z'
 field_updated_at:
-  content: '2026-12-27T02:38:25.251Z'
-  status: '2026-12-27T02:38:25.251Z'
+  status: '2026-12-27T02:42:56.608Z'
+  content: '2026-12-27T02:42:56.608Z'
 labels:
   - lume-backlog
 dependencies: []
@@ -19,6 +19,9 @@ workflow_history:
   - at: '2026-12-27T02:38:25Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T02:42:56Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -57,7 +60,16 @@ Docs to update: doc-6, only what is true while both names are accepted.
 5. `land-milestone.sh`: repos of either name, without this one, and the infra repo last. It reads its own repo's name from `GITHUB_REPOSITORY`, as `wait-docs-runs.sh` does.
 6. `check-tasks.sh`: `lume-*` and `canja-*` repo labels. `commitlint.config.mjs`: `LUME-<n>:` and `CANJA-<n>:`.
 7. doc-6: what is true while both names are accepted.
-8. Check by running every changed script with both names, on a copy of this repo with each prefix, and landing against a stand-in for GitHub's API. This pull request's own events run the changed `send-task-status.yml`.
+8. Check by running every changed script with both names, on a copy of this repo with each prefix, and landing against a stand-in for GitHub's API. Marking this pull request ready runs the changed `send-task-status.yml`.
 
 The bot's secrets and its name stay as they are: LUME-399 changes those.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `job.workflow_repository` names the repo a reusable workflow's file is in, so `send-task-status.yml` follows the rename of this repo without knowing either name.
+- An event keeps the prefix of its branch; `task-id.sh` turns it into the current one where the task is changed.
+- LUME-396 still breaks every call to `cantilevr/lume-backlog/...@main`, since GitHub does not redirect reusable workflows. This task cannot avoid that; the calls change in LUME-401 to LUME-408 and LUME-434.
+- `check-tasks.sh` still refuses a repo label `backlog/config.yml` does not list, so `canja-*` labels are usable once LUME-397 adds them.
+<!-- SECTION:NOTES:END -->
