@@ -1,13 +1,13 @@
 ---
 id: LUME-395
 title: Workflows accept lume and canja names
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:34Z'
-updated_date: '2026-12-27T02:42:56Z'
+updated_date: '2026-12-27T02:44:17Z'
 field_updated_at:
-  status: '2026-12-27T02:42:56.608Z'
-  content: '2026-12-27T02:42:56.608Z'
+  status: '2026-12-27T02:44:17.371Z'
+  content: '2026-12-27T02:44:17.371Z'
 labels:
   - lume-backlog
 dependencies: []
@@ -22,6 +22,10 @@ workflow_history:
   - at: '2026-12-27T02:42:56Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T02:44:17Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -38,16 +42,16 @@ Docs to update: doc-6, only what is true while both names are accepted.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The scripts, run with a lume-* and a canja-* repo and with a LUME- and a CANJA- id, do the same for both
-- [ ] #2 The task checks accept lume-* and canja-* repo labels
-- [ ] #3 Landing finds repos of either name and moves the infra repo last
+- [x] #1 The scripts, run with a lume-* and a canja-* repo and with a LUME- and a CANJA- id, do the same for both
+- [x] #2 The task checks accept lume-* and canja-* repo labels
+- [x] #3 Landing finds repos of either name and moves the infra repo last
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -73,3 +77,9 @@ The bot's secrets and its name stay as they are: LUME-399 changes those.
 - LUME-396 still breaks every call to `cantilevr/lume-backlog/...@main`, since GitHub does not redirect reusable workflows. This task cannot avoid that; the calls change in LUME-401 to LUME-408 and LUME-434.
 - `check-tasks.sh` still refuses a repo label `backlog/config.yml` does not list, so `canja-*` labels are usable once LUME-397 adds them.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/lume-backlog/pull/117
+<!-- SECTION:FINAL_SUMMARY:END -->
