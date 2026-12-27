@@ -1,13 +1,13 @@
 ---
 id: CANJA-389
 title: 'canja-site: deploys are named by their commit'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T14:56:32Z'
-updated_date: '2026-12-27T21:34:31Z'
+updated_date: '2026-12-27T21:35:10Z'
 field_updated_at:
-  status: '2026-12-27T21:34:31.440Z'
-  content: '2026-12-27T21:31:49.711Z'
+  status: '2026-12-27T21:35:10.409Z'
+  content: '2026-12-27T21:35:10.409Z'
 labels:
   - canja-site
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-27T21:34:31Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T21:35:10Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -40,15 +44,15 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A merge creates no version, tag or release
-- [ ] #2 A production deployment in GitHub is on its commit and links to it
+- [x] #1 A merge creates no version, tag or release
+- [x] #2 A production deployment in GitHub is on its commit and links to it
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -68,3 +72,9 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - `docs/patterns/layout.md` now lists `record-deployment.sh`, the one script left.
 - The ruleset still requires `version`, which nothing reports any more; it is removed just before this merges.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-site/pull/24
+<!-- SECTION:FINAL_SUMMARY:END -->
