@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fast-forwards the main of every lume-* and canja-* repo with the integration branch, except this one,
+# Fast-forwards the main of every canja-* repo with the integration branch, except this one,
 # to that branch: a milestone's, or a task's own (doc-6, Land and promote; Tasks with no milestone).
 # Every repo is checked before any moves, and nothing moves while a doc pull request is open here
 # (doc-6, Doc updates), or while the branch's head in a repo with a release workflow is not released
@@ -65,7 +65,7 @@ released() {
 trap 'echo; echo "**Stopped:** a GitHub API call failed; the log has its error"' ERR
 
 repos=$(gh api --paginate "orgs/$owner/repos" \
-  -q '.[] | select(.archived | not) | .name | select(startswith("lume-") or startswith("canja-")) | select(endswith("-backlog") | not)' |
+  -q '.[] | select(.archived | not) | .name | select(startswith("canja-")) | select(endswith("-backlog") | not)' |
   sort | awk '/-infra$/ { last = $0; next } { print } END { if (last) print last }')
 
 open_docs=$(gh pr list -R "$backlog" --state open --limit 200 --json number,headRefName,url \

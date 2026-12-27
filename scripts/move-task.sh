@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # Brings a task up to date with its pull request (doc-6, Task status): moves it to the status the stage
 # gives, and copies the description's "Plan" and "Implementation notes" sections onto it.
-# Usage: move-task.sh LUME-<n>|CANJA-<n> started|ready|merged <description-file> <pull-request-url>
+# Usage: move-task.sh CANJA-<n> started|ready|merged <description-file> <pull-request-url>
 # Prints the commit subject when the task changed, and nothing when it did not.
 set -euo pipefail
 
-task=$("$(dirname "$0")/task-id.sh" "${1:?task}")
+task=${1:?task}
 stage=${2:?stage}
 description=${3:?description file}
 url=${4:?pull request url}
 
+[[ $task =~ ^CANJA-[1-9][0-9]*$ ]] || { echo "not a task id: $task" >&2; exit 1; }
 [[ -f $description ]] || { echo "no description file: $description" >&2; exit 1; }
 
 case $stage in

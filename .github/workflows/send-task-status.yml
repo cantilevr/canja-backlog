@@ -5,19 +5,14 @@ name: send task status
 #   secrets: inherit
 on:
   workflow_call:
-    # Either pair, until CANJA-410.
     secrets:
       CANJA_BOT_CLIENT_ID:
-        required: false
+        required: true
       CANJA_BOT_PRIVATE_KEY:
-        required: false
-      LUME_BOT_CLIENT_ID:
-        required: false
-      LUME_BOT_PRIVATE_KEY:
-        required: false
+        required: true
 jobs:
   send:
-    if: startsWith(github.head_ref, 'lume-') || startsWith(github.head_ref, 'canja-')
+    if: startsWith(github.head_ref, 'canja-')
     runs-on: ubuntu-latest
     steps:
       # The repo this file is in, whatever its name.
@@ -28,8 +23,8 @@ jobs:
       - id: token
         uses: actions/create-github-app-token@v3
         with:
-          client-id: ${{ secrets.CANJA_BOT_CLIENT_ID || secrets.LUME_BOT_CLIENT_ID }}
-          private-key: ${{ secrets.CANJA_BOT_PRIVATE_KEY || secrets.LUME_BOT_PRIVATE_KEY }}
+          client-id: ${{ secrets.CANJA_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.CANJA_BOT_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
           repositories: ${{ steps.backlog.outputs.name }}
       # This repo's own pull requests run the script they change; every other repo runs main's.

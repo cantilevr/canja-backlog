@@ -1,7 +1,7 @@
 name: task status
 # Brings a task up to date when a code repo's CI reports its pull request's stage (doc-6, Task status).
-# Sent as a repository_dispatch of type task-status, with client_payload {"task": "LUME-<n>" or
-# "CANJA-<n>", "stage": "started" | "ready" | "merged", "repo": "<repo>", "pr": <number>}.
+# Sent as a repository_dispatch of type task-status, with client_payload {"task": "CANJA-<n>",
+# "stage": "started" | "ready" | "merged", "repo": "<repo>", "pr": <number>}.
 on:
   repository_dispatch:
     types: [task-status]
@@ -32,7 +32,7 @@ jobs:
       - name: Read the pull request
         id: pr
         run: |
-          [[ $REPO =~ ^(lume|canja)-[a-z]+$ && $PR =~ ^[1-9][0-9]*$ ]] || { echo "bad repo or pull request: $REPO #$PR" >&2; exit 1; }
+          [[ $REPO =~ ^canja-[a-z]+$ && $PR =~ ^[1-9][0-9]*$ ]] || { echo "bad repo or pull request: $REPO #$PR" >&2; exit 1; }
           gh api "repos/$OWNER/$REPO/pulls/$PR" >"$RUNNER_TEMP/pr.json"
           jq -r '.body // ""' "$RUNNER_TEMP/pr.json" >"$RUNNER_TEMP/description.md"
           echo "url=$(jq -r .html_url "$RUNNER_TEMP/pr.json")" >>"$GITHUB_OUTPUT"
@@ -90,9 +90,8 @@ jobs:
       - name: Read the docs to update
         id: pr
         run: |
-          [[ $REPO =~ ^(lume|canja)-[a-z]+$ && $PR =~ ^[1-9][0-9]*$ ]] || { echo "bad repo or pull request: $REPO #$PR" >&2; exit 1; }
-          task=$(scripts/task-id.sh "$TASK")
-          echo "task=$task" >>"$GITHUB_OUTPUT"
+          [[ $REPO =~ ^canja-[a-z]+$ && $PR =~ ^[1-9][0-9]*$ && $TASK =~ ^CANJA-[1-9][0-9]*$ ]] || { echo "bad event: $TASK $REPO #$PR" >&2; exit 1; }
+          echo "task=$TASK" >>"$GITHUB_OUTPUT"
           branch="docs/$REPO-$PR"
           echo "branch=$branch" >>"$GITHUB_OUTPUT"
           if [ -n "$(gh pr list --head "$branch" --state all --json number --jq '.[]')" ]; then
