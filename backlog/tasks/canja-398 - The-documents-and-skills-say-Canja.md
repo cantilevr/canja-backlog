@@ -1,12 +1,13 @@
 ---
 id: CANJA-398
 title: The documents and skills say Canja
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:35Z'
-updated_date: '2026-12-26T20:20:06Z'
+updated_date: '2026-12-27T03:13:23Z'
 field_updated_at:
-  content: '2026-12-26T20:20:06.043Z'
+  content: '2026-12-27T03:13:23.405Z'
+  status: '2026-12-27T03:13:23.405Z'
 labels:
   - canja-backlog
 dependencies:
@@ -16,6 +17,9 @@ ordinal: 319000
 workflow_history:
   - at: '2026-12-26T18:52:35Z'
     status: To Do
+  - at: '2026-12-27T03:13:23Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -39,3 +43,13 @@ Docs to update: all of them, in this task's own pull request.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. A script, run once and not kept, changes the platform's name and the repos' names in the documents, the README, `CLAUDE.md` and the skills, saving documents through `scripts/save-doc.sh`. Planned apps with no repo yet (`lume-pos` and the others) change too, titles included.
+2. What still runs under the old name keeps it, until its own task: addresses, `@cantilevr/lume-*` packages, the `lume` command, `lume-bot`, cookies, metrics, browser storage, the cluster's, database's and buckets' names, Grafana's alert names, and the folders on this Mac.
+3. By hand: Brand's sentence on code and repos; doc-11, which tells repos from their folders; doc-6's transition section, which lists what still says lume; and the skills' commands.
+4. The places in this repo that say the same and no other task covers: the pull request template, the workflows' comments that name this repo, the plugin's descriptions, and the board's title.
+5. Check by listing every lume left and why it stays, and by running the skills' commands that only read, with the new repo names, from today's folders.
+<!-- SECTION:PLAN:END -->
