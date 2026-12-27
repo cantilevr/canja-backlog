@@ -1,12 +1,13 @@
 ---
 id: CANJA-408
 title: 'canja-brand: the repo uses the new names'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:38Z'
-updated_date: '2026-12-26T20:20:08Z'
+updated_date: '2026-12-27T04:35:12Z'
 field_updated_at:
-  content: '2026-12-26T20:20:08.057Z'
+  content: '2026-12-27T04:35:12.680Z'
+  status: '2026-12-27T04:35:12.680Z'
 labels:
   - canja-brand
 dependencies:
@@ -17,6 +18,9 @@ ordinal: 329000
 workflow_history:
   - at: '2026-12-26T18:52:39Z'
     status: To Do
+  - at: '2026-12-27T04:35:12Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -43,3 +47,13 @@ Docs to update: canja-brand `README.md` and `docs/`, where they name a repo or a
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. The first commit, before this opens, holds the commit rule and `report-task-status.yml`, so the title passes and the task moves.
+2. `renovate.json`'s prefix follows. This repo has no release, no bot secrets and no task-branch pattern.
+3. `CLAUDE.md`, the README and `RULES.md` name the repos as they are now.
+4. Unchanged: the brand's files and boards. `private/` isn't in git and isn't touched.
+5. Check: commitlint on both prefixes, and a search for every lume left.
+<!-- SECTION:PLAN:END -->
