@@ -1,9 +1,13 @@
 ---
 id: CANJA-415
 title: The tokens' build says canja
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:40Z'
+updated_date: '2026-12-27T23:19:49Z'
+field_updated_at:
+  status: '2026-12-27T23:19:49.309Z'
+  content: '2026-12-27T23:19:49.309Z'
 labels:
   - canja-tokens
 dependencies:
@@ -13,6 +17,9 @@ ordinal: 336000
 workflow_history:
   - at: '2026-12-26T18:52:41Z'
     status: To Do
+  - at: '2026-12-27T23:19:49Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -37,3 +44,17 @@ Docs to update: canja-tokens `docs/README.md`, if it names them.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Rename the four Style Dictionary formats in `build.ts`, where they are defined and where they are used: `lume/css`, `lume/js`, `lume/dts` and `lume/tailwind` become `canja/css`, `canja/js`, `canja/dts` and `canja/tailwind`. They are the only `lume` left in the repo, and `docs/README.md` doesn't name them.
+
+Pack the package before and after the change and compare the contents.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+None yet.
+<!-- SECTION:NOTES:END -->
