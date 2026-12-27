@@ -1,12 +1,13 @@
 ---
 id: LUME-395
 title: Workflows accept lume and canja names
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:34Z'
-updated_date: '2026-12-26T20:20:05Z'
+updated_date: '2026-12-27T02:38:25Z'
 field_updated_at:
-  content: '2026-12-26T20:20:05.510Z'
+  content: '2026-12-27T02:38:25.251Z'
+  status: '2026-12-27T02:38:25.251Z'
 labels:
   - lume-backlog
 dependencies: []
@@ -15,6 +16,9 @@ ordinal: 316000
 workflow_history:
   - at: '2026-12-26T18:52:35Z'
     status: To Do
+  - at: '2026-12-27T02:38:25Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -42,3 +46,18 @@ Docs to update: doc-6, only what is true while both names are accepted.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. `scripts/task-id.sh`, new: gives a task's id under the prefix `backlog/config.yml` has at that moment, from either prefix. `move-task.sh`, `mark-delivered.sh` and the docs job in `task-status.yml` use it, so an event sent as `LUME-<n>` finds `CANJA-<n>` once LUME-397 has merged, and what they commit carries the current id.
+2. `task-event.sh`: `lume-<n>/` and `canja-<n>/` branches, and either name for this repo.
+3. `send-task-status.yml`: either branch name starts it. It takes this repo's name from `job.workflow_repository`, the repo the running workflow file is in, instead of writing it, both for the token and for the event.
+4. `task-status.yml`: events from `lume-*` and `canja-*` repos; neither name of this repo gets a doc pull request for its own tasks.
+5. `land-milestone.sh`: repos of either name, without this one, and the infra repo last. It reads its own repo's name from `GITHUB_REPOSITORY`, as `wait-docs-runs.sh` does.
+6. `check-tasks.sh`: `lume-*` and `canja-*` repo labels. `commitlint.config.mjs`: `LUME-<n>:` and `CANJA-<n>:`.
+7. doc-6: what is true while both names are accepted.
+8. Check by running every changed script with both names, on a copy of this repo with each prefix, and landing against a stand-in for GitHub's API. This pull request's own events run the changed `send-task-status.yml`.
+
+The bot's secrets and its name stay as they are: LUME-399 changes those.
+<!-- SECTION:PLAN:END -->
