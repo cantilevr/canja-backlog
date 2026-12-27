@@ -1,12 +1,13 @@
 ---
 id: CANJA-383
 title: 'canja-api: the emails take canja-tokens 0.0.x'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T14:56:30Z'
-updated_date: '2026-12-26T18:53:07Z'
+updated_date: '2026-12-27T16:15:00Z'
 field_updated_at:
-  content: '2026-12-26T18:53:07.235Z'
+  content: '2026-12-27T16:15:00.293Z'
+  status: '2026-12-27T16:15:00.293Z'
 labels:
   - canja-api
 dependencies:
@@ -16,6 +17,9 @@ ordinal: 304000
 workflow_history:
   - at: '2026-12-26T14:56:30Z'
     status: To Do
+  - at: '2026-12-27T16:15:00Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -43,3 +47,12 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `emails/` takes `@cantilevr/canja-tokens` 0.0.1 in place of `@cantilevr/lume-tokens` 0.1.0, and `emails/pnpm-workspace.yaml` leaves `@cantilevr/*` out of the minimum release age, as the other repos do.
+- `Layout.tsx` converts the two sizes it uses, `radius.base` and `size.controlTouch`, from rem to px at 16px to the rem.
+- The test that renders every email also checks that no size is in rem.
+- `docs/modules/notification/emails.md` says where px comes from; the README and the emails action name the new package.
+<!-- SECTION:PLAN:END -->
