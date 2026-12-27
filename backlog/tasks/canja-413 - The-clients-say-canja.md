@@ -1,13 +1,13 @@
 ---
 id: CANJA-413
 title: The clients say canja
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:40Z'
-updated_date: '2026-12-27T23:15:27Z'
+updated_date: '2026-12-27T23:17:45Z'
 field_updated_at:
-  status: '2026-12-27T23:15:27.003Z'
-  content: '2026-12-27T23:15:27.003Z'
+  status: '2026-12-27T23:17:45.464Z'
+  content: '2026-12-27T23:17:45.464Z'
 labels:
   - canja-api
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-27T23:15:27Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T23:17:45Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -37,16 +41,16 @@ Docs to update: canja-api `docs/modules/platform/web/openapi.md`.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Neither client exports a name with lume
-- [ ] #2 A refusal from the API is a CanjaApiError with its trace id
-- [ ] #3 Both clients are published at their next number
+- [x] #1 Neither client exports a name with lume
+- [x] #2 A refusal from the API is a CanjaApiError with its trace id
+- [x] #3 Both clients are published at their next number
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -67,3 +71,9 @@ Docs to update: canja-api `docs/modules/platform/web/openapi.md`.
 - This changes what the packages export with no alias, so an app changes its imports when it takes the new number: canja-cli in CANJA-416, Console in CANJA-417, Cellar in CANJA-418.
 - CANJA-412's merge publishes both clients too, since their specs changed. This merge publishes the number after that one.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-api/pull/164
+<!-- SECTION:FINAL_SUMMARY:END -->
