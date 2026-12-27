@@ -2,7 +2,7 @@
 id: doc-5
 title: System overview
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-12-27T03:12:40Z'
+updated_date: '2026-12-27T22:01:58Z'
 type: other
 ---
 What Canja runs on. This doc is a snapshot of the system as it is: when something changes, the doc
@@ -30,9 +30,9 @@ flowchart LR
   staff([Customers]) --> console[canja-console<br/>Cloudflare Pages]
   buyers([Wine buyers]) --> cellar[canja-cellar<br/>Next.js]
   visitors([Visitors]) --> site[canja-site<br/>Cloudflare Pages]
-  console -->|lume-api-client| api[canja-api<br/>Spring Boot]
-  cellar -->|lume-api-client| api
-  cli([canja-cli]) -->|lume-api-admin-client| api
+  console -->|canja-api-client| api[canja-api<br/>Spring Boot]
+  cellar -->|canja-api-client| api
+  cli([canja-cli]) -->|canja-api-admin-client| api
   api --> db[(Postgres)]
   api --> files[(R2<br/>photos, PDFs)]
   api --> ai[OpenRouter<br/>import's AI model]
@@ -56,9 +56,9 @@ flowchart LR
 
 | Package | Repo | What it holds |
 |---|---|---|
-| `@cantilevr/lume-api-client` | `canja-api` | The typed client for the apps, generated from the OpenAPI spec springdoc produces from the API's controllers |
-| `@cantilevr/lume-api-admin-client` | `canja-api` | The typed client for the admin endpoints, from their own group in the spec, `openapi-admin.json`, for `canja-cli` only |
-| `@cantilevr/lume-tokens` | `canja-tokens` | The design tokens, built with Style Dictionary: CSS variables for the web apps, TypeScript values for the emails. Each app owns its components |
+| `@cantilevr/canja-api-client` | `canja-api` | The typed client for the apps, generated from the OpenAPI spec springdoc produces from the API's controllers |
+| `@cantilevr/canja-api-admin-client` | `canja-api` | The typed client for the admin endpoints, from their own group in the spec, `openapi-admin.json`, for `canja-cli` only |
+| `@cantilevr/canja-tokens` | `canja-tokens` | The design tokens, built with Style Dictionary: CSS variables for the web apps, TypeScript values for the emails. Each app owns its components |
 
 ## Infrastructure
 

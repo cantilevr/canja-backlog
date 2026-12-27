@@ -80,7 +80,6 @@ description: How a Canja task is implemented in a code repo, from reading it to 
   update" section: what this task changed in a `canja-backlog` document, each item naming the document
   and the section, or "none". It is applied in a `canja-backlog` pull request when this one merges
   (doc-6, Doc updates). In `canja-backlog`, the documents change in the task's own pull request instead.
-- In `canja-tokens`, add the release label (doc-6).
 
 ## 8. Never
 
