@@ -1,9 +1,9 @@
 ---
 id: doc-12
 title: Cellar release
-type: specification
 created_date: '2026-11-20T14:22:00Z'
-updated_date: '2026-12-23T03:14:00Z'
+updated_date: '2026-12-27T03:12:41Z'
+type: specification
 ---
 The deliverables of the Cellar release, in order. Each deliverable is one milestone, named after it
 ("Cellar: Catalogue"). The numbers are capabilities in the product and app docs named before them.
@@ -17,7 +17,7 @@ The deliverables of the Cellar release, in order. Each deliverable is one milest
 | 5 | Cart | **Cellar:** 4 the cart | Delivered 2026-12-23 |
 | 6 | Import | **Cellar:** 6 import | Planned |
 
-Shared catalogue is the first page lume makes public, so the Legal and compliance document's "Before
+Shared catalogue is the first page Canja makes public, so the Legal and compliance document's "Before
 the first customer" is done before it lands.
 
 ## Later

@@ -1,9 +1,9 @@
 ---
 id: doc-1
 title: Vision
-type: other
 created_date: '2026-11-20T00:11:00Z'
-updated_date: '2026-11-26T02:43:00Z'
+updated_date: '2026-12-27T03:12:42Z'
+type: other
 ---
 ## The problem
 
@@ -14,10 +14,10 @@ a relationship with the guests. Nothing tells the owner how the business is doin
 
 ## Who it is for
 
-lume serves any restaurant that wants it while it grows toward its target: medium to large restaurants,
+Canja serves any restaurant that wants it while it grows toward its target: medium to large restaurants,
 and everyone who works in one.
 
-| Who | Uses lume to |
+| Who | Uses Canja to |
 |---|---|
 | Owner | See how the business is doing |
 | Manager | Run the operation |
@@ -29,7 +29,7 @@ The same platform serves other food and drink businesses too, such as coffee sho
 
 Portugal is the first market.
 
-## Why lume
+## Why Canja
 
 - **One platform:** everything a restaurant needs to run, set up from one console, instead of
   several tools that don't talk to each other.
@@ -45,10 +45,10 @@ A complete suite set up from one console:
 - **Back office:** invoicing, payments, stock, analytics, guest relationships (CRM).
 - **Integrations:** Uber Eats, Glovo, Bolt Food, TheFork, and WhatsApp for bookings.
 
-## What lume is not
+## What Canja is not
 
 - Payroll.
-- Hardware. lume runs on devices the restaurant already has or buys elsewhere.
+- Hardware. Canja runs on devices the restaurant already has or buys elsewhere.
 
 ## Success
 

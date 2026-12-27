@@ -1,16 +1,16 @@
 ---
 id: doc-8
 title: Console
-type: specification
 created_date: '2026-11-20T12:59:00Z'
-updated_date: '2026-12-15T19:03:00Z'
+updated_date: '2026-12-27T03:12:40Z'
+type: specification
 ---
-The web app where lume customers manage their whole operation from one place.
+The web app where Canja customers manage their whole operation from one place.
 
 ## Who uses it
 
 The account's owners, and the team members whose role gives them a product's module. The rest of the
-team works in the other lume products, which Console links to.
+team works in the other Canja products, which Console links to.
 
 ## How it holds the products
 
@@ -33,7 +33,7 @@ Portuguese and English.
 
 ## The legal texts
 
-Console links lume's Terms of service, Privacy policy and Data processing agreement in two places:
+Console links Canja's Terms of service, Privacy policy and Data processing agreement in two places:
 
 - Under the sign-in card, in a line saying that signing in accepts the terms and the DPA.
 - In the person menu.
@@ -60,11 +60,11 @@ In order of priority. How the order is set is in the README, under "How work is 
 | 2 | Account details: name, logo, WhatsApp contact | High | Low | 1 |
 | 3 | Settings: address, opening hours, currency (euros only) | High | Low | 1 |
 | 4 | Settings: the tax number | High | Low | 1 |
-| 5 | lume's subscription and billing. Until Invoicing is certified, lume's own invoices to its customers come from an outside certified invoicing tool; then from Invoicing | High | Medium | 1 |
+| 5 | Canja's subscription and billing. Until Invoicing is certified, Canja's own invoices to its customers come from an outside certified invoicing tool; then from Invoicing | High | Medium | 1 |
 | 6 | Settings: languages, Portuguese, English or both | Medium | Low | 1 |
 | 7 | Sign in with Google | Medium | Low | 1 |
 | 8 | Export: owners download the account's data at any time: a CSV per kind of data, the invoices as PDFs, the SAF-T file and a readme. Each product adds its own part | High | Medium | 1 |
-| 9 | Closing the account: an owner closes it, or reopens it within the 30 days, as in `lume-cli` 3 | Medium | Low | 8, `lume-cli` 3 |
+| 9 | Closing the account: an owner closes it, or reopens it within the 30 days, as in `canja-cli` 3 | Medium | Low | 8, `canja-cli` 3 |
 | 10 | Notifications | Medium | Medium | 1 |
 | 11 | Onboarding for a new account | Medium | Medium | 1 |
 | 12 | Products turned on by the account itself | Medium | Medium | 5 |
@@ -80,4 +80,4 @@ Reservations 10, Orders 9, Kitchen 7, Delivery 9, Stock 10); the history is Cons
 ## Outside Console
 
 At launch, customers are invited and products turned on by you, through an internal command-line tool
-that calls `lume-api`.
+that calls `canja-api`.

@@ -1,11 +1,11 @@
 ---
 id: doc-44
 title: Approvals
-type: other
 created_date: '2026-11-24T02:16:00Z'
-updated_date: '2026-11-26T02:43:00Z'
+updated_date: '2026-12-27T03:12:40Z'
+type: other
 ---
-The outside approvals lume needs: what each unlocks, what it needs first, how it is started and carried
+The outside approvals Canja needs: what each unlocks, what it needs first, how it is started and carried
 through, and where it stands. When each starts is in the Roadmap's lead times. Researched in November
 2026; what no source states is marked unknown.
 
@@ -34,7 +34,7 @@ personal to organization later.
 
 - **Start:** https://www.gov.pt/servicos/programa-de-faturacao-certificacao; questions through e-balcao
   (Outras Obrigacoes > Certif Softw).
-- **Needs:** lume as the software producer, with a NIF and Portal das Financas access; software meeting
+- **Needs:** Canja as the software producer, with a NIF and Portal das Financas access; software meeting
   Despacho 8632/2014 (signatures, SAF-T); the producer's public key.
 - **Steps:** build to the Despacho; self-check with the AT's validator; file the Modelo 24 with the
   public key; conformity tests if the AT asks; the certificate, listed publicly.
@@ -56,7 +56,7 @@ personal to organization later.
 ## Meta, WhatsApp through Twilio
 
 - **Start:** Twilio's Tech Provider program,
-  https://www.twilio.com/docs/whatsapp/tech-provider-program/integration-guide, since lume registers a
+  https://www.twilio.com/docs/whatsapp/tech-provider-program/integration-guide, since Canja registers a
   sender for each restaurant.
 - **Needs:** a paid Twilio account; a Meta Business Portfolio; Meta business verification, with the
   legal name, address and website matching the company's records.
@@ -88,7 +88,7 @@ personal to organization later.
 
 - **Start:** https://developers.google.com/my-business/content/prereqs, then the contact form's
   "Application for Basic API Access".
-- **Needs:** a Google Cloud project; a Business Profile verified and active for 60 days or more, lume's
+- **Needs:** a Google Cloud project; a Business Profile verified and active for 60 days or more, Canja's
   or a pilot restaurant's; a website for that business; applying from an owner or manager address.
 - **Steps:** the project; the form; approval shows as a quota of 300 queries a minute; the APIs turned
   on.

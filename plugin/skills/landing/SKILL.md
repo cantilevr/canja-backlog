@@ -1,6 +1,6 @@
 ---
 name: landing
-description: How a lume milestone, or a task's own integration branch, is landed. Read before landing either, and when the land milestone workflow fails.
+description: How a Canja milestone, or a task's own integration branch, is landed. Read before landing either, and when the land milestone workflow fails.
 ---
 
 # Landing a milestone or a task's own branch
@@ -8,7 +8,7 @@ description: How a lume milestone, or a task's own integration branch, is landed
 ## 1. Before landing
 
 - Every task in the milestone, or on the branch, is Done.
-- Every doc pull request in `lume-backlog` (branch `docs/...`) is merged or closed, drafts included;
+- Every doc pull request in `canja-backlog` (branch `docs/...`) is merged or closed, drafts included;
   the workflow refuses to land while one is open, or while a task status run is still going.
 - The user has reviewed it on staging, or, until staging exists, in production once its integration
   branches reached `main` (doc-6), and says to land it.
@@ -23,15 +23,15 @@ deliverable is not marked Delivered.
 
 ## 2. Land
 
-Trigger the "land milestone" workflow in `lume-backlog` with the milestone's title
-(`gh workflow run land-milestone.yml -R cantilevr/lume-backlog -f "milestone=Foundation: Sign-in"`), or,
+Trigger the "land milestone" workflow in `canja-backlog` with the milestone's title
+(`gh workflow run land-milestone.yml -R cantilevr/canja-backlog -f "milestone=Foundation: Sign-in"`), or,
 for a task with no milestone, with its integration branch instead (`-f branch=chore/parallel-tests`).
 It runs as a dry run by default: its job summary lists what each repo's `main` would do. Show it to the
 user, then run it again with `-f dry-run=false`. For a running milestone, add `-f deliver=false` to both
 runs; the summary then says the release document stays as it is.
 
 It fast-forwards the `main` of every repo with that integration branch, except
-`lume-backlog`, to that branch. It checks every repo before moving any, and skips a repo whose `main`
+`canja-backlog`, to that branch. It checks every repo before moving any, and skips a repo whose `main`
 already has the branch, so running it again is safe. If a repo's `main` and integration branch have
 diverged, it stops and names the repo: tell the user, since the branch needs rebasing first (doc-6,
 Tasks with no milestone). If a move is refused, its summary gives GitHub's reason; tell the user.
@@ -45,13 +45,13 @@ branch in each repo it names, wait for each run to finish, and land again:
 gh workflow run release.yml -R cantilevr/<repo> -f branch=<integration branch>
 ```
 
-- `lume-tokens` also needs `-f bump=patch|minor|major`, which it requires: the label its changes since
-  its latest release would carry (doc-6, lume-tokens labels). Ask the user which.
-- In `lume-api` and `lume-cli`, a run that computes a major version is refused unless `-f major=true`
+- `canja-tokens` also needs `-f bump=patch|minor|major`, which it requires: the label its changes since
+  its latest release would carry (doc-6, canja-tokens labels). Ask the user which.
+- In `canja-api` and `canja-cli`, a run that computes a major version is refused unless `-f major=true`
   confirms it. Show the user its log, and run it again with that only once they agree.
 
 Then, for a milestone, when some repo had its branch and `deliver` is on, it marks the deliverable
-Delivered, with the date, in its release document, as a commit to `lume-backlog`'s `main`.
+Delivered, with the date, in its release document, as a commit to `canja-backlog`'s `main`.
 
 It does not yet promote staging's versions to production (until staging exists, `main` is production).
 
@@ -59,6 +59,6 @@ It does not yet promote staging's versions to production (until staging exists, 
 
 Only once the deliverable is Delivered: a running milestone landed with `deliver` off still needs them.
 
-Delete from `lume-designs` the designs of the pages the milestone built, and from each app's page docs
-the links to them: one pull request in `lume-designs`, and one in each app. Agree the list of pages with
+Delete from `canja-designs` the designs of the pages the milestone built, and from each app's page docs
+the links to them: one pull request in `canja-designs`, and one in each app. Agree the list of pages with
 the user first.

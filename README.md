@@ -1,6 +1,6 @@
-# lume
+# Canja
 
-The planning and documentation home for lume: the vision, the roadmap, business documents, decisions
+The planning and documentation home for Canja: the vision, the roadmap, business documents, decisions
 that cross deployables, and every task. Code lives in its own repos.
 
 ## What lives here
@@ -15,9 +15,9 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 
 | Read | For |
 |---|---|
-| doc-1 Vision | What lume is, who it is for, where it goes |
-| doc-2 Product lines | The products lume is made of and what each needs |
-| doc-3 Roadmap | The stages and releases lume ships in, in order, and their lead times |
+| doc-1 Vision | What Canja is, who it is for, where it goes |
+| doc-2 Product lines | The products Canja is made of and what each needs |
+| doc-3 Roadmap | The stages and releases Canja ships in, in order, and their lead times |
 | doc-33 Foundation release | The Foundation release's deliverables and their status |
 | doc-12 Cellar release | The Cellar release's deliverables and their status |
 | doc-15 Menu release | The Menu release's deliverables and their status |
@@ -42,26 +42,26 @@ What concerns only one deployable (its internals, its own decisions) lives in th
 | doc-27 Invoicing | The legal invoice for every payment, and the accountant's records |
 | doc-28 Delivery | Orders delivered through the platforms or the restaurant's own couriers |
 | doc-29 Stock | What the restaurant holds, drawn down by sales, topped up from suppliers |
-| doc-30 Analytics | What the restaurant learns from everything lume sees |
+| doc-30 Analytics | What the restaurant learns from everything Canja sees |
 | doc-31 Restaurant apps | Each restaurant's own branded app for its guests |
 | doc-8 Console | The app customers manage their products from |
-| doc-10 lume-cli | The internal tool that invites customers and turns products on |
-| doc-46 Agents | The MCP server through which customers' own agents work in lume |
-| doc-14 lume-guest | The web app restaurant guests use |
-| doc-17 lume-staff | The app each staff member uses on their phone |
-| doc-19 lume-floor | The shared tablet at the entrance where the room is run |
-| doc-25 lume-kitchen | The screen at a kitchen station |
-| doc-32 lume-pos | The shared tablet at the counter for orders and payments |
-| doc-9 Glossary | The words lume uses, and what each means |
+| doc-10 canja-cli | The internal tool that invites customers and turns products on |
+| doc-46 Agents | The MCP server through which customers' own agents work in Canja |
+| doc-14 canja-guest | The web app restaurant guests use |
+| doc-17 canja-staff | The app each staff member uses on their phone |
+| doc-19 canja-floor | The shared tablet at the entrance where the room is run |
+| doc-25 canja-kitchen | The screen at a kitchen station |
+| doc-32 canja-pos | The shared tablet at the counter for orders and payments |
+| doc-9 Glossary | The words Canja uses, and what each means |
 | doc-5 System overview | The deployables, repos and infrastructure, and why |
 | doc-45 Use case views | Which of the API's use cases each capability is built from |
-| doc-43 Target architecture | The structure lume builds toward: its context, containers, tenancy and identity, and the use cases across products |
+| doc-43 Target architecture | The structure Canja builds toward: its context, containers, tenancy and identity, and the use cases across products |
 | doc-6 Development lifecycle | How work goes from a task to production |
 | doc-7 Engineering conventions | The rules every repo follows |
 | doc-11 Workspace | How the repos sit on disk and how agents work in them |
-| doc-47 Brand | Canja, lume's new name: how it speaks and looks, what its products are called, where it appears |
-| doc-20 Legal and compliance | Personal data lume holds, and what must exist before selling |
-| doc-44 Approvals | The outside approvals lume needs, how each is started, and where each stands |
+| doc-47 Brand | How Canja speaks and looks, what its products are called, where it appears |
+| doc-20 Legal and compliance | Personal data Canja holds, and what must exist before selling |
+| doc-44 Approvals | The outside approvals Canja needs, how each is started, and where each stands |
 
 Everything is read with [Backlog.md](https://backlog.md): `backlog doc list`, `backlog decision list`,
 `backlog task list --plain`, or `backlog browser` for the board. Plain lists stop at 50 items;
@@ -70,7 +70,7 @@ Everything is read with [Backlog.md](https://backlog.md): `backlog doc list`, `b
 ## How work is planned
 
 1. Vision: rarely changes, commits to nothing.
-2. Roadmap: the stages lume is built in, each a set of releases after which lume can sell something
+2. Roadmap: the stages Canja is built in, each a set of releases after which Canja can sell something
    new, and the lead times to start early; kept broad.
 3. Products and apps: every product has a living document under `products/` from the start, holding the
    full picture: what it is, who uses it, where it is used (its module in Console, its app) and its
@@ -130,17 +130,17 @@ move to a new one; the `commit-msg` hook runs commitlint through `npx`, so it ne
 
 ## Code repos
 
-Created so far, each on GitHub under `cantilevr`: `lume-api`, `lume-brand`, `lume-cellar`, `lume-cli`,
-`lume-console`, `lume-designs`, `lume-infra`, `lume-site`, `lume-tokens`.
+Created so far, each on GitHub under `cantilevr`: `canja-api`, `canja-brand`, `canja-cellar`, `canja-cli`,
+`canja-console`, `canja-designs`, `canja-infra`, `canja-site`, `canja-tokens`.
 
 | Repo | Holds |
 |---|---|
-| `lume-api` | The API (Kotlin + Spring Boot) |
-| `lume-console` | Console (Vite + React) |
-| `lume-cellar` | Cellar's public catalogue (Next.js) |
-| `lume-site` | lume's own site at lumeserve.com: what lume is, the contact, the legal texts (Astro, static) |
-| `lume-tokens` | The design tokens every app, email and native app takes its look from |
-| `lume-infra` | Terraform, Helm charts, Argo CD |
-| `lume-cli` | The internal command-line tool (TypeScript) |
-| `lume-brand` | Canja's logo, icon, brand rules and design canvas |
-| `lume-designs` | Throwaway designs of the apps' pages (Vite, shadcn/ui), published only for review, never deployed |
+| `canja-api` | The API (Kotlin + Spring Boot) |
+| `canja-console` | Console (Vite + React) |
+| `canja-cellar` | Cellar's public catalogue (Next.js) |
+| `canja-site` | Canja's own site at lumeserve.com: what Canja is, the contact, the legal texts (Astro, static) |
+| `canja-tokens` | The design tokens every app, email and native app takes its look from |
+| `canja-infra` | Terraform, Helm charts, Argo CD |
+| `canja-cli` | The internal command-line tool (TypeScript) |
+| `canja-brand` | Canja's logo, icon, brand rules and design canvas |
+| `canja-designs` | Throwaway designs of the apps' pages (Vite, shadcn/ui), published only for review, never deployed |

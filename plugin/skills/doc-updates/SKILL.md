@@ -1,11 +1,11 @@
 ---
 name: doc-updates
-description: How a merged task's "Docs to update" is applied to lume's documents. Read when applying one, whether from the task status workflow or by hand.
+description: How a merged task's "Docs to update" is applied to Canja's documents. Read when applying one, whether from the task status workflow or by hand.
 ---
 
 # Applying a task's "Docs to update"
 
-A code repo's task pull request lists, under "Docs to update", what it changed in `lume-backlog`'s
+A code repo's task pull request lists, under "Docs to update", what it changed in `canja-backlog`'s
 documents. When it merges into its integration branch, the task status workflow runs this skill
 (doc-6, Doc updates).
 
@@ -17,7 +17,7 @@ documents. When it merges into its integration branch, the task status workflow 
 
 ## 2. Apply
 
-- Apply each item that names a `lume-backlog` document, following the docs skill: the right document,
+- Apply each item that names a `canja-backlog` document, following the docs skill: the right document,
   the Glossary's terms, ASCII, and whatever else the change makes stale, the skills under
   `plugin/skills/` included. The items were agreed in the task's pull request, so apply them without
   asking first; the user's review of the doc pull request is the sign-off.

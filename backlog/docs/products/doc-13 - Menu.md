@@ -1,12 +1,12 @@
 ---
 id: doc-13
 title: Menu
-type: specification
 created_date: '2026-11-20T16:33:00Z'
-updated_date: '2026-12-08T10:39:10Z'
+updated_date: '2026-12-27T03:12:40Z'
+type: specification
 ---
 A restaurant's menu, kept in Console and read by guests on their phones and on the web, in the
-languages the restaurant chooses. Every restaurant's guest menu carries lume's branding.
+languages the restaurant chooses. Every restaurant's guest menu carries Canja's branding.
 
 ## Who uses it
 
@@ -39,7 +39,7 @@ owner --> uc7
 | Where | What happens there |
 |---|---|
 | Menu's module in Console | The manager keeps dishes, sections and menus, their schedules, availability and translations, and imports a paper menu |
-| `lume-guest` | Guests read the menu, opened from a QR code (with or without a table), a link (the restaurant's website, its Google Business Profile, social media) |
+| `canja-guest` | Guests read the menu, opened from a QR code (with or without a table), a link (the restaurant's website, its Google Business Profile, social media) |
 
 ## What a menu holds
 
@@ -56,7 +56,7 @@ In order of priority. How the order is set is in the README, under "How work is 
 
 | # | Capability | Value | Effort | Needs |
 |---|---|---|---|---|
-| 1 | Dishes, sections and menus, with photos, prices, allergens and dietary tags; the guest menu in `lume-guest`, opened from a QR code without a table or a link | High | Medium | Console 1, Console 3 |
+| 1 | Dishes, sections and menus, with photos, prices, allergens and dietary tags; the guest menu in `canja-guest`, opened from a QR code without a table or a link | High | Medium | Console 1, Console 3 |
 | 2 | Import: an agent turns a photo or PDF of a paper menu into a draft menu the manager reviews | High | Medium | 1 |
 | 3 | Translations: into any languages the manager chooses, added at any time; translated automatically and reviewed, or typed by hand | Medium | Medium | 1, Console 17 |
 | 4 | Availability: a dish turned off for the day by hand | Low | Low | 1 |

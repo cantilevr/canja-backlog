@@ -1,4 +1,4 @@
-project_name: "lume"
+project_name: "Canja"
 default_status: "To Do"
 statuses: ["To Do", "In Progress", "Blocked", "In Review", "Done"]
 labels: ["cellar", "console", "cli", "site", "agents", "canja-api", "canja-console", "canja-cellar", "canja-site", "canja-tokens", "canja-cli", "canja-designs", "canja-brand", "canja-infra", "canja-backlog"]

@@ -1,9 +1,9 @@
 ---
 id: doc-19
-title: lume-floor
-type: specification
+title: canja-floor
 created_date: '2026-11-20T20:32:00Z'
-updated_date: '2026-11-20T23:25:00Z'
+updated_date: '2026-12-27T03:12:42Z'
+type: specification
 ---
 The shared tablet at the restaurant's entrance, where the room manager runs the room. Several people use
 one device.
@@ -22,7 +22,7 @@ A manager signs the device in for the restaurant. Each staff member identifies w
 | See today's bookings; take bookings by phone | Reservations |
 | See a guest's history when they arrive | CRM |
 
-Everything is gated by a permission the staff member's role grants. `lume-staff` offers the same on a
+Everything is gated by a permission the staff member's role grants. `canja-staff` offers the same on a
 phone.
 
 ## Devices
@@ -35,4 +35,4 @@ Portuguese and English.
 
 ## Look
 
-lume's branding.
+Canja's branding.

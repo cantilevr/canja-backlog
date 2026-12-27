@@ -1,11 +1,11 @@
 ---
 id: doc-46
 title: Agents
-type: specification
 created_date: '2026-12-17T22:43:17Z'
-updated_date: '2026-12-18T11:29:30Z'
+updated_date: '2026-12-27T03:12:40Z'
+type: specification
 ---
-The surface through which a customer's own AI agent works in lume: an MCP server, in `lume-api`, at
+The surface through which a customer's own AI agent works in Canja: an MCP server, in `canja-api`, at
 `api.lumeserve.com/mcp`. Any MCP client connects to it (Claude, ChatGPT, an agent of the customer's
 own) and acts as the person who connected it, in one account.
 
@@ -24,7 +24,7 @@ sequenceDiagram
   autonumber
   actor P as Owner
   participant A as The owner's agent
-  participant M as lume-api, its MCP server
+  participant M as canja-api, its MCP server
   participant C as Console
   P->>A: add api.lumeserve.com/mcp
   A->>M: a call without a token
@@ -36,7 +36,7 @@ sequenceDiagram
   A->>M: tool calls, as the owner
 ```
 
-1. The person adds lume's address to their agent. The agent finds lume's sign-in on its own.
+1. The person adds Canja's address to their agent. The agent finds Canja's sign-in on its own.
 2. Console opens: they sign in with a magic link if they aren't already, pick the account when they
    belong to more than one, and see "<Agent> wants to work in <Account> as you." with Allow and
    Cancel.
@@ -55,7 +55,7 @@ tool that removes something is marked destructive, so the agent asks before usin
 recorded as made by the person, through the agent.
 
 An account's agents together make a limited number of calls a minute, 300 to start with, set in
-`lume-api`'s configuration. A call over the limit is refused, saying when to try again.
+`canja-api`'s configuration. A call over the limit is refused, saying when to try again.
 
 ## Capabilities
 
