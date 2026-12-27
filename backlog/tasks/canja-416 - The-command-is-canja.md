@@ -1,13 +1,13 @@
 ---
 id: CANJA-416
 title: The command is canja
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:41Z'
-updated_date: '2026-12-27T23:19:47Z'
+updated_date: '2026-12-27T23:23:34Z'
 field_updated_at:
-  status: '2026-12-27T23:19:47.195Z'
-  content: '2026-12-27T23:19:47.195Z'
+  status: '2026-12-27T23:23:34.082Z'
+  content: '2026-12-27T23:23:34.082Z'
 labels:
   - canja-cli
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-27T23:19:47Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T23:23:34Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -57,3 +60,13 @@ Docs to update: canja-cli's README and docs; doc-10, whose title is the old name
 - Update the README and `docs/` to match.
 - Left alone: the default address, `api.lumeserve.com` (CANJA-423).
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- It takes admin client `0.0.3`, the first with `CanjaApiError`; `0.0.2` was CANJA-412's.
+- The tests load the commands from `dist/`, so an old build fails them after this rename: run `pnpm build` first.
+- `LUME_API_KEY` is no longer read, so the key in your own environment has to be renamed to `CANJA_API_KEY`.
+- The new headers need the API of CANJA-412, so this version can't call production until `chore/canja-code` lands.
+- Console's and Cellar's end-to-end tests run the old command with its old settings until they take this version (CANJA-417, CANJA-418).
+<!-- SECTION:NOTES:END -->
