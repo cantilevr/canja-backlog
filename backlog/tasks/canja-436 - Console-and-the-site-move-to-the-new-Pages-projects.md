@@ -4,10 +4,10 @@ title: Console and the site move to the new Pages projects
 status: Done
 assignee: []
 created_date: '2026-12-26T20:20:03Z'
-updated_date: '2026-12-27T05:20:35Z'
+updated_date: '2026-12-27T12:27:51Z'
 field_updated_at:
   status: '2026-12-27T05:20:35.354Z'
-  content: '2026-12-27T05:20:35.355Z'
+  content: '2026-12-27T12:27:51.943Z'
 labels:
   - canja-infra
 dependencies:
@@ -58,22 +58,21 @@ Docs to update: canja-infra `docs/README.md` (Console, The site).
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-CANJA-436 takes two pull requests, landed one after the other. This is the first: it moves the domains. The second deletes `lume-console` and `lume-site`, once the domains are seen working on the new projects.
+CANJA-436's second pull request. The first, #63, moved the domains to `canja-console` and `canja-site`; this one deletes the old projects.
 
-- `terraform/cloudflare.tf`: `cloudflare_pages_domain.console` and `.site`, and the two CNAMEs, take their project from `canja_console` and `canja_site`. The old projects stay.
-- Changing a domain's project replaces the domain, and Terraform destroys before it creates, so it leaves the old project before it joins the new one. No `create_before_destroy`: Cloudflare may refuse a domain that is still attached elsewhere.
-- `docs/README.md` (Console, The site): the new projects, and the old ones until they are deleted.
+- `terraform/cloudflare.tf`: remove `cloudflare_pages_project.console` and `.site` (`lume-console`, `lume-site`). Nothing refers to them any more.
+- `docs/README.md` (Console, The site): remove the two paragraphs about the old projects.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-- Why two: Terraform attaches a domain to its new project, and updates its CNAME, only after deleting anything they depended on in the state. In one apply, Cloudflare refusing to delete a project with many deployments would leave the address down until those deployments were cleared.
-- CANJA-435's projects both have a successful production build of `main` (`8b4114b`, `7ce7e26`) and answer 200 on `canja-console.pages.dev` and `canja-site.pages.dev`.
-- Each domain is briefly attached to no project during the apply, and may answer errors until Cloudflare activates it on the new project.
-- If Cloudflare still holds a domain when the new project asks for it, the apply fails there and is run again (`gh run rerun <run> --failed -R cantilevr/canja-infra`).
-- The plan's change to `cloudflare_r2_bucket_lifecycle.files` only swaps the order of its two rules, as in earlier plans (#57, #58, #62).
-- Merging this moves the task to Done and ticks every criterion, and the workflow never moves a task back (doc-6, Task status). #2 and #3 are not true until the second pull request has landed, so CANJA-409 waits for that, not for Done.
+- The task has said Done since #63 merged, with every criterion ticked, and the workflow never moves a task back (doc-6, Task status). #2 and #3 are not true until this has landed, so CANJA-409 waits for that.
+- #63 is in production: after about a minute of 522 while Cloudflare activated the domains, `console.lumeserve.com` and `lumeserve.com` answer 200, and Console signs in.
+- Deleting a project deletes its past deployments and its `pages.dev` address.
+- Cloudflare may refuse to delete a project with many deployments, and the provider only calls the project's delete. Then only this apply fails, and both addresses stay up: the domains and CNAMEs have no change in this plan. The old deployments are deleted by hand, through Cloudflare's API or dashboard, and the apply is run again (`gh run rerun <run> --failed -R cantilevr/canja-infra`).
+- The plan's change to `cloudflare_r2_bucket_lifecycle.files` only swaps the order of its two rules, as in earlier plans (#57, #58, #62, #63).
+- The Sentry project stays `lume-console`; it is not part of this task.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
