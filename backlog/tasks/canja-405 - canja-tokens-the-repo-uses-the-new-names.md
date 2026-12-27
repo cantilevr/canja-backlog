@@ -1,13 +1,13 @@
 ---
 id: CANJA-405
 title: 'canja-tokens: the repo uses the new names'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:37Z'
-updated_date: '2026-12-27T04:22:06Z'
+updated_date: '2026-12-27T04:24:20Z'
 field_updated_at:
+  status: '2026-12-27T04:24:20.915Z'
   content: '2026-12-27T04:22:06.050Z'
-  status: '2026-12-27T04:22:06.050Z'
 labels:
   - canja-tokens
 dependencies:
@@ -21,6 +21,9 @@ workflow_history:
   - at: '2026-12-27T04:22:06Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T04:24:20Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
