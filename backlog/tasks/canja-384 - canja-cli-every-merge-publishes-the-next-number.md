@@ -1,13 +1,13 @@
 ---
 id: CANJA-384
 title: 'canja-cli: every merge publishes the next number'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T14:56:31Z'
-updated_date: '2026-12-27T16:27:42Z'
+updated_date: '2026-12-27T16:32:32Z'
 field_updated_at:
-  content: '2026-12-27T16:27:42.970Z'
-  status: '2026-12-27T16:27:42.970Z'
+  status: '2026-12-27T16:32:32.670Z'
+  content: '2026-12-27T16:32:32.670Z'
 labels:
   - canja-cli
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-27T16:27:42Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T16:32:32Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -67,3 +70,14 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - The admin client goes from `lume-api-admin-client` 2.0.3 to `canja-api-admin-client` 0.0.1, with a sentence for each refusal code it adds.
 - `docs/conventions.md`, `docs/patterns/` and the README match.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The admin client adds one refusal code. Its sentence, shown to whoever runs the command: **"Too many requests. Wait a minute, then run it again."** It exits 1, as every 4xx does.
+- Today's API never sends it to a command: the admin key isn't limited, and a wrong key is refused with `auth.required` before the limit is checked. The client lists the code, so it needs a sentence. Cloudflare's own 429, for a flood from one address, isn't the API's problem JSON, so it still reads as `client.api.unexpected` and exits 3, as before.
+- The new client also waits less: 5 seconds for each attempt and 10 for the whole call, retries included, where it was 30 seconds for each attempt.
+- The release is canja-tokens', plus the token that reads the admin client and the `oclif manifest` step. The manifest is written after the version is set, since it holds it.
+- The sentences that name the package say canja-cli; the command, `LUME_API_KEY` and `LUME_API_URL` stay until CANJA-416.
+- actionlint rejects `queue`, which GitHub documents under `concurrency`; CI doesn't run it.
+<!-- SECTION:NOTES:END -->
