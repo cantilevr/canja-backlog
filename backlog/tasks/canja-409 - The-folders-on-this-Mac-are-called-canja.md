@@ -1,13 +1,13 @@
 ---
 id: CANJA-409
 title: The folders on this Mac are called canja
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:39Z'
-updated_date: '2026-12-27T14:49:17Z'
+updated_date: '2026-12-27T14:49:46Z'
 field_updated_at:
-  status: '2026-12-27T14:49:17.913Z'
-  content: '2026-12-27T14:49:17.913Z'
+  status: '2026-12-27T14:49:46.586Z'
+  content: '2026-12-27T14:49:46.586Z'
 labels:
   - canja-backlog
 dependencies:
@@ -33,6 +33,10 @@ workflow_history:
   - at: '2026-12-27T14:49:17Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T14:49:46Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -47,16 +51,16 @@ Docs to update: doc-11 and the skills, in its own pull request.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every checkout is under ~/projects/cantilevr/canja/, with the same branches and untracked files as before, and fetches from its new address
-- [ ] #2 A session in any repo loads the cantilevr skills, the parent CLAUDE.md and its memory
-- [ ] #3 The git worktrees still work, or were removed with the user's approval
+- [x] #1 Every checkout is under ~/projects/cantilevr/canja/, with the same branches and untracked files as before, and fetches from its new address
+- [x] #2 A session in any repo loads the cantilevr skills, the parent CLAUDE.md and its memory
+- [x] #3 The git worktrees still work, or were removed with the user's approval
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -74,3 +78,9 @@ Docs to update: doc-11 and the skills, in its own pull request.
 - A worktree whose folder is missing is reported and left alone, and the rest of the move completes. The review found that it stopped the script halfway.
 - Both existing worktrees are kept. `lume-backlog-372`'s pull request is merged; the one of canja-cellar's in `/private/tmp` has uncommitted changes.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-backlog/pull/121
+<!-- SECTION:FINAL_SUMMARY:END -->
