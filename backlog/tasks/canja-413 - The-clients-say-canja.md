@@ -1,13 +1,13 @@
 ---
 id: CANJA-413
 title: The clients say canja
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:40Z'
-updated_date: '2026-12-27T23:04:47Z'
+updated_date: '2026-12-27T23:15:27Z'
 field_updated_at:
-  status: '2026-12-27T23:04:47.293Z'
-  content: '2026-12-27T23:04:47.293Z'
+  status: '2026-12-27T23:15:27.003Z'
+  content: '2026-12-27T23:15:27.003Z'
 labels:
   - canja-api
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-27T23:04:47Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T23:15:27Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -59,5 +62,8 @@ Docs to update: canja-api `docs/modules/platform/web/openapi.md`.
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-In progress.
+- The only "lume" left in what is published is the spec's title, `lume API`, in the generated files' header comments; CANJA-422 changes it.
+- The gateway failure and the unexpected answer take their trace id only from the header, and no test covered that, so one was added.
+- This changes what the packages export with no alias, so an app changes its imports when it takes the new number: canja-cli in CANJA-416, Console in CANJA-417, Cellar in CANJA-418.
+- CANJA-412's merge publishes both clients too, since their specs changed. This merge publishes the number after that one.
 <!-- SECTION:NOTES:END -->
