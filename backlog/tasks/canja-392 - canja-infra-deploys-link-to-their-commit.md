@@ -1,13 +1,13 @@
 ---
 id: CANJA-392
 title: 'canja-infra: deploys link to their commit'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T14:56:33Z'
-updated_date: '2026-12-27T21:55:19Z'
+updated_date: '2026-12-27T21:59:52Z'
 field_updated_at:
-  content: '2026-12-27T21:55:19.569Z'
-  status: '2026-12-27T21:55:19.569Z'
+  status: '2026-12-27T21:59:52.390Z'
+  content: '2026-12-27T21:59:52.391Z'
 labels:
   - canja-infra
 dependencies:
@@ -21,6 +21,9 @@ workflow_history:
   - at: '2026-12-27T21:55:19Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T21:59:52Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -57,3 +60,11 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - `docs/README.md` and `README.md` say commit or image where they said version for a deployable.
 - Checked with Argo CD 3.6.3's own `argocd admin notifications` on the rendered configuration, with images tagged by a SHA, against a stand-in for GitHub's API.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Argo CD finds the deployment to update by its `ref`, exactly as created, and the environment. GitHub finds one by a full SHA as it does by a tag: seen on three public repos.
+- This has to reach `main` with the image tags already on this branch: with the old template, a SHA would become the tag `v<sha>`, which GitHub refuses.
+- At the landing, the apps can sync before the controller has the new template. In progress is sent once per sync, so it can be missing for that first deploy; an outcome GitHub refuses is sent again at the application's next update.
+<!-- SECTION:NOTES:END -->
