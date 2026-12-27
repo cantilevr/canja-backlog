@@ -1,12 +1,13 @@
 ---
 id: CANJA-410
 title: The old names are no longer accepted
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:39Z'
-updated_date: '2026-12-26T20:20:15Z'
+updated_date: '2026-12-27T14:51:54Z'
 field_updated_at:
-  content: '2026-12-26T20:20:15.478Z'
+  content: '2026-12-27T14:51:54.946Z'
+  status: '2026-12-27T14:51:54.945Z'
 labels:
   - canja-backlog
 dependencies:
@@ -17,6 +18,9 @@ ordinal: 331000
 workflow_history:
   - at: '2026-12-26T18:52:39Z'
     status: To Do
+  - at: '2026-12-27T14:51:54Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -42,3 +46,12 @@ Docs to update: doc-6.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `chore/canja-names` has landed in every code repo, and each one's `main` already takes `CANJA-<n>` only, so what is left is in this repo, the rulesets and the organisation's secrets.
+- Scripts and workflows here take `canja-<n>/` branches, `CANJA-<n>` tasks and `canja-*` repos only. `task-id.sh`, which turned one prefix into the other, is deleted; `move-task.sh` and the docs job check the id themselves. `send-task-status.yml` takes the `CANJA_BOT_*` secrets only, and they are required.
+- doc-6's "While lume becomes Canja" keeps only what is not renamed yet.
+- Settings, changed with the user's approval: the ruleset "main and integration branches" stops excluding `lume-*/*` in the eight repos that have it, and the organisation's `LUME_BOT_CLIENT_ID` and `LUME_BOT_PRIVATE_KEY` are deleted.
+<!-- SECTION:PLAN:END -->
