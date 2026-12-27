@@ -1,12 +1,13 @@
 ---
 id: CANJA-406
 title: 'canja-cli: the repo uses the new names'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:38Z'
-updated_date: '2026-12-26T20:20:08Z'
+updated_date: '2026-12-27T04:27:22Z'
 field_updated_at:
-  content: '2026-12-26T20:20:08.792Z'
+  content: '2026-12-27T04:27:22.619Z'
+  status: '2026-12-27T04:27:22.619Z'
 labels:
   - canja-cli
 dependencies:
@@ -17,6 +18,9 @@ ordinal: 327000
 workflow_history:
   - at: '2026-12-26T18:52:38Z'
     status: To Do
+  - at: '2026-12-27T04:27:22Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -43,3 +47,20 @@ Docs to update: canja-cli `README.md` and `docs/`, where they name a repo or a t
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. The first commit, before this opens, holds the commit rule and `report-task-status.yml`, so the title passes and the task moves.
+2. `release.yml`'s task branches and `renovate.json`'s prefix follow. No workflow here uses the bot's secrets.
+3. `CLAUDE.md`, the README and the docs name the repos and the platform as they are now.
+4. Unchanged: the package's name and address (CANJA-384), and the workflow lines that name it; the command `lume`, what the tool prints and the code's own names (chore/canja-code).
+5. Check: commitlint on both prefixes, the rebuild's branch pattern, the workflows' YAML, and a list of every lume left. After the merge: the release.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Until chore/canja-names lands, a rebuild needs `--ref chore/canja-names`.
+- Merging publishes `@cantilevr/lume-cli` with nothing in it changed but the README: every merge here releases.
+<!-- SECTION:NOTES:END -->
