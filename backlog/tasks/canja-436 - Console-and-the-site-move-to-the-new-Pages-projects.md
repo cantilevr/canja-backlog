@@ -4,10 +4,10 @@ title: Console and the site move to the new Pages projects
 status: Done
 assignee: []
 created_date: '2026-12-26T20:20:03Z'
-updated_date: '2026-12-27T12:32:23Z'
+updated_date: '2026-12-27T12:32:46Z'
 field_updated_at:
   status: '2026-12-27T05:20:35.354Z'
-  content: '2026-12-27T12:32:23.938Z'
+  content: '2026-12-27T12:32:46.678Z'
 labels:
   - canja-infra
 dependencies:
@@ -58,21 +58,15 @@ Docs to update: canja-infra `docs/README.md` (Console, The site).
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-CANJA-436's second pull request. The first, #63, moved the domains to `canja-console` and `canja-site`; this one deletes the old projects.
-
-- `terraform/cloudflare.tf`: remove `cloudflare_pages_project.console` and `.site` (`lume-console`, `lume-site`). Nothing refers to them any more.
-- `docs/README.md` (Console, The site): remove the two paragraphs about the old projects.
+CANJA-436 moved the site to the Pages project `canja-site` (cantilevr/canja-infra#63) and deletes the old ones (cantilevr/canja-infra#64). `docs/conventions.md`, Deploys, names the new project. No code changes.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-- The task has said Done since #63 merged, with every criterion ticked, and the workflow never moves a task back (doc-6, Task status). #2 and #3 are not true until this has landed, so CANJA-409 waits for that.
-- #63 is in production: after about a minute of 522 while Cloudflare activated the domains, `console.lumeserve.com` and `lumeserve.com` answer 200, and Console signs in.
-- Deleting a project deletes its past deployments and its `pages.dev` address.
-- Cloudflare may refuse to delete a project with many deployments, and the provider only calls the project's delete. Then only this apply fails, and both addresses stay up: the domains and CNAMEs have no change in this plan. The old deployments are deleted by hand, through Cloudflare's API or dashboard, and the apply is run again (`gh run rerun <run> --failed -R cantilevr/canja-infra`).
-- The plan's change to `cloudflare_r2_bucket_lifecycle.files` only swaps the order of its two rules, as in earlier plans (#57, #58, #62, #63).
-- The Sentry project stays `lume-console`; it is not part of this task.
+- The task has said Done since canja-infra#63 merged, with every criterion ticked, and the workflow never moves a task back (doc-6, Task status). #2 and #3 are not true until canja-infra#64 has landed and a push has been seen to build, so CANJA-409 waits for that.
+- This is the first push to the repo since `canja-site` was made, so it also shows whether the project builds on a push. canja-infra#64 waits for that.
+- `package.json` keeps the name `lume-site`; it is not part of this task.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
