@@ -1,13 +1,13 @@
 ---
 id: CANJA-417
 title: Console's code says canja
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:41Z'
-updated_date: '2026-12-27T23:30:12Z'
+updated_date: '2026-12-27T23:32:15Z'
 field_updated_at:
-  status: '2026-12-27T23:30:12.739Z'
-  content: '2026-12-27T23:30:12.739Z'
+  status: '2026-12-27T23:32:15.450Z'
+  content: '2026-12-27T23:32:15.450Z'
 labels:
   - canja-console
 dependencies:
@@ -24,6 +24,10 @@ workflow_history:
   - at: '2026-12-27T23:30:12Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T23:32:15Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -38,16 +42,16 @@ Docs to update: canja-console's docs that name them.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No code or browser storage name says lume, apart from the tests' database
-- [ ] #2 The session, the language choice and the last account work
-- [ ] #3 All tests pass, end-to-end ones included
+- [x] #1 No code or browser storage name says lume, apart from the tests' database
+- [x] #2 The session, the language choice and the last account work
+- [x] #3 All tests pass, end-to-end ones included
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -71,3 +75,9 @@ Docs to update: canja-console's docs that name them.
 - The tests' admin key changed, so its hash in `e2e/compose.yaml` did too.
 - Once this lands, a browser that used Console starts afresh, once: the language is the browser's until you sign in, and with several accounts `/` shows the list. You also sign in again, as CANJA-412 renamed the API's session cookie.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-console/pull/98
+<!-- SECTION:FINAL_SUMMARY:END -->
