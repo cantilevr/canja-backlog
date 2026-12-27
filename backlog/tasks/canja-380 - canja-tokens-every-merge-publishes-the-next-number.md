@@ -1,13 +1,13 @@
 ---
 id: CANJA-380
 title: 'canja-tokens: every merge publishes the next number'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T14:56:29Z'
-updated_date: '2026-12-27T15:20:52Z'
+updated_date: '2026-12-27T15:29:56Z'
 field_updated_at:
-  status: '2026-12-27T15:20:52.402Z'
-  content: '2026-12-27T15:20:52.402Z'
+  status: '2026-12-27T15:29:56.432Z'
+  content: '2026-12-27T15:29:56.432Z'
 labels:
   - canja-tokens
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-27T15:20:52Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T15:29:56Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3, 4], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -51,17 +55,17 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A merge publishes the next 0.0.x and tags its commit, with no label on the pull request
-- [ ] #2 Installing the package without naming a version gets the newest 0.0.x
-- [ ] #3 Re-running an older release publishes nothing
-- [ ] #4 A rebuild asks only for the branch
+- [x] #1 A merge publishes the next 0.0.x and tags its commit, with no label on the pull request
+- [x] #2 Installing the package without naming a version gets the newest 0.0.x
+- [x] #3 Re-running an older release publishes nothing
+- [x] #4 A rebuild asks only for the branch
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -83,3 +87,9 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - GitHub's own token can tag a commit that changes workflows: it did for `v0.5.1`.
 - `version` is still a required check here, and fails or never reports, since this pull request deletes it. It comes out of the ruleset just before the merge.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-tokens/pull/13
+<!-- SECTION:FINAL_SUMMARY:END -->
