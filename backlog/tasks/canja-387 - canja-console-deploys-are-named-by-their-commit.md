@@ -1,12 +1,13 @@
 ---
 id: CANJA-387
 title: 'canja-console: deploys are named by their commit'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T14:56:32Z'
-updated_date: '2026-12-26T18:53:07Z'
+updated_date: '2026-12-27T17:10:41Z'
 field_updated_at:
-  content: '2026-12-26T18:53:07.943Z'
+  content: '2026-12-27T17:10:41.235Z'
+  status: '2026-12-27T17:10:41.235Z'
 labels:
   - canja-console
 dependencies:
@@ -16,6 +17,9 @@ ordinal: 308000
 workflow_history:
   - at: '2026-12-26T14:56:32Z'
     status: To Do
+  - at: '2026-12-27T17:10:41Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -48,3 +52,12 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `version.yml`, `release.yml` and `scripts/version.sh` go: Cloudflare Pages builds each commit, so a merge creates no version, tag or release, and there are no rebuilds.
+- `scripts/record-deployment.sh` creates the GitHub deployment on the commit's SHA at once, with no wait for a tag, and links to the commit.
+- The end-to-end tests run `ghcr.io/cantilevr/canja-api:latest`, pulled every time; `e2e/api-version.sh`, `LUME_API_VERSION` and `.env.local.example` go.
+- `docs/conventions.md`, `docs/patterns/testing.md` and the README match.
+<!-- SECTION:PLAN:END -->
