@@ -1,13 +1,13 @@
 ---
 id: CANJA-411
 title: The Kotlin packages are pt.canja.api
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:39Z'
-updated_date: '2026-12-27T22:38:49Z'
+updated_date: '2026-12-27T22:39:18Z'
 field_updated_at:
-  status: '2026-12-27T22:38:49.132Z'
-  content: '2026-12-27T22:38:49.132Z'
+  status: '2026-12-27T22:39:18.295Z'
+  content: '2026-12-27T22:39:18.295Z'
 labels:
   - canja-api
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-27T22:38:49Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T22:39:18Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3, 4], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -41,17 +45,17 @@ Docs to update: canja-api's docs, where they name a package.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No com.lumeserve is left in the repo, except in the migration that rewrites stored event types
-- [ ] #2 On a copy of production's schema history, the API starts and runs no migration again
-- [ ] #3 An event stored before the change and not yet delivered is delivered after it
-- [ ] #4 openapi.json, openapi-admin.json and mcp-tools.json are unchanged
+- [x] #1 No com.lumeserve is left in the repo, except in the migration that rewrites stored event types
+- [x] #2 On a copy of production's schema history, the API starts and runs no migration again
+- [x] #3 An event stored before the change and not yet delivered is delivered after it
+- [x] #4 openapi.json, openapi-admin.json and mcp-tools.json are unchanged
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -74,3 +78,9 @@ Docs to update: canja-api's docs, where they name a package.
   No alert shows these rows: a skipped row never gains attempts.
 - If the deploy is rolled back, the old image skips the events already renamed until it is rolled forward, and stores new ones under the old name. `V9` won't run again, so the same query and update are needed after rolling forward.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-api/pull/162
+<!-- SECTION:FINAL_SUMMARY:END -->
