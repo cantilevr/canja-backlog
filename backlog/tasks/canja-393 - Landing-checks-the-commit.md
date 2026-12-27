@@ -1,13 +1,13 @@
 ---
 id: CANJA-393
 title: Landing checks the commit
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T14:56:34Z'
-updated_date: '2026-12-27T22:11:08Z'
+updated_date: '2026-12-27T22:12:13Z'
 field_updated_at:
-  status: '2026-12-27T22:11:08.248Z'
-  content: '2026-12-27T22:11:08.248Z'
+  status: '2026-12-27T22:12:13.312Z'
+  content: '2026-12-27T22:12:13.312Z'
 labels:
   - canja-backlog
 dependencies:
@@ -35,6 +35,10 @@ workflow_history:
   - at: '2026-12-27T22:11:08Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T22:12:13Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3, 4, 5], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -90,18 +94,18 @@ builds every commit pushed.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Landing refuses, naming the repo, a canja-api or canja-cellar head that canja-infra doesn't record
-- [ ] #2 Landing refuses, naming the repo, a canja-tokens or canja-cli head with no 0.0.x tag
-- [ ] #3 Console, the site, the designs and canja-infra land with no release
-- [ ] #4 Landing a branch a second time passes
-- [ ] #5 The documents and skills describe versions, rebuilds and landing as they now work
+- [x] #1 Landing refuses, naming the repo, a canja-api or canja-cellar head that canja-infra doesn't record
+- [x] #2 Landing refuses, naming the repo, a canja-tokens or canja-cli head with no 0.0.x tag
+- [x] #3 Console, the site, the designs and canja-infra land with no release
+- [x] #4 Landing a branch a second time passes
+- [x] #5 The documents and skills describe versions, rebuilds and landing as they now work
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -120,3 +124,9 @@ builds every commit pushed.
 - Two documents the task doesn't list went stale with it, so they change here too: doc-5 names the packages `canja-api-client`, `canja-api-admin-client` and `canja-tokens`, and doc-6's "While lume becomes Canja" no longer says the packages keep the old name.
 - doc-6's Versions, up to "Using another repo's change within a milestone", is the task's text as agreed.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-backlog/pull/123
+<!-- SECTION:FINAL_SUMMARY:END -->
