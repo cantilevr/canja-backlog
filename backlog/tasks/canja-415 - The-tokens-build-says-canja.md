@@ -1,13 +1,13 @@
 ---
 id: CANJA-415
 title: The tokens' build says canja
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:40Z'
-updated_date: '2026-12-27T23:19:49Z'
+updated_date: '2026-12-27T23:22:49Z'
 field_updated_at:
-  status: '2026-12-27T23:19:49.309Z'
-  content: '2026-12-27T23:19:49.309Z'
+  status: '2026-12-27T23:22:49.210Z'
+  content: '2026-12-27T23:22:49.210Z'
 labels:
   - canja-tokens
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-27T23:19:49Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T23:22:49Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -56,5 +59,5 @@ Pack the package before and after the change and compare the contents.
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-None yet.
+`docs/README.md` doesn't name the formats, so no doc changes.
 <!-- SECTION:NOTES:END -->
