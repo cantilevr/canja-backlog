@@ -1,13 +1,13 @@
 ---
 id: CANJA-388
 title: 'canja-console: take the 0.0.x packages'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T14:56:32Z'
-updated_date: '2026-12-27T17:27:39Z'
+updated_date: '2026-12-27T17:36:00Z'
 field_updated_at:
-  content: '2026-12-27T17:27:39.786Z'
-  status: '2026-12-27T17:27:39.786Z'
+  status: '2026-12-27T17:36:00.994Z'
+  content: '2026-12-27T17:36:00.994Z'
 labels:
   - canja-console
 dependencies:
@@ -22,6 +22,9 @@ workflow_history:
   - at: '2026-12-27T17:27:39Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T17:36:00Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -57,3 +60,14 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - The client's authorization and connection ids are UUIDs now: what Console does with them is checked, and followed where needed.
 - The built app is compared before and after.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- canja-tokens 0.0.1 has the same values as lume-tokens 0.5.0.
+- canja-api-client 0.0.1 differs from lume-api-client 5.0.0 only in four ids, which are now UUIDs: Allow's `authorization`, the `id` of an authorization read or denied, and a disconnected agent's `connectionId`. Console sends them as before.
+- `isAuthorizationId` now takes its rule from the client, `schemas.GetAuthorizationParams`, as `accountId` and `wineId` do, in place of Console's own `z.uuid()`; `docs/pages/connect.md` no longer says why it couldn't. This is what CANJA-370 agreed for when Console took this client.
+- canja-cli only invites the end-to-end tests' owners, and `invite`'s flags are the same as 0.4.4's. Its command is still `lume`. Since 0.4.4 it checks its flags before calling the API, and waits 5 seconds for each attempt and 10 for a whole call, where it was 30 for each attempt.
+- `vitest.config.ts` no longer lists `zod`: Console's own code loads it only through the client now.
+- Most of the changed files change only an import. Some are laid out on more lines, since the new name is longer.
+<!-- SECTION:NOTES:END -->
