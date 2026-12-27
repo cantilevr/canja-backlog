@@ -110,14 +110,16 @@ Effort is scored as if the capability were built on its own; work it shares with
 where it matters.
 
 A task has a type (`feature`, `bug`, `chore`, `docs`, `spike`), a label naming the one repo it changes
-(`lume-api`), one to five acceptance criteria, and labels naming the product or app it is for
+(`canja-api`), one to five acceptance criteria, and labels naming the product or app it is for
 (`cellar`, `console`, `cli`), left out when the repo's label already says it: all of Console's work is
-what is labelled `console` or `lume-console`. A feature belongs to a milestone; other types may not,
+what is labelled `console` or `canja-console`. A feature belongs to a milestone; other types may not,
 and then, in a code repo, name an integration branch of their own. Anything not yet decided is a draft.
 `scripts/check-tasks.sh` checks these rules on every commit and in CI.
 
-What changed, task by task, is in Backlog's milestones and tasks and in the `LUME-<n>` commits between
-two release tags; there is no changelog file.
+What changed, task by task, is in Backlog's milestones and tasks and in the `CANJA-<n>` commits between
+two release tags; there is no changelog file. Tasks were `LUME-<n>` until December 2026, and each kept its
+number: `LUME-<n>` in an older commit or pull request is `CANJA-<n>`, and `LUME-0`, like `CANJA-0`, is work
+with no task.
 
 ## Setup
 

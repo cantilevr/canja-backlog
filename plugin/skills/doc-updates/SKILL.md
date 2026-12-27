@@ -11,7 +11,7 @@ documents. When it merges into its integration branch, the task status workflow 
 
 ## 1. Read
 
-- The task (`backlog task view LUME-<n> --plain`), its pull request's description, and its "Docs to
+- The task (`backlog task view CANJA-<n> --plain`), its pull request's description, and its "Docs to
   update" section.
 - The docs skill (`plugin/skills/docs/SKILL.md`): it says where each thing belongs and how it is written.
 
@@ -29,7 +29,7 @@ documents. When it merges into its integration branch, the task status workflow 
 ## 3. Hand it to the user
 
 - In CI, write the pull request's description; the workflow opens the pull request,
-  `LUME-<n>: apply the docs of <repo>#<pr>`, with every change. It lists what was applied, in which
+  `CANJA-<n>: apply the docs of <repo>#<pr>`, with every change. It lists what was applied, in which
   document, and any item you could not settle, as a question. Never guess. The pull request is stacked
   on the doc pull requests still open (doc-6, Doc updates), so their changes are already in the files
   you edit.

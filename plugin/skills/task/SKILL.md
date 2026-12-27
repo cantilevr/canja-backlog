@@ -1,13 +1,13 @@
 ---
 name: task
-description: How a lume task is implemented in a code repo, from reading it to its pull request. Read before starting, implementing, committing or opening a pull request for a LUME task in lume-api, lume-console, lume-cellar, lume-site, lume-tokens, lume-cli, lume-designs, lume-brand, lume-infra or lume-backlog, and before answering a review on one.
+description: How a lume task is implemented in a code repo, from reading it to its pull request. Read before starting, implementing, committing or opening a pull request for a CANJA task in lume-api, lume-console, lume-cellar, lume-site, lume-tokens, lume-cli, lume-designs, lume-brand, lume-infra or lume-backlog, and before answering a review on one.
 ---
 
 # Implementing a lume task
 
 ## 1. Read first
 
-- Pull `lume-backlog`, then read the task: `BACKLOG_CWD=../lume-backlog backlog task view LUME-<n> --plain`.
+- Pull `lume-backlog`, then read the task: `BACKLOG_CWD=../lume-backlog backlog task view CANJA-<n> --plain`.
 - Its deliverable in the release document, and the product and app documents it names.
 - The Glossary; the System overview if the task touches a deployable, a package, an address or the
   infrastructure; the Engineering conventions; and this repo's own docs.
@@ -18,7 +18,7 @@ description: How a lume task is implemented in a code repo, from reading it to i
   with its release and deliverable separated by a slash ("Cellar: Catalogue" is `cellar/catalogue`); or,
   for a task with no milestone, the one its description names (`Integration branch: chore/...`; doc-6,
   Tasks with no milestone). If it does not exist in this repo yet, create it from `main` and push it.
-- Name the task branch `lume-<n>/<what-it-does>` (`lume-12/add-wines`).
+- Name the task branch `canja-<n>/<what-it-does>` (`canja-12/add-wines`).
 - In `lume-backlog`, the task branch comes from `main` and its pull request goes back into `main`
   (doc-6, "lume-backlog's own tasks").
 
@@ -26,7 +26,7 @@ description: How a lume task is implemented in a code repo, from reading it to i
 
 - Before implementing, open the task's pull request as a draft, with your plan in the template's "Plan"
   section: how you will build the task, from what you read. A branch needs a commit to open one, so
-  start it with an empty commit (`git commit --allow-empty -m "LUME-<n>: <what it does>"`). Its CI
+  start it with an empty commit (`git commit --allow-empty -m "CANJA-<n>: <what it does>"`). Its CI
   copies the plan onto the task and moves it to In Progress.
 
 ## 4. Build
@@ -64,14 +64,14 @@ description: How a lume task is implemented in a code repo, from reading it to i
 
 ## 6. Commit
 
-- `LUME-<n>: <what it does>`: a subject line only, no description, no trailers. Commit as often as is
+- `CANJA-<n>: <what it does>`: a subject line only, no description, no trailers. Commit as often as is
   useful.
 - Once the pull request is ready for review, each round of review fixes is a new commit, never an
   amend or a force-push, so the user can review only what changed.
 
 ## 7. Pull request
 
-- Into the integration branch it branched from. Its title is `LUME-<n>: <what it does>`, and it
+- Into the integration branch it branched from. Its title is `CANJA-<n>: <what it does>`, and it
   becomes the squashed commit.
 - When it is reviewed (§5), mark it ready for review; the task moves to In Review, and to Done when it
   merges, with the plan and notes copied again each time.

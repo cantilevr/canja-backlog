@@ -1,23 +1,23 @@
 ---
 id: doc-7
 title: Engineering conventions
-type: guide
 created_date: '2026-11-20T12:34:00Z'
-updated_date: '2026-12-25T19:12:00Z'
+updated_date: '2026-12-27T02:58:18Z'
+type: guide
 ---
 The rules every lume repo follows. A repo's own conventions (its language style, its folder layout) live
 in that repo. How work moves from a task to production is in the Development lifecycle.
 
 ## Commits
 
-- The subject is `LUME-<n>: <what it does>`, with the id of the task in `lume-backlog`. Work with no
-  task uses `LUME-0`.
+- The subject is `CANJA-<n>: <what it does>`, with the id of the task in `lume-backlog`. Work with no
+  task uses `CANJA-0`.
 - A subject line only: no description and no trailers (no `Co-Authored-By`).
 - You author every commit, except those of `lume-bot`, lume's GitHub App: a version recorded in
   `lume-infra`, a task's status in `lume-backlog`, and landing's fast-forwards (see `lume-infra`'s
   docs).
 - commitlint enforces these rules, with a copy of the same configuration in each repo:
-  - a header pattern for `LUME-<n>: <what it does>`, at most 72 characters;
+  - a header pattern for `CANJA-<n>: <what it does>`, at most 72 characters;
   - `body-empty` and `footer-empty`, so no description and no trailers;
   - `defaultIgnores: false`, so merge and `fixup!` commits are refused too;
   - locally, in a `commit-msg` hook (in `lume-api` the hook calls it through `pnpm dlx`), from
@@ -40,7 +40,7 @@ a file. The build and the end-to-end tests stay in CI.
 ## Dependencies
 
 - Renovate runs on every repo. Minor and patch updates come grouped in one weekly pull request. Its
-  commits and titles start `LUME-0:`, through its `commitMessagePrefix`, so commitlint passes them.
+  commits and titles start `CANJA-0:`, through its `commitMessagePrefix`, so commitlint passes them.
 - New versions of every `@cantilevr` package get their own pull request in each app.
 - Every Renovate pull request is merged by hand. A major upgrade gets fixed in the same pull request,
   and so does a minor or patch that deprecates something a repo uses. Lint enforces it in lume-console,
