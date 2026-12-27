@@ -1,13 +1,13 @@
 ---
 id: LUME-396
 title: The repos are called canja
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:35Z'
-updated_date: '2026-12-27T02:46:46Z'
+updated_date: '2026-12-27T02:53:00Z'
 field_updated_at:
-  content: '2026-12-26T20:20:05.684Z'
-  status: '2026-12-27T02:46:46.949Z'
+  status: '2026-12-27T02:53:00.160Z'
+  content: '2026-12-27T02:53:00.160Z'
 labels:
   - lume-backlog
 dependencies:
@@ -20,6 +20,10 @@ workflow_history:
   - at: '2026-12-27T02:46:46Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T02:53:00Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [1, 2, 3], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -37,14 +41,20 @@ From the rename until chore/canja-names lands, no other integration branch merge
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The ten repos are canja-*, and an old link opens the renamed repo
-- [ ] #2 Where a ruleset leaves out lume-<n>/ branches it leaves out canja-<n>/ ones too, and otherwise each repo's rules are as before
-- [ ] #3 The repos' secrets, required checks and settings are as before
+- [x] #1 The ten repos are canja-*, and an old link opens the renamed repo
+- [x] #2 Where a ruleset leaves out lume-<n>/ branches it leaves out canja-<n>/ ones too, and otherwise each repo's rules are as before
+- [x] #3 The repos' secrets, required checks and settings are as before
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Done 2026-12-27, with no pull request. Settings, secret names, environments, collaborators and rulesets were compared before and after: the only difference is the canja-*/* exclusion in the eight code repos. Old links, git and Argo CD follow GitHub's redirects. Images and packages keep their lume names. Docs to update: none.
+<!-- SECTION:NOTES:END -->
