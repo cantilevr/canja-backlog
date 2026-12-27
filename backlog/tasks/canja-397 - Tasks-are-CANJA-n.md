@@ -1,13 +1,13 @@
 ---
 id: CANJA-397
 title: Tasks are CANJA-<n>
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:35Z'
-updated_date: '2026-12-27T03:04:42Z'
+updated_date: '2026-12-27T03:09:30Z'
 field_updated_at:
-  status: '2026-12-27T03:04:42.032Z'
-  content: '2026-12-27T03:04:42.032Z'
+  status: '2026-12-27T03:09:30.378Z'
+  content: '2026-12-27T03:09:30.378Z'
 labels:
   - canja-backlog
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-27T03:04:42Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T03:09:30Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3, 4, 5], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -39,18 +43,18 @@ Docs to update: README, doc-6, doc-7.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every task opens as CANJA-<n> with its number, status, milestone, dependencies, criteria and notes as before
-- [ ] #2 The next task created takes the next number
-- [ ] #3 The task checks pass, with canja-* repo labels
-- [ ] #4 A commit titled CANJA-<n> passes and one titled LUME-<n> is refused
-- [ ] #5 The README says that LUME-<n> in older commits and pull requests is CANJA-<n>
+- [x] #1 Every task opens as CANJA-<n> with its number, status, milestone, dependencies, criteria and notes as before
+- [x] #2 The next task created takes the next number
+- [x] #3 The task checks pass, with canja-* repo labels
+- [x] #4 A commit titled CANJA-<n> passes and one titled LUME-<n> is refused
+- [x] #5 The README says that LUME-<n> in older commits and pull requests is CANJA-<n>
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -71,4 +75,11 @@ This pull request's commits and title already use the new prefix: its own commit
 - The code repos still refuse the new prefix in commits: each takes it with its own rename task, whose first commit changes its rule.
 - An old id is no longer found: `backlog task view` with the old prefix answers "not found". `CLAUDE.md` in the folder above the repos, which is in no repo, names it and changes by hand when this merges.
 - Two finished tasks (276 and 315) are quoted by commit subject; those quotes keep the old prefix, as the commits do.
+- GitHub does not follow the rename of this task's file, which the In Review commit edits on `main`, and reported a conflict that git merges cleanly; `main` was merged into the branch.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-backlog/pull/118
+<!-- SECTION:FINAL_SUMMARY:END -->
