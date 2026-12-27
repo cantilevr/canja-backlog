@@ -8,8 +8,7 @@ description: How a Canja task is implemented in a code repo, from reading it to 
 ## 1. Read first
 
 - Pull `canja-backlog`, then read the task:
-  `BACKLOG_CWD=../lume-backlog backlog task view CANJA-<n> --plain`. The folders on disk still have the
-  repos' old names: `canja-api` is in `lume-api` (doc-11).
+  `BACKLOG_CWD=../canja-backlog backlog task view CANJA-<n> --plain`.
 - Its deliverable in the release document, and the product and app documents it names.
 - The Glossary; the System overview if the task touches a deployable, a package, an address or the
   infrastructure; the Engineering conventions; and this repo's own docs.

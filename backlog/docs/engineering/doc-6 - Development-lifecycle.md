@@ -2,7 +2,7 @@
 id: doc-6
 title: Development lifecycle
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-27T03:21:50Z'
+updated_date: '2026-12-27T14:37:18Z'
 type: guide
 ---
 How work goes from a task to production, across every repo.
@@ -136,8 +136,8 @@ workflows and scripts here take the old names and the new ones alike:
   contents.
 - Not renamed yet, so the documents still give the old name: the addresses on `lumeserve.com`, the
   `@cantilevr/lume-*` packages, the `lume` command, the API's and the apps' settings,
-  cookies, metrics and storage names, everything named in the cluster and the infrastructure's
-  accounts, and the folders on disk (doc-11).
+  cookies, metrics and storage names, and everything named in the cluster and the infrastructure's
+  accounts.
 
 ## Doc updates
 
