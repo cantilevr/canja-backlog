@@ -1,13 +1,13 @@
 ---
 id: CANJA-426
 title: The site says Canja, on canja.pt
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:44Z'
-updated_date: '2026-12-27T23:27:17Z'
+updated_date: '2026-12-27T23:33:37Z'
 field_updated_at:
-  status: '2026-12-27T23:27:17.246Z'
-  content: '2026-12-27T23:27:17.246Z'
+  status: '2026-12-27T23:33:37.485Z'
+  content: '2026-12-27T23:33:37.485Z'
 labels:
   - canja-site
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-27T23:27:17Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T23:33:37Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -59,4 +62,7 @@ Docs to update: canja-site's docs, where they show the texts.
 
 <!-- SECTION:NOTES:BEGIN -->
 - `chore/canja-domain` didn't exist in this repo; created from `main`, where chore/commit-hash-versions has landed.
+- The home and the footer still show `privacidade@lumeserve.com` until CANJA-427 changes it; both land together. Only the comment in `src/provider.ts` changes here.
+- The docs give `canja.pt` as production's address, which is true once CANJA-420 lands with this branch.
+- The Portuguese home still says "Cellar", where doc-47 says "Garrafeira": not in this task, left to the user.
 <!-- SECTION:NOTES:END -->
