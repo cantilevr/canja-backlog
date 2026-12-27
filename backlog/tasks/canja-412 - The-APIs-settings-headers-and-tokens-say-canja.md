@@ -1,13 +1,13 @@
 ---
 id: CANJA-412
 title: The API's settings, headers and tokens say canja
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:40Z'
-updated_date: '2026-12-27T22:41:15Z'
+updated_date: '2026-12-27T23:02:34Z'
 field_updated_at:
-  content: '2026-12-27T22:41:15.672Z'
-  status: '2026-12-27T22:41:15.672Z'
+  status: '2026-12-27T23:02:34.904Z'
+  content: '2026-12-27T23:02:34.904Z'
 labels:
   - canja-api
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-27T22:41:15Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T23:02:34Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -56,9 +59,9 @@ Docs to update: canja-api's docs that name them; doc-5, doc-7, doc-46.
 
 <!-- SECTION:PLAN:BEGIN -->
 - Rename what other parts read: the `lume.*` settings (so `LUME_*` in the environment), `Lume-Api-Key`, `Lume-Trace-Id`, `Lume-Occurred-At`, the `lume_session` cookie, the `lume_at_`, `lume_rt_` and `lume-client-` prefixes, the `lume.*` metrics, the application's name, and the image's jar and user. Then the code's, scripts' and tests' own names. The old names stop working, with no transition.
-- Registered agents' ids are stored with their prefix, and the repositories read them back through `ClientIdentifier.parse`, which would refuse every old one and break the agents page. `parse` stays strict for what an agent sends; a new `ClientIdentifier.stored` reads what the database holds, and `isDocument` goes by the `https://` of a document's address instead of by the prefix. An old agent's id sent to the API is unknown, so it registers again.
+- Rows from before the change stay as they are, with no migration. The agents page reads a client's name, never its id, and the sweeps are plain SQL deletes, so neither reads a prefix. An old agent's id sent to the API is unknown, so it registers again.
 - Sessions and tokens are stored as hashes without a prefix, so their sweeps don't change.
-- Test, with rows whose ids have another prefix: the agents page lists them, a pending authorization is read, and the sweep deletes them.
+- Check the agents page and the sweeps on a database the previous build filled.
 - Regenerate `openapi.json` and `openapi-admin.json`; update this repo's docs.
 - Left alone: the database's name and roles (CANJA-429); what people and agents read, which is the emails, the spec's title, the MCP server's name and the tools' descriptions (CANJA-421, CANJA-422); addresses on `lumeserve.com`; `clients/` (CANJA-413); and the production buckets' names where the docs give them (CANJA-430).
 <!-- SECTION:PLAN:END -->
@@ -66,5 +69,10 @@ Docs to update: canja-api's docs that name them; doc-5, doc-7, doc-46.
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-In progress.
+- An authorization an old agent left pending when this deploys is refused with `identity.oauth_client.unknown`, for the 10 minutes it would have lived. The agent could not have finished it: its id is unknown.
+- An old agent stays on the agents page, not working, until it is disconnected or its refresh token expires, 30 days after its last refresh.
+- Browsers keep the old `lume_session` cookie until it expires. The API ignores it.
+- The tests' keystore, `agent-test.p12`, holds the same key and certificate under a new password, and the tests' admin key has a new hash.
+- `afterMigrate.sql`'s advisory lock is renamed too. Flyway keeps no checksum of a callback.
+- This can't reach production before CANJA-414: with the old settings, the new image doesn't start.
 <!-- SECTION:NOTES:END -->
