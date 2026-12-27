@@ -1,13 +1,13 @@
 ---
 id: CANJA-411
 title: The Kotlin packages are pt.canja.api
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:39Z'
-updated_date: '2026-12-27T22:27:04Z'
+updated_date: '2026-12-27T22:38:49Z'
 field_updated_at:
-  content: '2026-12-27T22:27:04.772Z'
-  status: '2026-12-27T22:27:04.772Z'
+  status: '2026-12-27T22:38:49.132Z'
+  content: '2026-12-27T22:38:49.132Z'
 labels:
   - canja-api
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-27T22:27:04Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T22:38:49Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -64,5 +67,10 @@ Docs to update: canja-api's docs, where they name a package.
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-In progress.
+- Only `event_type` stores a class name. `listener_id` is the listener's fixed name, a command's log row holds its use case's key, and an actor's JSON holds its `kind`.
+- `V9` rewrites delivered rows too, so no stored event names a class that doesn't exist.
+- No doc in this repo names a package, so none changed.
+- After the deploy, once the old pod is gone, look for undelivered events the old pod stored after `V9` ran: `select id, listener_id, event_type, status, publication_date from platform.event_publication where event_type like 'com.lumeserve.%' and status <> 'COMPLETED'`. If any is there, run `V9`'s update again, by hand, as `lume_owner`; the retry job then delivers it.
+  No alert shows these rows: a skipped row never gains attempts.
+- If the deploy is rolled back, the old image skips the events already renamed until it is rolled forward, and stores new ones under the old name. `V9` won't run again, so the same query and update are needed after rolling forward.
 <!-- SECTION:NOTES:END -->
