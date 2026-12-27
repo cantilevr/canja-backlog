@@ -1,12 +1,13 @@
 ---
 id: CANJA-399
 title: The bot is canja-bot
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:35Z'
-updated_date: '2026-12-26T20:20:06Z'
+updated_date: '2026-12-27T03:22:29Z'
 field_updated_at:
-  content: '2026-12-26T20:20:06.220Z'
+  content: '2026-12-27T03:22:29.696Z'
+  status: '2026-12-27T03:22:29.696Z'
 labels:
   - canja-backlog
 dependencies:
@@ -16,6 +17,9 @@ ordinal: 320000
 workflow_history:
   - at: '2026-12-26T18:52:36Z'
     status: To Do
+  - at: '2026-12-27T03:22:29Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -41,3 +45,15 @@ Docs to update: doc-6, doc-7, and the infra repo's `docs/README.md` (The GitHub 
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. The user renames the App to canja-bot and makes a new private key; the old key stays, since Argo CD signs in with it. The App's id and client ID do not change with its name, so the rulesets' bypasses and Argo CD's secret, which use them, are not touched.
+2. The organisation gets `CANJA_BOT_CLIENT_ID` and `CANJA_BOT_PRIVATE_KEY`, for all repos as the old pair.
+3. `task-status.yml` and `land-milestone.yml` read the new pair, and `allowed_bots` names canja-bot. `send-task-status.yml`, which every repo calls, reads the new pair and falls back to the old one until CANJA-410.
+4. doc-6 and doc-7 name canja-bot.
+5. Check: a token made from the new pair in this pull request's own status runs, the bot's commits' author, the rulesets before and after, and Argo CD in sync with the infra repo.
+
+It merges only once the App is renamed and both secrets exist: the merged workflows read nothing else.
+<!-- SECTION:PLAN:END -->
