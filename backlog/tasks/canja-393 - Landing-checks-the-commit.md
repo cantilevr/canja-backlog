@@ -1,12 +1,13 @@
 ---
 id: CANJA-393
 title: Landing checks the commit
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T14:56:34Z'
-updated_date: '2026-12-27T16:39:04Z'
+updated_date: '2026-12-27T22:02:26Z'
 field_updated_at:
-  content: '2026-12-27T16:39:04.171Z'
+  content: '2026-12-27T22:02:26.991Z'
+  status: '2026-12-27T22:02:26.991Z'
 labels:
   - canja-backlog
 dependencies:
@@ -28,6 +29,9 @@ ordinal: 314000
 workflow_history:
   - at: '2026-12-26T14:56:34Z'
     status: To Do
+  - at: '2026-12-27T22:02:26Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -96,3 +100,11 @@ builds every commit pushed.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `scripts/land-milestone.sh`: a repo whose `main` would move is refused when its head isn't released: for canja-api and canja-cellar, when canja-infra doesn't record the head's SHA as the image's tag; for canja-tokens and canja-cli, when the head has no `v0.0.*` tag. Nothing is checked in the other repos. The walk back through `no-release` commits and the check for a release workflow go away.
+- doc-6's Versions becomes the text agreed in the task, and the rest of doc-6, doc-7, doc-10, the README and the landing and task skills are made to match it.
+- The script is run as a dry run against the real branches, and against altered answers from GitHub for what it must refuse.
+<!-- SECTION:PLAN:END -->
