@@ -1,13 +1,13 @@
 ---
 id: CANJA-416
 title: The command is canja
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:41Z'
-updated_date: '2026-12-27T23:23:34Z'
+updated_date: '2026-12-27T23:24:07Z'
 field_updated_at:
-  status: '2026-12-27T23:23:34.082Z'
-  content: '2026-12-27T23:23:34.082Z'
+  status: '2026-12-27T23:24:07.694Z'
+  content: '2026-12-27T23:24:07.694Z'
 labels:
   - canja-cli
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-27T23:23:34Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T23:24:07Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -37,16 +41,16 @@ Docs to update: canja-cli's README and docs; doc-10, whose title is the old name
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 canja runs every command that lume ran, and its help names no lume command
-- [ ] #2 It reads CANJA_API_KEY and CANJA_API_URL
-- [ ] #3 No lume is left in the repo's code, apart from the default address
+- [x] #1 canja runs every command that lume ran, and its help names no lume command
+- [x] #2 It reads CANJA_API_KEY and CANJA_API_URL
+- [x] #3 No lume is left in the repo's code, apart from the default address
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -70,3 +74,9 @@ Docs to update: canja-cli's README and docs; doc-10, whose title is the old name
 - The new headers need the API of CANJA-412, so this version can't call production until `chore/canja-code` lands.
 - Console's and Cellar's end-to-end tests run the old command with its old settings until they take this version (CANJA-417, CANJA-418).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-cli/pull/22
+<!-- SECTION:FINAL_SUMMARY:END -->
