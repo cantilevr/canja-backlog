@@ -1,13 +1,13 @@
 ---
 id: CANJA-399
 title: The bot is canja-bot
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:35Z'
-updated_date: '2026-12-27T03:22:29Z'
+updated_date: '2026-12-27T03:27:16Z'
 field_updated_at:
+  status: '2026-12-27T03:27:16.873Z'
   content: '2026-12-27T03:22:29.696Z'
-  status: '2026-12-27T03:22:29.696Z'
 labels:
   - canja-backlog
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-27T03:22:29Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T03:27:16Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
