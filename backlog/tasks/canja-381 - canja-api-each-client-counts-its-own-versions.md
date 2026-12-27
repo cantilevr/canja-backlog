@@ -1,13 +1,13 @@
 ---
 id: CANJA-381
 title: 'canja-api: each client counts its own versions'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T14:56:30Z'
-updated_date: '2026-12-27T15:42:15Z'
+updated_date: '2026-12-27T15:45:29Z'
 field_updated_at:
-  status: '2026-12-27T15:42:15.916Z'
-  content: '2026-12-27T15:42:15.916Z'
+  status: '2026-12-27T15:45:29.580Z'
+  content: '2026-12-27T15:45:29.580Z'
 labels:
   - canja-api
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-27T15:42:15Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-27T15:45:29Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -49,16 +53,16 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A merge that changes one client's spec or code publishes that client at its own next 0.0.x, and not the other
-- [ ] #2 A merge that changes neither publishes no client
-- [ ] #3 Installing a client without naming a version gets its newest 0.0.x
+- [x] #1 A merge that changes one client's spec or code publishes that client at its own next 0.0.x, and not the other
+- [x] #2 A merge that changes neither publishes no client
+- [x] #3 Installing a client without naming a version gets its newest 0.0.x
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -79,3 +83,9 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - A client's code is compared with its tag's by content, not by history, so a rebase that changes nothing publishes nothing.
 - Until CANJA-382, a merge still releases canja-api's own version and image as before, even from a commit that is no longer the branch's head; only the clients check that.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-api/pull/159
+<!-- SECTION:FINAL_SUMMARY:END -->
