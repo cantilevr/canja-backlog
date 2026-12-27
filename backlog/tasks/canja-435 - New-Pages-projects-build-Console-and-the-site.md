@@ -1,13 +1,13 @@
 ---
 id: CANJA-435
 title: New Pages projects build Console and the site
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T20:20:02Z'
-updated_date: '2026-12-27T04:53:31Z'
+updated_date: '2026-12-27T04:58:06Z'
 field_updated_at:
-  content: '2026-12-27T04:53:31.684Z'
-  status: '2026-12-27T04:53:31.683Z'
+  status: '2026-12-27T04:58:06.160Z'
+  content: '2026-12-27T04:58:06.160Z'
 labels:
   - canja-infra
 dependencies:
@@ -25,6 +25,9 @@ workflow_history:
   - at: '2026-12-27T04:53:31Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-27T04:58:06Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -60,7 +63,16 @@ Docs to update: canja-infra `docs/README.md` (Console, The site).
 
 <!-- SECTION:PLAN:BEGIN -->
 - `terraform/cloudflare.tf`: add two `cloudflare_pages_project` resources, `canja_console` and `canja_site`, named `canja-console` and `canja-site` and built from the renamed repos. Their build settings and variables equal the old projects'.
-- `lume-console`, `lume-site`, their domains and their DNS records are left as they are, so the plan should be 2 to add, 0 to change, 0 to destroy.
+- `lume-console`, `lume-site`, their domains and their DNS records are left as they are: the Terraform plan is 2 to add, 1 to change, 0 to destroy, and the change is not this task's (see the notes).
 - The old resources are not turned into a `for_each` with the new ones: CANJA-436 deletes them, and moving their addresses in the state would put the projects that serve production in this plan.
 - `docs/README.md` (Console, The site): the two projects of each repo, and which one serves the domain.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The plan's one change, `cloudflare_r2_bucket_lifecycle.files`, only swaps the order of the bucket's two rules. Earlier pull requests' plans show it too (#57, #58).
+- `canja-console.pages.dev` and `canja-site.pages.dev` did not answer before this, so the names look free. If one is taken, Cloudflare adds a suffix; the real address is the project's `subdomain`.
+- On its `pages.dev` address Console should open but not load data or sign in: the API allows only `https://console.lumeserve.com` as its web origin. This was read from the configuration, not tested.
+- Until CANJA-436, each push and pull request in the two repos builds in both projects.
+<!-- SECTION:NOTES:END -->
