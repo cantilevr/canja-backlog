@@ -12,39 +12,44 @@ on:
         required: true
 jobs:
   send:
-    if: startsWith(github.head_ref, 'lume-')
+    if: startsWith(github.head_ref, 'lume-') || startsWith(github.head_ref, 'canja-')
     runs-on: ubuntu-latest
     steps:
+      # The repo this file is in, under the name it has now: lume-backlog, then canja-backlog.
+      - id: backlog
+        run: echo "name=${REPOSITORY#*/}" >>"$GITHUB_OUTPUT"
+        env:
+          REPOSITORY: ${{ job.workflow_repository }}
       - id: token
         uses: actions/create-github-app-token@v3
         with:
           client-id: ${{ secrets.LUME_BOT_CLIENT_ID }}
           private-key: ${{ secrets.LUME_BOT_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
-          repositories: lume-backlog
-      # lume-backlog's own pull requests run the script they change; every other repo runs main's.
+          repositories: ${{ steps.backlog.outputs.name }}
+      # This repo's own pull requests run the script they change; every other repo runs main's.
       - uses: actions/checkout@v7
         with:
-          repository: ${{ github.repository_owner }}/lume-backlog
-          ref: ${{ github.event.repository.name == 'lume-backlog' && github.sha || 'main' }}
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ github.repository == job.workflow_repository && github.sha || 'main' }}
           token: ${{ steps.token.outputs.token }}
-          path: lume-backlog
+          path: backlog-repo
           sparse-checkout: scripts
       - name: Send the stage
         run: |
-          event=$(lume-backlog/scripts/task-event.sh "$REPO" "$HEAD" "$BASE" "$ACTION" "$DRAFT" "$MERGED")
+          event=$(backlog-repo/scripts/task-event.sh "$REPO" "$HEAD" "$BASE" "$ACTION" "$DRAFT" "$MERGED")
           if [ -z "$event" ]; then
             echo "no task stage in this event"
             exit 0
           fi
           read -r task stage <<<"$event"
-          gh api "repos/$OWNER/lume-backlog/dispatches" -f event_type=task-status \
+          gh api "repos/$BACKLOG/dispatches" -f event_type=task-status \
             -f "client_payload[task]=$task" -f "client_payload[stage]=$stage" \
             -f "client_payload[repo]=$REPO" -F "client_payload[pr]=$PR"
           echo "sent $task $stage for $REPO#$PR"
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
-          OWNER: ${{ github.repository_owner }}
+          BACKLOG: ${{ job.workflow_repository }}
           REPO: ${{ github.event.repository.name }}
           HEAD: ${{ github.head_ref }}
           BASE: ${{ github.base_ref }}

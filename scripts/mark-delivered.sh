@@ -6,6 +6,7 @@ set -euo pipefail
 
 milestone=${1:?milestone title}
 date=${2:?date}
+commit=$("$(dirname "$0")/task-id.sh" LUME-0)
 
 [[ $milestone =~ ^([^:]+):\ (.+)$ ]] || { echo "not a milestone title: $milestone" >&2; exit 1; }
 release=${BASH_REMATCH[1]}
@@ -25,4 +26,4 @@ updated=$(DELIVERABLE=$deliverable STATUS="Delivered $date" perl -pe '
   s/^(\|\s*\d+\s*\|\s*\Q$ENV{DELIVERABLE}\E\s*\|.*\|)[^|]*\|$/$1 $ENV{STATUS} |/
 ' <<<"$body")
 backlog doc edit "$id" --content "$updated" >/dev/null
-echo "LUME-0: mark $milestone Delivered"
+echo "$commit: mark $milestone Delivered"

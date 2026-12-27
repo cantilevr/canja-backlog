@@ -29,7 +29,7 @@ jobs:
       run:
         shell: bash
     steps:
-      # owner, so the token reaches every lume repo, not only this one.
+      # owner, so the token reaches every repo, not only this one.
       - id: token
         uses: actions/create-github-app-token@v3
         with:

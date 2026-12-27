@@ -2,7 +2,7 @@ export default {
   defaultIgnores: false,
   parserPreset: {
     parserOpts: {
-      headerPattern: /^(LUME-\d+): (\S.*)$/,
+      headerPattern: /^((?:LUME|CANJA)-\d+): (\S.*)$/,
       headerCorrespondence: ['type', 'subject'],
     },
   },

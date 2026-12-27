@@ -1,7 +1,7 @@
 name: task status
 # Brings a task up to date when a code repo's CI reports its pull request's stage (doc-6, Task status).
-# Sent as a repository_dispatch of type task-status, with client_payload {"task": "LUME-<n>", "stage":
-# "started" | "ready" | "merged", "repo": "<lume repo>", "pr": <number>}.
+# Sent as a repository_dispatch of type task-status, with client_payload {"task": "LUME-<n>" or
+# "CANJA-<n>", "stage": "started" | "ready" | "merged", "repo": "<repo>", "pr": <number>}.
 on:
   repository_dispatch:
     types: [task-status]
@@ -9,7 +9,7 @@ jobs:
   move:
     runs-on: ubuntu-latest
     steps:
-      # owner, so the token reaches the pull requests of every lume repo, not only this one.
+      # owner, so the token reaches the pull requests of every repo, not only this one.
       - id: token
         uses: actions/create-github-app-token@v3
         with:
@@ -32,7 +32,7 @@ jobs:
       - name: Read the pull request
         id: pr
         run: |
-          [[ $REPO =~ ^lume-[a-z]+$ && $PR =~ ^[1-9][0-9]*$ ]] || { echo "bad repo or pull request: $REPO #$PR" >&2; exit 1; }
+          [[ $REPO =~ ^(lume|canja)-[a-z]+$ && $PR =~ ^[1-9][0-9]*$ ]] || { echo "bad repo or pull request: $REPO #$PR" >&2; exit 1; }
           gh api "repos/$OWNER/$REPO/pulls/$PR" >"$RUNNER_TEMP/pr.json"
           jq -r '.body // ""' "$RUNNER_TEMP/pr.json" >"$RUNNER_TEMP/description.md"
           echo "url=$(jq -r .html_url "$RUNNER_TEMP/pr.json")" >>"$GITHUB_OUTPUT"
@@ -73,7 +73,7 @@ jobs:
   # description goes on the task pull request as a comment instead, so no empty pull request joins the
   # stack.
   docs:
-    if: github.event.client_payload.stage == 'merged' && github.event.client_payload.repo != 'lume-backlog'
+    if: github.event.client_payload.stage == 'merged' && !endsWith(github.event.client_payload.repo, '-backlog')
     runs-on: ubuntu-latest
     concurrency: docs-${{ github.event.client_payload.repo }}-${{ github.event.client_payload.pr }}
     steps:
@@ -90,7 +90,9 @@ jobs:
       - name: Read the docs to update
         id: pr
         run: |
-          [[ $REPO =~ ^lume-[a-z]+$ && $PR =~ ^[1-9][0-9]*$ && $TASK =~ ^LUME-[1-9][0-9]*$ ]] || { echo "bad event: $TASK $REPO #$PR" >&2; exit 1; }
+          [[ $REPO =~ ^(lume|canja)-[a-z]+$ && $PR =~ ^[1-9][0-9]*$ ]] || { echo "bad repo or pull request: $REPO #$PR" >&2; exit 1; }
+          task=$(scripts/task-id.sh "$TASK")
+          echo "task=$task" >>"$GITHUB_OUTPUT"
           branch="docs/$REPO-$PR"
           echo "branch=$branch" >>"$GITHUB_OUTPUT"
           if [ -n "$(gh pr list --head "$branch" --state all --json number --jq '.[]')" ]; then
@@ -139,11 +141,11 @@ jobs:
           github_token: ${{ steps.token.outputs.token }}
           allowed_bots: cantilevr-lume-bot
           prompt: |
-            ${{ github.event.client_payload.task }}'s pull request ${{ steps.pr.outputs.url }} merged. Apply its
+            ${{ steps.pr.outputs.task }}'s pull request ${{ steps.pr.outputs.url }} merged. Apply its
             "Docs to update" to this repository, following plugin/skills/doc-updates/SKILL.md, which points
             you to the other skills to read. Its description is in ${{ runner.temp }}/description.md, and its
             "Docs to update" section alone in ${{ runner.temp }}/docs.md. Read the task with
-            `backlog task view ${{ github.event.client_payload.task }} --plain`.
+            `backlog task view ${{ steps.pr.outputs.task }} --plain`.
 
             Change a document under backlog/docs only by writing its whole new content to a file in
             ${{ runner.temp }} and running `scripts/save-doc.sh doc-<n> <that file>`; never edit those
@@ -185,7 +187,7 @@ jobs:
           BRANCH: ${{ steps.pr.outputs.branch }}
           BASE: ${{ steps.stack.outputs.base }}
           URL: ${{ steps.pr.outputs.url }}
-          TITLE: "${{ github.event.client_payload.task }}: apply the docs of ${{ github.event.client_payload.repo }}#${{ github.event.client_payload.pr }}"
+          TITLE: "${{ steps.pr.outputs.task }}: apply the docs of ${{ github.event.client_payload.repo }}#${{ github.event.client_payload.pr }}"
       # Whatever failed, a draft pull request names the docs still to apply, so landing waits for them.
       - name: Ask for the docs by hand
         if: failure() && steps.pr.outputs.apply == 'true' && steps.late-token.outputs.token != ''
@@ -215,4 +217,4 @@ jobs:
           BASE: ${{ steps.stack.outputs.base }}
           URL: ${{ steps.pr.outputs.url }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          TITLE: "${{ github.event.client_payload.task }}: apply the docs of ${{ github.event.client_payload.repo }}#${{ github.event.client_payload.pr }}"
+          TITLE: "${{ steps.pr.outputs.task }}: apply the docs of ${{ github.event.client_payload.repo }}#${{ github.event.client_payload.pr }}"
