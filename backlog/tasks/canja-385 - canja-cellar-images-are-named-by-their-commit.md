@@ -1,12 +1,13 @@
 ---
 id: CANJA-385
 title: 'canja-cellar: images are named by their commit'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T14:56:31Z'
-updated_date: '2026-12-26T18:53:07Z'
+updated_date: '2026-12-27T16:47:12Z'
 field_updated_at:
-  content: '2026-12-26T18:53:07.591Z'
+  content: '2026-12-27T16:47:12.216Z'
+  status: '2026-12-27T16:47:12.216Z'
 labels:
   - canja-cellar
 dependencies:
@@ -16,6 +17,9 @@ ordinal: 306000
 workflow_history:
   - at: '2026-12-26T14:56:31Z'
     status: To Do
+  - at: '2026-12-27T16:47:12Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -51,3 +55,14 @@ The pull request's own "Docs to update" says none: CANJA-393 changes canja-backl
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `release.yml` follows canja-api's (CANJA-382), without `latest` or clients: the image is pushed under the commit's full SHA, unless it is already there, and recorded, quoted, in canja-infra's branch of the same name, only while the commit is still the head of its integration branch (`scripts/still-head.sh`, the same as canja-api's).
+- `scripts/rebuild-target.sh` only checks the branch and prints its head; `scripts/record-version.sh` no longer compares numbers.
+- `version.yml`, `scripts/version.sh`, GitHub releases and the version label go.
+- Sentry's release is the bare SHA, from the `Dockerfile`'s `REVISION`.
+- The end-to-end tests run `ghcr.io/cantilevr/canja-api:latest`, pulled every time; `e2e/api-version.sh`, `LUME_API_VERSION` and `.env.local.example` go.
+- `docs/conventions.md`, `docs/patterns/testing.md` and the README match.
+<!-- SECTION:PLAN:END -->
