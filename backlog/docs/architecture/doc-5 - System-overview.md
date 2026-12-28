@@ -2,7 +2,7 @@
 id: doc-5
 title: System overview
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-12-27T22:01:58Z'
+updated_date: '2026-12-27T23:04:47Z'
 type: other
 ---
 What Canja runs on. This doc is a snapshot of the system as it is: when something changes, the doc
@@ -94,7 +94,7 @@ person, across every account, at 600 a minute; an anonymous caller's against the
 `CF-Connecting-IP` (an IPv6 address by its /64), at 120 a minute. A request without that header, and
 the OAuth token and revocation calls, which come from shared addresses, are not counted by address.
 A request over its limit is refused with a 429 and `Retry-After`; on `/oauth/...` the body is OAuth's
-`temporarily_unavailable`. Each refusal is counted in the `lume.limit.refused` metric, and a job
+`temporarily_unavailable`. Each refusal is counted in the `canja.limit.refused` metric, and a job
 every minute forgets callers not seen for two minutes. Both numbers are set in the API's
 configuration. The management port is not limited.
 
