@@ -1,13 +1,13 @@
 ---
 id: CANJA-431
 title: canja-server is ready, and empty
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:45Z'
-updated_date: '2026-12-28T16:49:41Z'
+updated_date: '2026-12-28T16:52:44Z'
 field_updated_at:
-  content: '2026-12-28T16:49:41.879Z'
-  status: '2026-12-28T16:49:41.879Z'
+  status: '2026-12-28T16:52:44.956Z'
+  content: '2026-12-28T16:52:44.956Z'
 labels:
   - canja-infra
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-28T16:49:41Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-28T16:52:44Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -65,6 +68,6 @@ Docs to update: canja-infra `docs/README.md` (Hetzner Cloud, The database).
 <!-- SECTION:NOTES:BEGIN -->
 - The certificates, firewall and server are written out again rather than looped over: the old ones' addresses in the state don't change, and CANJA-433 can delete them whole. Only cloud-init is shared.
 - `lume-server` ignores its user data. Rendered with fake keys, before and after, it is byte for byte the same anyway, and `canja-server`'s is the same text with canja for lume.
-- If `nbg1` has no such server free, the apply fails after making the certificates and firewall. Production isn't affected; a pull request then moves `canja-server` to `fsn1`.
+- If `nbg1` has no such server free, the apply fails after making the certificates and firewall. Production isn't affected, but every later apply on `main` fails too until a pull request moves `canja-server` to `fsn1`.
 - The server costs about 11 EUR a month from the landing until CANJA-433.
 <!-- SECTION:NOTES:END -->
