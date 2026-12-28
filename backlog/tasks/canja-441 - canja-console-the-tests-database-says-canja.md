@@ -1,9 +1,13 @@
 ---
 id: CANJA-441
 title: 'canja-console: the tests'' database says canja'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T20:20:04Z'
+updated_date: '2026-12-28T16:13:11Z'
+field_updated_at:
+  status: '2026-12-28T16:13:11.134Z'
+  content: '2026-12-28T16:13:11.134Z'
 labels:
   - canja-console
 dependencies:
@@ -13,6 +17,9 @@ ordinal: 362000
 workflow_history:
   - at: '2026-12-26T20:20:05Z'
     status: To Do
+  - at: '2026-12-28T16:13:11Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -36,3 +43,11 @@ Docs to update: none.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- In `e2e/postgres-init.sql` and `e2e/compose.yaml`, the database becomes `canja`, and its roles `canja_app` and `canja_owner`, passwords included. The API takes the role from `spring.datasource.username` since CANJA-429, whose image is out, so nothing else changes.
+- `docs/patterns/testing.md` names the database and the roles, so it changes with them.
+- Check: the end-to-end tests, on a fresh database, locally and in CI.
+<!-- SECTION:PLAN:END -->
