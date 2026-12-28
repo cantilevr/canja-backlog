@@ -1,13 +1,13 @@
 ---
 id: CANJA-433
 title: The old server and buckets are deleted
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:46Z'
-updated_date: '2026-12-28T19:58:04Z'
+updated_date: '2026-12-28T19:58:52Z'
 field_updated_at:
-  status: '2026-12-28T19:58:04.006Z'
-  content: '2026-12-28T19:58:04.006Z'
+  status: '2026-12-28T19:58:52.989Z'
+  content: '2026-12-28T19:58:52.989Z'
 labels:
   - canja-infra
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-28T19:58:04Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-28T19:58:52Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -41,15 +45,15 @@ Docs to update: canja-infra `docs/README.md`; doc-5.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Only canja-server and the canja-* buckets are left, with nothing deleted that the user didn't approve
-- [ ] #2 Production ran throughout, and the last plan shows no change
+- [x] #1 Only canja-server and the canja-* buckets are left, with nothing deleted that the user didn't approve
+- [x] #2 Production ran throughout, and the last plan shows no change
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -70,3 +74,9 @@ Docs to update: canja-infra `docs/README.md`; doc-5.
 - `canja-server`'s user data renders the same as before, compared with made-up keys. Terraform ignores changes to it anyway.
 - The SSH key `lume-admin` stays, since `canja-server` has it. Its name is CANJA-440's.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-infra/pull/77
+<!-- SECTION:FINAL_SUMMARY:END -->
