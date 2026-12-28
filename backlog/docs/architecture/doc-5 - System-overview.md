@@ -2,7 +2,7 @@
 id: doc-5
 title: System overview
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-12-27T23:04:47Z'
+updated_date: '2026-12-28T13:31:09Z'
 type: other
 ---
 What Canja runs on. This doc is a snapshot of the system as it is: when something changes, the doc
@@ -45,12 +45,12 @@ flowchart LR
 
 | What | Address |
 |---|---|
-| Site | `lumeserve.com`, with `www.lumeserve.com` redirecting to it |
-| Console | `console.lumeserve.com` |
-| API | `api.lumeserve.com` |
-| Cellar catalogues | `cellar.lumeserve.com/<seller>` |
-| Public files (logos, photos) | `files.lumeserve.com` |
-| Argo CD's UI, only for you | `argocd.lumeserve.com` |
+| Site | `canja.pt`, with `www.canja.pt` redirecting to it |
+| Console | `console.canja.pt` |
+| API | `api.canja.pt` |
+| Cellar catalogues | `garrafeira.canja.pt/<seller>` |
+| Public files (logos, photos) | `files.canja.pt` |
+| Argo CD's UI, only for you | `argocd.canja.pt` |
 
 ## Shared packages
 
@@ -66,20 +66,20 @@ flowchart LR
 |---|---|
 | Cluster | Hetzner Cloud, Nuremberg: one `cax21` server (4 Arm vCPUs, 8 GB) running k3s, with no load balancer |
 | Database | Postgres 18 in the cluster, one instance run by CloudNativePG. Backed up to R2 (`lume-db-backups`, EU): WAL continuously and a base backup nightly, kept 7 days |
-| Files | Cloudflare R2: a public bucket, `lume-files`, served at `files.lumeserve.com`, and a private one for the files sellers import, never served |
+| Files | Cloudflare R2: a public bucket, `lume-files`, served at `files.canja.pt`, and a private one for the files sellers import, never served |
 | Console and site hosting | Cloudflare Pages |
-| DNS | Cloudflare, for `lumeserve.com`: SSL Full (strict), Always Use HTTPS, TLS 1.2 at least, and a DMARC record with `p=none` |
-| Edge | Cloudflare proxies `lumeserve.com`, `www`, `console`, `api`, `cellar`, `files` and `argocd` and terminates TLS; `www` redirects to `lumeserve.com`. Cloudflare Access stands in front of `argocd`, letting in only your email with an emailed code. Cloudflare keeps canja-cellar's resized photos, `/_next/image` on `cellar.lumeserve.com`, for 30 days, through the cache rule in `canja-infra` |
-| Ingress | A Cloudflare Tunnel: `cloudflared` in the cluster connects out to Cloudflare, which sends `api.lumeserve.com` to the API, `cellar.lumeserve.com` to canja-cellar and `argocd.lumeserve.com` to Argo CD's UI; nothing in the cluster is reachable from outside except the Kubernetes API |
+| DNS | Cloudflare, for `canja.pt`: SSL Full (strict), Always Use HTTPS, TLS 1.2 at least, and a DMARC record with `p=none` |
+| Edge | Cloudflare proxies `canja.pt`, `www`, `console`, `api`, `garrafeira`, `files` and `argocd` and terminates TLS; `www` redirects to `canja.pt`. Cloudflare Access stands in front of `argocd`, letting in only your email with an emailed code. Cloudflare keeps canja-cellar's resized photos, `/_next/image` on `garrafeira.canja.pt`, for 30 days, through the cache rule in `canja-infra` |
+| Ingress | A Cloudflare Tunnel: `cloudflared` in the cluster connects out to Cloudflare, which sends `api.canja.pt` to the API, `garrafeira.canja.pt` to canja-cellar and `argocd.canja.pt` to Argo CD's UI; nothing in the cluster is reachable from outside except the Kubernetes API |
 | API network policy | k3s enforces network policies. Because the API trusts `CF-Connecting-IP`, only the tunnel (the `cloudflared` namespace) and canja-cellar's pods reach its port 8080, and only the `monitoring` namespace reaches its port 8081. Traffic from the server itself, such as the kubelet's probes, is always allowed |
 | AI model | OpenRouter, for Cellar's import: a free model while Cellar is tested |
-| Email | Resend, sending as `no-reply@lumeserve.com`, with the domain's DNS records set up with Resend. Canja also receives mail, through Cloudflare Email Routing: `privacidade@lumeserve.com` is forwarded to your Gmail inbox (`ALERT_EMAIL`) |
+| Email | Resend, sending as `Canja <no-reply@canja.pt>`, with the domain's DNS records set up with Resend. Canja also receives mail, through Cloudflare Email Routing: `privacidade@canja.pt` is forwarded to your Gmail inbox (`ALERT_EMAIL`) |
 | SMS and WhatsApp | Twilio: SMS from its Ireland region (IE1), WhatsApp from the United States |
 | Payments | Stripe, each restaurant with its own connected account |
 | Code, CI, packages, images | GitHub, `cantilevr` organisation: Actions, Packages, Container Registry |
 | Infrastructure as code | `canja-infra`: Terraform for Hetzner Cloud (the server and its firewall), Cloudflare (DNS, Pages, R2, the tunnel, Access), Grafana Cloud and Sentry, with its state in R2; a Helm chart per app |
 | Secrets | SOPS with age in `canja-infra`, decrypted by Argo CD with ksops; what Terraform generates, it writes into the cluster itself |
-| Deploys | Argo CD syncs the cluster from `canja-infra`; its UI is at `argocd.lumeserve.com` |
+| Deploys | Argo CD syncs the cluster from `canja-infra`; its UI is at `argocd.canja.pt` |
 | Logs, metrics, traces, alerts | Grafana Cloud, free tier, EU region: logs, metrics and traces kept 14 days |
 | Errors | Sentry, free tier, EU region: the API, Console, canja-cellar and the restaurant apps report their errors |
 | Collector | Grafana Alloy in the cluster, from Grafana's Kubernetes monitoring Helm chart in `canja-infra`, with a memory limit |
