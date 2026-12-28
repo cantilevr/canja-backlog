@@ -1,13 +1,13 @@
 ---
 id: CANJA-438
 title: Production stops, ready to move
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T20:20:03Z'
-updated_date: '2026-12-28T18:05:47Z'
+updated_date: '2026-12-28T18:08:31Z'
 field_updated_at:
+  status: '2026-12-28T18:08:31.789Z'
   content: '2026-12-28T18:05:47.514Z'
-  status: '2026-12-28T18:05:47.514Z'
 labels:
   - canja-infra
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-28T18:05:47Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-28T18:08:31Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
