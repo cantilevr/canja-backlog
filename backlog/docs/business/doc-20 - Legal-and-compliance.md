@@ -2,7 +2,7 @@
 id: doc-20
 title: Legal and compliance
 created_date: '2026-11-20T20:40:00Z'
-updated_date: '2026-12-28T12:35:24Z'
+updated_date: '2026-12-28T13:30:04Z'
 type: other
 ---
 What Canja must have and do to sell legally, starting with Portugal. This doc organises the work; the
@@ -22,7 +22,7 @@ terms and policies themselves get a legal review before launch.
 | Data | Whose | Why | Product | Canja is |
 |---|---|---|---|---|
 | Name, email | Customers | Signing in, invitations | Console | Controller |
-| Email and message | Whoever writes to `privacidade@lumeserve.com` | Answering them | All | Controller |
+| Email and message | Whoever writes to `privacidade@canja.pt` | Answering them | All | Controller |
 | Business details: name, logo, address, WhatsApp contact | Customers | Shown to buyers and guests; personal data when the customer is a sole trader | Console, Cellar | Controller |
 | IP address, browser | Buyers on a seller's shared link | Serving the pages; kept only in Cloudflare's own retention, never in Canja's logs or error reports. `canja-cellar` sends Sentry no IP | Cellar | Controller |
 | Connected agents: which agent each person connected and when, where its sign-ins return, when its tokens were last used; the tokens only as hashes | Customers | Letting an agent act as the person who connected it, and listing it in Console's Settings so they can disconnect it | Agents | Controller |
@@ -43,7 +43,7 @@ terms and policies themselves get a legal review before launch.
 | Service | Receives | Where |
 |---|---|---|
 | Hetzner | Everything Canja stores, on its server | Germany (Nuremberg) |
-| Cloudflare | Traffic to Console, the API and `canja-cellar`, DNS; in R2, public files (logos, photos, technical sheets), sellers' imported files in a private bucket, and the database's backups; the mail sent to `privacidade@lumeserve.com` (Email Routing, which forwards it) | Global; R2 in its EU jurisdiction |
+| Cloudflare | Traffic to Console, the API and `canja-cellar`, DNS; in R2, public files (logos, photos, technical sheets), sellers' imported files in a private bucket, and the database's backups; the mail sent to `privacidade@canja.pt` (Email Routing, which forwards it) | Global; R2 in its EU jurisdiction |
 | Resend | Email addresses, email content | United States, under the EU Standard Contractual Clauses and the EU-US Data Privacy Framework |
 | Twilio | Phone numbers, message content | SMS: Ireland (Twilio's IE1 region). WhatsApp: United States. Transfers under Twilio's Binding Corporate Rules, with the Standard Contractual Clauses as fallback |
 | Grafana Cloud | Logs, metrics and alert history, with whatever personal data reaches a log line | EU |
@@ -54,7 +54,7 @@ terms and policies themselves get a legal review before launch.
 | Apple, Google | Guests' sign-in; notifications sent to their phones | Global |
 | TheFork | Bookings made there, which it sends to Canja | To check |
 | Google | Bookings made there, which it sends to Canja; the restaurant's reviews, which Canja reads | To check |
-| Google (Gmail) | The mailbox `privacidade@lumeserve.com` is forwarded to: the mail's sender and content | Global |
+| Google (Gmail) | The mailbox `privacidade@canja.pt` is forwarded to: the mail's sender and content | Global |
 | OpenRouter, and the provider of the model it routes to | The files a seller imports: price lists, PDFs, photos of labels | United States (OpenRouter, Inc.); the model provider's own. Import uses a free model while Cellar is tested: free providers may keep and train on what's sent, and OpenRouter signs a data processing agreement only with enterprise customers |
 | The AI model behind translation | Translated text | Not chosen yet |
 
@@ -66,7 +66,7 @@ Where Canja is a processor, the restaurant decides; these are Canja's defaults a
 |---|---|---|
 | Customer accounts and business details | While the account is open; deleted 30 days after it closes | Canja's choice |
 | Sign-in sessions, with the browser each was started from | 30 days after the session ends | Canja's choice |
-| Mail to `privacidade@lumeserve.com` | As long as it's needed to answer | Canja's choice |
+| Mail to `privacidade@canja.pt` | As long as it's needed to answer | Canja's choice |
 | Sign-in links | A day after being used, cancelled or expired | Canja's choice |
 | Agents' connections | 30 days after the person disconnects the agent, or after it goes 30 days unused, with their tokens | Canja's choice |
 | Agents' tokens | A day after expiring | Canja's choice |
@@ -94,7 +94,7 @@ No page asks for consent: every cookie Canja sets is needed for what the person 
 
 | Cookie | App | Kept | Why it needs no consent |
 |---|---|---|---|
-| `canja_session` | Console, set for every `lumeserve.com` address | Until the session ends, or 30 days unused | Signing in, which the person asked for |
+| `canja_session` | Console, set for every `canja.pt` address | Until the session ends, or 30 days unused | Signing in, which the person asked for |
 | `sidebar_state` | Console | 7 days | Remembers a choice the person made |
 | `canja_cart` | `canja-cellar` | 30 days from the last change, for one seller's address | The cart the buyer is filling in |
 | `canja_lang` | `canja-cellar` | 6 months | Set only when the buyer picks a language, remembering that choice |
@@ -121,7 +121,7 @@ public:
 - A privacy policy, linked from `canja-cellar`'s footer: done, at `/pt/privacy` and `/en/privacy`.
 - A data processing agreement for every customer: done, at `/pt/data-processing-agreement` and `/en/data-processing-agreement`.
 - A published list of the services above: done, at `/pt/services` and `/en/services`.
-- The texts linked from lumeserve.com: done, on its home (`/pt/` and `/en/`) and in the footer of every
+- The texts linked from canja.pt: done, on its home (`/pt/` and `/en/`) and in the footer of every
   page.
 
 ## Before Agents
