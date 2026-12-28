@@ -1,13 +1,13 @@
 ---
 id: CANJA-420
 title: Production is on canja.pt
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:42Z'
-updated_date: '2026-12-28T13:01:20Z'
+updated_date: '2026-12-28T13:29:18Z'
 field_updated_at:
-  status: '2026-12-28T13:01:20.131Z'
-  content: '2026-12-28T13:01:20.131Z'
+  status: '2026-12-28T13:29:18.740Z'
+  content: '2026-12-28T13:29:18.740Z'
 labels:
   - canja-infra
 dependencies:
@@ -29,6 +29,10 @@ workflow_history:
   - at: '2026-12-28T13:01:20Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-28T13:29:18Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3, 4, 5], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -47,18 +51,18 @@ Docs to update: canja-infra `docs/README.md`; doc-5.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The site, Console, the API and files answer on canja.pt, and a seller's catalogue, with its photos, on garrafeira.canja.pt
-- [ ] #2 A sign-in email arrives from Canja at canja.pt, passing SPF, DKIM and DMARC, and its link signs in; mail to privacidade@canja.pt arrives
-- [ ] #3 Console calls api.canja.pt and uploads a photo, and its shared link and legal links open
-- [ ] #4 An agent connects at api.canja.pt/mcp and is shown Canja
-- [ ] #5 Argo CD's page still asks for a login first, and the uptime checks, rate limits and cache rules cover the new addresses
+- [x] #1 The site, Console, the API and files answer on canja.pt, and a seller's catalogue, with its photos, on garrafeira.canja.pt
+- [x] #2 A sign-in email arrives from Canja at canja.pt, passing SPF, DKIM and DMARC, and its link signs in; mail to privacidade@canja.pt arrives
+- [x] #3 Console calls api.canja.pt and uploads a photo, and its shared link and legal links open
+- [x] #4 An agent connects at api.canja.pt/mcp and is shown Canja
+- [x] #5 Argo CD's page still asks for a login first, and the uptime checks, rate limits and cache rules cover the new addresses
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -84,3 +88,9 @@ Docs to update: canja-infra `docs/README.md`; doc-5.
 - `CLOUDFLARE_API_TOKEN` keeps `lumeserve.com` until the apply has succeeded, since the deletions need it. The plan only proves it can read both zones.
 - During the landing, an urgent page may come from the uptime checks moving before the new addresses answer, and a name looked up before its record exists can seem missing for up to 30 minutes.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-infra/pull/67
+<!-- SECTION:FINAL_SUMMARY:END -->
