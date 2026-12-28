@@ -2,7 +2,7 @@
 id: doc-5
 title: System overview
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-12-28T18:56:51Z'
+updated_date: '2026-12-28T20:00:01Z'
 type: other
 ---
 What Canja runs on. This doc is a snapshot of the system as it is: when something changes, the doc
@@ -64,7 +64,7 @@ flowchart LR
 
 | Piece | Where |
 |---|---|
-| Cluster | Hetzner Cloud, Nuremberg: one `cax21` server, `canja-server` (4 Arm vCPUs, 8 GB), running k3s, with no load balancer. Production runs on it; the old server, `lume-server`, is off, kept until CANJA-433 |
+| Cluster | Hetzner Cloud, Nuremberg: one `cax21` server, `canja-server` (4 Arm vCPUs, 8 GB), running k3s, with no load balancer. Production runs on it |
 | Database | Postgres 18 in the cluster, one instance run by CloudNativePG. Backed up to R2 (`canja-db-backups`, EU): WAL continuously and a base backup nightly, kept 7 days |
 | Files | Cloudflare R2: a public bucket, `canja-files`, served at `files.canja.pt`, and a private one for the files sellers import, never served |
 | Console and site hosting | Cloudflare Pages |
