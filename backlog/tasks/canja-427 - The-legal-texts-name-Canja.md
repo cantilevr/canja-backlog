@@ -1,12 +1,13 @@
 ---
 id: CANJA-427
 title: The legal texts name Canja
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:44Z'
-updated_date: '2026-12-26T20:20:13Z'
+updated_date: '2026-12-28T12:53:06Z'
 field_updated_at:
-  content: '2026-12-26T20:20:13.121Z'
+  content: '2026-12-28T12:53:06.259Z'
+  status: '2026-12-28T12:53:06.259Z'
 labels:
   - canja-site
 dependencies:
@@ -19,6 +20,9 @@ ordinal: 348000
 workflow_history:
   - at: '2026-12-26T18:52:44Z'
     status: To Do
+  - at: '2026-12-28T12:53:06Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -46,3 +50,15 @@ Docs to update: doc-20.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. The four legal texts say Canja in both languages, feminine in Portuguese (doc-47: "a Canja", "na Canja"), with the words around it agreeing. What they promise doesn't change.
+2. Their addresses move to canja.pt: the agents' address is `api.canja.pt/mcp`, the session cookie is sent to every `canja.pt` address, and the catalogues' cookies are on `garrafeira.canja.pt` (CANJA-420).
+3. The contact in `src/provider.ts` becomes `privacidade@canja.pt`; the texts, the footer and the home read it.
+4. The privacy policy's table of what's kept on the device takes the names in the code: `canja_session`, `canja.lastAccount`, `canja.language`, `canja_lang` and `canja_cart`; `sidebar_state` stays. Each is checked against canja-api, canja-console and canja-cellar, with its lifetime, and those apps are searched for any other.
+5. All eight files carry the same new `updated`, since each changes.
+6. The end-to-end tests expect the new names and addresses, and one new test finds the old ones in no text. The four page docs change with the texts.
+7. The user reads and approves the texts in both languages before the pull request is ready for review.
+<!-- SECTION:PLAN:END -->
