@@ -1,13 +1,13 @@
 ---
 id: CANJA-437
 title: Terraform's state is in canja-terraform-state
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T20:20:03Z'
-updated_date: '2026-12-28T16:01:13Z'
+updated_date: '2026-12-28T16:02:21Z'
 field_updated_at:
-  status: '2026-12-28T16:01:13.488Z'
-  content: '2026-12-28T16:01:13.488Z'
+  status: '2026-12-28T16:02:21.177Z'
+  content: '2026-12-28T16:02:21.177Z'
 labels:
   - canja-infra
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-28T16:01:13Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-28T16:02:21Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -39,15 +43,15 @@ Docs to update: canja-infra `docs/README.md` (One-time steps, Terraform's state)
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The pull request's plan, on the new bucket, shows no change
-- [ ] #2 The apply after landing changes nothing and writes to the new bucket
+- [x] #1 The pull request's plan, on the new bucket, shows no change
+- [x] #2 The apply after landing changes nothing and writes to the new bucket
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -69,3 +73,9 @@ Docs to update: canja-infra `docs/README.md` (One-time steps, Terraform's state)
 - The user asked Claude to run the copies. The first, on 2026-12-28 (serial 62, 86 resources), was read back from the new bucket and is byte for byte the same.
 - Every plan, on the old bucket too, swaps the order of `cloudflare_r2_bucket_lifecycle.files`'s two rules, and applying it doesn't clear it. The move didn't cause it. It is CANJA-114's, so the user decided to leave it alone here.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-infra/pull/70
+<!-- SECTION:FINAL_SUMMARY:END -->
