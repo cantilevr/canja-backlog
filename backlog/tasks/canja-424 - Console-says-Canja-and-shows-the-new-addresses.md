@@ -1,13 +1,13 @@
 ---
 id: CANJA-424
 title: Console says Canja and shows the new addresses
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:43Z'
-updated_date: '2026-12-28T12:56:14Z'
+updated_date: '2026-12-28T13:30:01Z'
 field_updated_at:
-  status: '2026-12-28T12:56:14.612Z'
-  content: '2026-12-28T12:56:14.612Z'
+  status: '2026-12-28T13:30:01.949Z'
+  content: '2026-12-28T13:30:01.949Z'
 labels:
   - canja-console
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-28T12:56:14Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-28T13:30:01Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -39,16 +43,16 @@ Docs to update: canja-console's page docs, where they show the texts; doc-8.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No page, title or message says lume, in either language
-- [ ] #2 The shared link Console shows and copies starts with https://garrafeira.canja.pt/
-- [ ] #3 The links to the legal texts go to canja.pt
+- [x] #1 No page, title or message says lume, in either language
+- [x] #2 The shared link Console shows and copies starts with https://garrafeira.canja.pt/
+- [x] #3 The links to the legal texts go to canja.pt
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -69,3 +73,9 @@ Docs to update: canja-console's page docs, where they show the texts; doc-8.
 - The docs give `canja.pt` addresses as production's, which is true once CANJA-420 lands with this branch.
 - Console's Portuguese still says "Cellar", as `docs/patterns/language.md` has it, where doc-47 says "Garrafeira": not in this task, left to the user.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-console/pull/99
+<!-- SECTION:FINAL_SUMMARY:END -->
