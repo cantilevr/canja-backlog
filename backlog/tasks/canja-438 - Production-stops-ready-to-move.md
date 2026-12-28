@@ -1,13 +1,13 @@
 ---
 id: CANJA-438
 title: Production stops, ready to move
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T20:20:03Z'
-updated_date: '2026-12-28T18:08:31Z'
+updated_date: '2026-12-28T18:16:22Z'
 field_updated_at:
-  status: '2026-12-28T18:08:31.789Z'
-  content: '2026-12-28T18:05:47.514Z'
+  status: '2026-12-28T18:16:22.408Z'
+  content: '2026-12-28T18:16:22.408Z'
 labels:
   - canja-infra
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-28T18:08:31Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-28T18:16:22Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -41,15 +45,15 @@ Docs to update: none, as it describes a passing state.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Neither the API nor Cellar has a pod, and the database still runs
-- [ ] #2 The plan destroys nothing
+- [x] #1 Neither the API nor Cellar has a pod, and the database still runs
+- [x] #2 The plan destroys nothing
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -65,6 +69,12 @@ Docs to update: none, as it describes a passing state.
 <!-- SECTION:NOTES:BEGIN -->
 - The database users' passwords stay in Terraform. Removing them would destroy them, and the way back (CANJA-432) needs the old cluster's to stay valid.
 - `local.db_owner`, `local.db_app` and the tunnel token's data source are unused until CANJA-439, which is stacked on this branch.
-- From the landing until the move ends, "API unreachable" and "lume-cellar unreachable" page the user as `urgent`. The user silences both in Grafana just before landing, and ends the silence once production is back.
+- From the landing until the move ends, "API unreachable" and "lume-cellar unreachable" page the user as `urgent`. The user silences both in Grafana just before landing, with the matcher `alertname =~ ".* unreachable"`, since CANJA-439 renames the second to "canja-cellar unreachable". The silence ends once production is back.
 - `docs/README.md` doesn't change: it would describe a passing state, as the task says.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-infra/pull/74
+<!-- SECTION:FINAL_SUMMARY:END -->
