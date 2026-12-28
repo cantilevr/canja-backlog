@@ -1,13 +1,13 @@
 ---
 id: CANJA-430
 title: Production's files are served from canja-files
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:45Z'
-updated_date: '2026-12-28T16:30:06Z'
+updated_date: '2026-12-28T16:33:28Z'
 field_updated_at:
-  content: '2026-12-28T16:30:06.241Z'
-  status: '2026-12-28T16:30:06.241Z'
+  status: '2026-12-28T16:33:28.953Z'
+  content: '2026-12-28T16:33:28.953Z'
 labels:
   - canja-infra
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-28T16:30:06Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-28T16:33:28Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -55,13 +58,21 @@ Docs to update: canja-infra `docs/README.md` (Files).
 - Give the API `canja-files`: `canja.files.bucket` in its values, and the token `canja-files`'s keys in `lume-api-terraform`.
 - Leave `lume-files` and its CORS rule, lifecycle rules and token as they are, until CANJA-433.
 - Update `docs/README.md` (Files).
-- After the landing, in order: the apply succeeds; the API's pod is restarted; the files uploaded to `lume-files` since the first copy are copied; the criteria are checked.
+- Take `r2_endpoint` from `canja-files`, so nothing outside `lume-files`'s own resources refers to it. The value is the same.
+- After the landing, in this order:
+  1. The apply succeeds, and Argo CD shows `lume-api` synced at the landed commit and healthy, with `CANJA_FILES_BUCKET` as `canja-files` in the Deployment.
+  2. Restart the API: `kubectl -n lume rollout restart deployment/lume-api`, then `kubectl -n lume rollout status deployment/lume-api`. The old pod serves until the new one is ready.
+  3. Copy what was uploaded to `lume-files` since the first copy (#2), with #71's two temporary tokens.
+  4. Check #1.
+  5. The user deletes both temporary tokens and `keys.env`.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-- The API's pod restarts by itself when Argo CD syncs the new bucket's name, and may do so before the apply has written the new keys. It would then have the new bucket with the old keys, and uploads would fail until it is restarted.
+- The apply and Argo CD's sync finish in either order, and the API reads its keys only when it starts. Synced first, a pod can have the new bucket with the old keys; restarted before the sync, the old bucket with the new keys. In both, uploads fail. So the restart waits for both.
+- Until the API has the new bucket, uploads still go to `lume-files` while `files.canja.pt` reads `canja-files`, so those photos don't show until the second copy. That is why the copy comes after the restart.
+- Cloudflare takes a few minutes to activate a custom domain, and the apply doesn't wait for it. A resolver that asks for `files.canja.pt` while its record is gone can remember that for up to 30 minutes.
 - Copying again is safe: every key holds a random UUID, so a newer file is never replaced by an older one. A file deleted since in `canja-files` may come back unused, and the API's daily sweeps delete it.
 - The first copy, in CANJA-443, was 2 objects, compared by size, content and type.
 - `canja-api`'s `docs/configuration.md` gets the new bucket names in a pull request of its own, as `CANJA-0`: a second one on this task would mark it Done early.
