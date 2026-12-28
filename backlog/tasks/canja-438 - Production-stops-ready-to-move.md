@@ -1,12 +1,13 @@
 ---
 id: CANJA-438
 title: Production stops, ready to move
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T20:20:03Z'
-updated_date: '2026-12-26T20:27:39Z'
+updated_date: '2026-12-28T18:05:47Z'
 field_updated_at:
-  content: '2026-12-26T20:27:39.465Z'
+  content: '2026-12-28T18:05:47.514Z'
+  status: '2026-12-28T18:05:47.514Z'
 labels:
   - canja-infra
 dependencies:
@@ -16,6 +17,9 @@ ordinal: 359000
 workflow_history:
   - at: '2026-12-26T20:20:04Z'
     status: To Do
+  - at: '2026-12-28T18:05:47Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -44,3 +48,20 @@ Docs to update: none, as it describes a passing state.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- Set the API's and Cellar's replicas to 0 in production's values. Argo CD undoes a change made by hand, so it is a commit.
+- Replace the old cluster's 10 Kubernetes resources in Terraform (3 namespaces, 7 Secrets) with `removed` blocks that don't destroy them: Terraform forgets them, and the cluster keeps them.
+- Leave the provider on `lume-server`: it moves in CANJA-439.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The database users' passwords stay in Terraform. Removing them would destroy them, and the way back (CANJA-432) needs the old cluster's to stay valid.
+- `local.db_owner`, `local.db_app` and the tunnel token's data source are unused until CANJA-439, which is stacked on this branch.
+- From the landing until the move ends, "API unreachable" and "lume-cellar unreachable" page the user as `urgent`. The user silences both in Grafana just before landing, and ends the silence once production is back.
+- `docs/README.md` doesn't change: it would describe a passing state, as the task says.
+<!-- SECTION:NOTES:END -->
