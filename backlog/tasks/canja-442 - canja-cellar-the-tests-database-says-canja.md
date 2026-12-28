@@ -1,12 +1,12 @@
 ---
 id: CANJA-442
 title: 'canja-cellar: the tests'' database says canja'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T20:20:05Z'
-updated_date: '2026-12-28T16:13:17Z'
+updated_date: '2026-12-28T16:16:19Z'
 field_updated_at:
-  status: '2026-12-28T16:13:17.687Z'
+  status: '2026-12-28T16:16:19.222Z'
   content: '2026-12-28T16:13:17.687Z'
 labels:
   - canja-cellar
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-28T16:13:17Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-28T16:16:19Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
