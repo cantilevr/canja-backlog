@@ -1,13 +1,13 @@
 ---
 id: CANJA-423
 title: canja calls api.canja.pt
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:43Z'
-updated_date: '2026-12-28T13:34:28Z'
+updated_date: '2026-12-28T13:36:48Z'
 field_updated_at:
-  content: '2026-12-28T13:34:28.243Z'
-  status: '2026-12-28T13:34:28.243Z'
+  status: '2026-12-28T13:36:48.084Z'
+  content: '2026-12-28T13:36:48.084Z'
 labels:
   - canja-cli
 dependencies:
@@ -21,6 +21,9 @@ workflow_history:
   - at: '2026-12-28T13:34:28Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-28T13:36:48Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -58,5 +61,6 @@ Docs to update: canja-cli's README; doc-10.
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-- `api.canja.pt` doesn't resolve yet: it goes live with CANJA-420. Merging this publishes a version whose default address fails until then; `CANJA_API_URL=https://api.lumeserve.com` reaches production meanwhile.
+- `api.canja.pt` doesn't resolve yet: it goes live when canja-infra's `chore/canja-domain` (CANJA-420) lands. Merging this publishes a version whose default address fails until then; `CANJA_API_URL=https://api.lumeserve.com` reaches production meanwhile.
+- That landing also stops serving `lumeserve.com`, so versions of the tool installed before this one need upgrading then.
 <!-- SECTION:NOTES:END -->
