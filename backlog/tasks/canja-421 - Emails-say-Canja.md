@@ -1,13 +1,13 @@
 ---
 id: CANJA-421
 title: Emails say Canja
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:42Z'
-updated_date: '2026-12-28T13:46:02Z'
+updated_date: '2026-12-28T13:46:27Z'
 field_updated_at:
-  status: '2026-12-28T13:46:02.858Z'
-  content: '2026-12-28T13:46:02.858Z'
+  status: '2026-12-28T13:46:27.170Z'
+  content: '2026-12-28T13:46:27.170Z'
 labels:
   - canja-api
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-28T13:46:02Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-28T13:46:27Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -39,15 +43,15 @@ Docs to update: canja-api `docs/modules/notification/emails.md`.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Neither email says lume, in either language, and the Portuguese agrees with a feminine name
-- [ ] #2 The Portuguese and English emails, built and read in a local inbox, link to the address the API is set to
+- [x] #1 Neither email says lume, in either language, and the Portuguese agrees with a feminine name
+- [x] #2 The Portuguese and English emails, built and read in a local inbox, link to the address the API is set to
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -64,3 +68,9 @@ Docs to update: canja-api `docs/modules/notification/emails.md`.
 <!-- SECTION:NOTES:BEGIN -->
 - The name at the top of the layout is "Canja", with a capital: it is text, and doc-47 keeps lowercase for the logo.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-api/pull/166
+<!-- SECTION:FINAL_SUMMARY:END -->
