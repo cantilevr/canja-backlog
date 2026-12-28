@@ -69,7 +69,7 @@ jobs:
         env:
           MILESTONE: ${{ inputs.milestone }}
       - if: ${{ !inputs.dry-run && inputs.deliver && inputs.milestone != '' && steps.land.outputs.found != '0' }}
-        run: npm install --global backlog.md@2.0.6
+        run: npm install --global backlog.md@2.1.1
       - name: Mark the deliverable Delivered
         if: ${{ !inputs.dry-run && inputs.deliver && inputs.milestone != '' && steps.land.outputs.found != '0' }}
         run: |

@@ -8,5 +8,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: npm install --global backlog.md@2.0.6
+      - run: npm install --global backlog.md@2.1.1
       - run: scripts/check-tasks.sh
