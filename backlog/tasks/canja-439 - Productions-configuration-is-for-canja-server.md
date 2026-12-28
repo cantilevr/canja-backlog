@@ -1,13 +1,13 @@
 ---
 id: CANJA-439
 title: Production's configuration is for canja-server
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-26T20:20:04Z'
-updated_date: '2026-12-28T18:10:03Z'
+updated_date: '2026-12-28T18:19:24Z'
 field_updated_at:
-  content: '2026-12-28T18:10:03.033Z'
-  status: '2026-12-28T18:10:03.033Z'
+  status: '2026-12-28T18:19:24.176Z'
+  content: '2026-12-28T18:19:24.176Z'
 labels:
   - canja-infra
 dependencies:
@@ -22,6 +22,10 @@ workflow_history:
   - at: '2026-12-28T18:10:03Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-28T18:19:24Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [1, 2, 3], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -42,16 +46,16 @@ Docs to update: canja-infra `docs/README.md` (Secrets, The database, Backups, co
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The rendered charts, bootstrap scripts and alert queries name no lume namespace, service, container, database or role
-- [ ] #2 The plan replaces nothing that holds data, and leaves the old server and buckets as they are
-- [ ] #3 The API and Cellar have 0 replicas
+- [x] #1 The rendered charts, bootstrap scripts and alert queries name no lume namespace, service, container, database or role
+- [x] #2 The plan replaces nothing that holds data, and leaves the old server and buckets as they are
+- [x] #3 The API and Cellar have 0 replicas
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -71,13 +75,14 @@ Docs to update: canja-infra `docs/README.md` (Secrets, The database, Backups, co
 <!-- SECTION:NOTES:BEGIN -->
 - **The way back.** A Kubernetes resource whose name in the cluster is the same on both servers (`monitoring`, `cloudflared`, `cloudflared-token`, `grafana-cloud`) keeps its address in Terraform. Undoing this then brings back CANJA-438's `removed` blocks for them, which forget them. Under a new address, Terraform would delete the old server's copies. The other addresses either stay too, or name objects that the old server doesn't have.
 - The database users' passwords are the ones production has now: only the roles' names change.
-- The uptime checks are renamed here, not in CANJA-440, because the "unreachable" alerts' queries name them.
+- The uptime checks are renamed here, not in CANJA-440, because the "unreachable" alerts' queries name them. "lume-cellar unreachable" becomes "canja-cellar unreachable", so #74's silence matches both names.
+- Undoing this also undoes the `moved` block, so Terraform deletes Cellar's uptime check and creates it again, in either order. Grafana's quota has no room for a third check: if that apply is refused for it, run it again.
 - Account labels that still say lume (the tunnel, Access, Grafana's contact points, rulesets) are CANJA-440's.
 - `canja-cellar`'s `docs/conventions.md` names `charts/lume-cellar`, and will need `charts/canja-cellar`.
 
 ### Encrypting the Secrets again
 
-The user runs this on this branch, with their copy of the age key. It changes only the names and namespaces, and prints no value. Tried on made-up Secrets with a throwaway key.
+Done by the user on 2026-12-28, in 24820f3, by this command. It is only run again if the Secrets change on `main` before this merges. It changes only the names and namespaces, and prints no value. Tried on made-up Secrets with a throwaway key.
 
 ```sh
 export SOPS_AGE_KEY_FILE=<age key file>
@@ -93,3 +98,9 @@ for f in environments/production/{canja-api,argo-cd}/secrets.sops.yaml; do sops 
 
 The last line shows `canja/canja-api-sops`, `canja/ghcr-pull` and `argocd/canja-infra-repo`.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-infra/pull/75
+<!-- SECTION:FINAL_SUMMARY:END -->
