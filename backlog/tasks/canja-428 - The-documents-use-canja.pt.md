@@ -1,13 +1,13 @@
 ---
 id: CANJA-428
 title: The documents use canja.pt
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:44Z'
-updated_date: '2026-12-28T15:23:09Z'
+updated_date: '2026-12-28T15:24:00Z'
 field_updated_at:
-  status: '2026-12-28T15:23:09.543Z'
-  content: '2026-12-28T15:23:09.543Z'
+  status: '2026-12-28T15:24:00.790Z'
+  content: '2026-12-28T15:24:00.790Z'
 labels:
   - canja-backlog
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-28T15:23:09Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-28T15:24:00Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -56,4 +59,6 @@ Docs to update: all that hold an address, in this task's own pull request.
 
 <!-- SECTION:NOTES:BEGIN -->
 - The skills under `plugin/skills/` hold no address, so none changes.
+- What still has the old name was checked against `main` of the code repos: the database, its roles, and the cluster and infrastructure names.
+- A reviewer with a fresh context had no findings.
 <!-- SECTION:NOTES:END -->
