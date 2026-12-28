@@ -1,9 +1,13 @@
 ---
 id: CANJA-428
 title: The documents use canja.pt
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:44Z'
+updated_date: '2026-12-28T15:23:09Z'
+field_updated_at:
+  status: '2026-12-28T15:23:09.543Z'
+  content: '2026-12-28T15:23:09.543Z'
 labels:
   - canja-backlog
 dependencies:
@@ -13,6 +17,9 @@ ordinal: 349000
 workflow_history:
   - at: '2026-12-26T18:52:45Z'
     status: To Do
+  - at: '2026-12-28T15:23:09Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -35,3 +42,18 @@ Docs to update: all that hold an address, in this task's own pull request.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- Replace every current `lumeserve.com` address in the README and in Cellar, the Target architecture, the Glossary and the Development lifecycle with its `canja.pt` one, as the System overview lists them: `api.canja.pt`, `garrafeira.canja.pt` in place of `cellar.lumeserve.com`, and `canja.pt` for the site. Staging's planned addresses become `console.staging.canja.pt` and `api.staging.canja.pt`, as canja-console's conventions already say.
+- Brand: add the shared catalogues' address to the Name table and remove its open question.
+- Development lifecycle, "While lume becomes Canja": keep only what still has the old name.
+- Leave finished tasks and completed milestones as they are: they record what was done then.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The skills under `plugin/skills/` hold no address, so none changes.
+<!-- SECTION:NOTES:END -->
