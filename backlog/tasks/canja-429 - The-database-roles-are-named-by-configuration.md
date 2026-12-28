@@ -1,13 +1,13 @@
 ---
 id: CANJA-429
 title: The database roles are named by configuration
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:45Z'
-updated_date: '2026-12-28T15:40:38Z'
+updated_date: '2026-12-28T15:44:49Z'
 field_updated_at:
-  status: '2026-12-28T15:40:38.375Z'
-  content: '2026-12-28T15:40:38.375Z'
+  status: '2026-12-28T15:44:49.864Z'
+  content: '2026-12-28T15:44:49.864Z'
 labels:
   - canja-api
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-28T15:40:38Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-28T15:44:49Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3, 4, 5], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -43,18 +47,18 @@ Docs to update: canja-api's docs on persistence and tenancy.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 With roles of either name, the API starts, and a command writes its change history
-- [ ] #2 The same holds on a database copied from one whose roles had the other names
-- [ ] #3 No migration applied before is changed or runs again
-- [ ] #4 Each account still sees only its own rows
-- [ ] #5 Tests and local databases use canja_app and canja_owner
+- [x] #1 With roles of either name, the API starts, and a command writes its change history
+- [x] #2 The same holds on a database copied from one whose roles had the other names
+- [x] #3 No migration applied before is changed or runs again
+- [x] #4 Each account still sees only its own rows
+- [x] #5 Tests and local databases use canja_app and canja_owner
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -74,3 +78,9 @@ Docs to update: canja-api's docs on persistence and tenancy.
 - `platform.record_change()` now lives in `afterMigrate.sql`. A later change to it is made there: one made in a migration would be overwritten. `persistence.md` says so.
 - `docs/configuration.md` says production's database is `lume`, and its roles `lume_app` and `lume_owner`, until CANJA-432. Neither CANJA-432 nor CANJA-439 lists that file under its docs to update yet.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-api/pull/167
+<!-- SECTION:FINAL_SUMMARY:END -->
