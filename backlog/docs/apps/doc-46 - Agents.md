@@ -2,11 +2,11 @@
 id: doc-46
 title: Agents
 created_date: '2026-12-17T22:43:17Z'
-updated_date: '2026-12-27T03:12:40Z'
+updated_date: '2026-12-28T13:32:14Z'
 type: specification
 ---
 The surface through which a customer's own AI agent works in Canja: an MCP server, in `canja-api`, at
-`api.lumeserve.com/mcp`. Any MCP client connects to it (Claude, ChatGPT, an agent of the customer's
+`api.canja.pt/mcp`. Any MCP client connects to it (Claude, ChatGPT, an agent of the customer's
 own) and acts as the person who connected it, in one account.
 
 ## Who uses it
@@ -26,7 +26,7 @@ sequenceDiagram
   participant A as The owner's agent
   participant M as canja-api, its MCP server
   participant C as Console
-  P->>A: add api.lumeserve.com/mcp
+  P->>A: add api.canja.pt/mcp
   A->>M: a call without a token
   M-->>A: refused, with where to sign in
   A->>C: sign-in, in the owner's browser
