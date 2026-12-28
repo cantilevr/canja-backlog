@@ -1,13 +1,13 @@
 ---
 id: CANJA-430
 title: Production's files are served from canja-files
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:45Z'
-updated_date: '2026-12-28T16:33:28Z'
+updated_date: '2026-12-28T16:36:22Z'
 field_updated_at:
-  status: '2026-12-28T16:33:28.953Z'
-  content: '2026-12-28T16:33:28.953Z'
+  status: '2026-12-28T16:36:22.977Z'
+  content: '2026-12-28T16:36:22.977Z'
 labels:
   - canja-infra
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-28T16:33:28Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-28T16:36:22Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -39,16 +43,16 @@ Docs to update: canja-infra `docs/README.md` (Files).
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every photo and logo loads, and a new upload works
-- [ ] #2 No object in lume-files is missing from canja-files
-- [ ] #3 The plan destroys no bucket
+- [x] #1 Every photo and logo loads, and a new upload works
+- [x] #2 No object in lume-files is missing from canja-files
+- [x] #3 The plan destroys no bucket
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -77,3 +81,9 @@ Docs to update: canja-infra `docs/README.md` (Files).
 - The first copy, in CANJA-443, was 2 objects, compared by size, content and type.
 - `canja-api`'s `docs/configuration.md` gets the new bucket names in a pull request of its own, as `CANJA-0`: a second one on this task would mark it Done early.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-infra/pull/72
+<!-- SECTION:FINAL_SUMMARY:END -->
