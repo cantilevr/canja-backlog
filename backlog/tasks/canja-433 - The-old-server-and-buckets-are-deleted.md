@@ -1,12 +1,13 @@
 ---
 id: CANJA-433
 title: The old server and buckets are deleted
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:46Z'
-updated_date: '2026-12-26T20:20:15Z'
+updated_date: '2026-12-28T19:45:26Z'
 field_updated_at:
-  content: '2026-12-26T20:20:15.300Z'
+  content: '2026-12-28T19:45:26.778Z'
+  status: '2026-12-28T19:45:26.778Z'
 labels:
   - canja-infra
 dependencies:
@@ -16,6 +17,9 @@ ordinal: 354000
 workflow_history:
   - at: '2026-12-26T18:52:46Z'
     status: To Do
+  - at: '2026-12-28T19:45:26Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -44,3 +48,22 @@ Docs to update: canja-infra `docs/README.md`; doc-5.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- Remove from Terraform, so that the apply deletes them: `lume-server` with its disk, `lume-firewall`, that server's certificate authorities, keys and admin certificate, the output `kubeconfig`, and the buckets `lume-files` and `lume-db-backups` with their rules and tokens.
+- `lume-terraform-state` isn't in Terraform: the user deletes it in Cloudflare.
+- `hetzner.tf` describes one server, so its loops over two clusters go.
+- Update `docs/README.md`.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- **Agreed with the user on 2026-12-28, in place of the task's text:** no week's wait. Production had been on `canja-server` for about an hour, its backups worked, and one had been restored and compared. After this, there is no way back to `lume-server`.
+- **One landing, not two.** The Hetzner provider lifts a server's delete protection itself when Terraform deletes it (its docs, Delete Protection), and `prevent_destroy` goes with the block that holds it. `docs/README.md` said the protection stops Terraform too, and is corrected.
+- R2 refuses to delete a bucket that holds anything, so the user empties both first. `lume-db-backups` holds the only copy of the last dump, `dumps/last.dump`: it is copied elsewhere first if the user wants to keep it.
+- `canja-server`'s user data renders the same as before, compared with made-up keys. Terraform ignores changes to it anyway.
+- The SSH key `lume-admin` stays, since `canja-server` has it. Its name is CANJA-440's.
+<!-- SECTION:NOTES:END -->
