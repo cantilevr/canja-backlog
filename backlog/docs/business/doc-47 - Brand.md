@@ -2,7 +2,7 @@
 id: doc-47
 title: Brand
 created_date: '2026-12-23T16:08:12Z'
-updated_date: '2026-12-27T03:13:08Z'
+updated_date: '2026-12-28T15:22:26Z'
 type: other
 ---
 How Canja is named, speaks and appears.
@@ -16,6 +16,7 @@ How Canja is named, speaks and appears.
 | In a sentence | Feminine in Portuguese: "a Canja", "na Canja" |
 | Slogan | "É canja." Never translated |
 | Main address | `canja.pt` |
+| Shared catalogues' address | `garrafeira.canja.pt` |
 
 ## Promise
 
@@ -125,4 +126,3 @@ Onest, for everything except the logo, whose letters are drawn.
 ## Open
 
 - Can Canja be registered and used for software, given the EU marks KANJA and Canjay?
-- Which address do shared catalogues use?

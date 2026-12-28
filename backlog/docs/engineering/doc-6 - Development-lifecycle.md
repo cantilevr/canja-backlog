@@ -2,7 +2,7 @@
 id: doc-6
 title: Development lifecycle
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-27T22:09:46Z'
+updated_date: '2026-12-28T15:22:26Z'
 type: guide
 ---
 How work goes from a task to production, across every repo.
@@ -31,8 +31,8 @@ flowchart LR
 3. **Release.** Each task merge releases the repo it changed (see Versions). Packages are published. A
    deployable's image is tagged with its commit, the tag is committed to `environments/staging/` in
    `canja-infra`, and Argo CD deploys it to staging. Console's staging is the Cloudflare Pages preview
-   of its integration branch, served at `console.staging.lumeserve.com` so the session cookie reaches
-   `api.staging.lumeserve.com`.
+   of its integration branch, served at `console.staging.canja.pt` so the session cookie reaches
+   `api.staging.canja.pt`.
 4. **Review on staging.** Staging is always `main` plus one integration branch and nothing else: the
    running milestone's, or a task's own while it is reviewed (see Tasks with no milestone). What is on it
    is tried as it will reach production.
@@ -129,8 +129,7 @@ a `CANJA-0` commit agreed with the user.
 
 ## While lume becomes Canja
 
-Not renamed yet, so the documents still give the old name: the addresses on `lumeserve.com`, the
-`lume` command, the API's and the apps' settings, cookies, metrics and storage names, and everything
+Not renamed yet, so the documents still give the old name: the database and its roles, and everything
 named in the cluster and the infrastructure's accounts.
 
 ## Doc updates
