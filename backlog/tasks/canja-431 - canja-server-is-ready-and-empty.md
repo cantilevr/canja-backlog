@@ -1,13 +1,13 @@
 ---
 id: CANJA-431
 title: canja-server is ready, and empty
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:45Z'
-updated_date: '2026-12-28T16:52:44Z'
+updated_date: '2026-12-28T17:41:12Z'
 field_updated_at:
-  status: '2026-12-28T16:52:44.956Z'
-  content: '2026-12-28T16:52:44.956Z'
+  status: '2026-12-28T17:41:12.336Z'
+  content: '2026-12-28T17:41:12.336Z'
 labels:
   - canja-infra
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-28T16:52:44Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-28T17:41:12Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -41,16 +45,16 @@ Docs to update: canja-infra `docs/README.md` (Hetzner Cloud, The database).
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 canja-server's node is ready under that name, and Terraform's own certificate signs in to it
-- [ ] #2 Only its Kubernetes port is open, as on the old server
-- [ ] #3 The plan leaves lume-server and its certificates unchanged, and production still runs on it
+- [x] #1 canja-server's node is ready under that name, and Terraform's own certificate signs in to it
+- [x] #2 Only its Kubernetes port is open, as on the old server
+- [x] #3 The plan leaves lume-server and its certificates unchanged, and production still runs on it
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -71,3 +75,9 @@ Docs to update: canja-infra `docs/README.md` (Hetzner Cloud, The database).
 - If `nbg1` has no such server free, the apply fails after making the certificates and firewall. Production isn't affected, but every later apply on `main` fails too until a pull request moves `canja-server` to `fsn1`.
 - The server costs about 11 EUR a month from the landing until CANJA-433.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-infra/pull/73
+<!-- SECTION:FINAL_SUMMARY:END -->
