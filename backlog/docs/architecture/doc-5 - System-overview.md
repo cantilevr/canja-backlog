@@ -2,7 +2,7 @@
 id: doc-5
 title: System overview
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-12-28T13:31:09Z'
+updated_date: '2026-12-28T16:37:09Z'
 type: other
 ---
 What Canja runs on. This doc is a snapshot of the system as it is: when something changes, the doc
@@ -66,7 +66,7 @@ flowchart LR
 |---|---|
 | Cluster | Hetzner Cloud, Nuremberg: one `cax21` server (4 Arm vCPUs, 8 GB) running k3s, with no load balancer |
 | Database | Postgres 18 in the cluster, one instance run by CloudNativePG. Backed up to R2 (`lume-db-backups`, EU): WAL continuously and a base backup nightly, kept 7 days |
-| Files | Cloudflare R2: a public bucket, `lume-files`, served at `files.canja.pt`, and a private one for the files sellers import, never served |
+| Files | Cloudflare R2: a public bucket, `canja-files`, served at `files.canja.pt`, and a private one for the files sellers import, never served |
 | Console and site hosting | Cloudflare Pages |
 | DNS | Cloudflare, for `canja.pt`: SSL Full (strict), Always Use HTTPS, TLS 1.2 at least, and a DMARC record with `p=none` |
 | Edge | Cloudflare proxies `canja.pt`, `www`, `console`, `api`, `garrafeira`, `files` and `argocd` and terminates TLS; `www` redirects to `canja.pt`. Cloudflare Access stands in front of `argocd`, letting in only your email with an emailed code. Cloudflare keeps canja-cellar's resized photos, `/_next/image` on `garrafeira.canja.pt`, for 30 days, through the cache rule in `canja-infra` |
