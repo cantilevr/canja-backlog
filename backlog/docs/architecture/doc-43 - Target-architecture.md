@@ -2,7 +2,7 @@
 id: doc-43
 title: Target architecture
 created_date: '2026-11-24T01:21:00Z'
-updated_date: '2026-12-27T03:13:08Z'
+updated_date: '2026-12-28T15:22:26Z'
 type: other
 ---
 The structure every deliverable builds toward: Canja in its surroundings, the containers it is made of,
@@ -131,7 +131,7 @@ A Cellar seller is an account with one legal entity and no venues.
 ## Agents
 
 The MCP server through which customers' own agents work in Canja (Agents, doc-46) is part of `canja-api`,
-at `api.lumeserve.com/mcp`, not a deployable of its own. Its tools send the same commands as the API's
+at `api.canja.pt/mcp`, not a deployable of its own. Its tools send the same commands as the API's
 endpoints.
 
 ## Rate limits
@@ -148,12 +148,12 @@ flowchart LR
 
 | Where | Limits | Keyed by | Set in |
 |---|---|---|---|
-| Cloudflare's edge | Every request to `api.lumeserve.com`, generously: it stops floods before they reach the server, never a customer's ordinary use. Hosted agents, such as Claude's and ChatGPT's, call `/mcp` and `/oauth/token` from a few addresses for all their users, so there the edge stops only floods | The client's IP | `canja-infra` |
+| Cloudflare's edge | Every request to `api.canja.pt`, generously: it stops floods before they reach the server, never a customer's ordinary use. Hosted agents, such as Claude's and ChatGPT's, call `/mcp` and `/oauth/token` from a few addresses for all their users, so there the edge stops only floods | The client's IP | `canja-infra` |
 | `canja-api` | Every call, by who makes it: a person's calls count against the person; an agent's against its account, all of the account's agents together (doc-46); an agent's token refreshes against its connection; anonymous calls against the client's IP, from `CF-Connecting-IP`, an IPv6 address by its /64, but never an agent's token or revocation calls, which come from those shared addresses | The person, the account, the connection, or the IP | `canja-api` |
 
 - `canja-cellar` calls the API inside the cluster, not through Cloudflare, so its calls carry no buyer's
   IP: the API doesn't limit them by IP, and buyers are limited at Cloudflare's edge on
-  `cellar.lumeserve.com` instead.
+  `garrafeira.canja.pt` instead.
 - A call over `canja-api`'s limit is refused with a 429 and `Retry-After`, as any refusal to try later.
   Cloudflare's edge blocks an address over its limit for 10 seconds, with a 429 and no `Retry-After`.
 - The API counts in memory while it runs as one replica; a second replica moves the counts somewhere

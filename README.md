@@ -138,7 +138,7 @@ Created so far, each on GitHub under `cantilevr`: `canja-api`, `canja-brand`, `c
 | `canja-api` | The API (Kotlin + Spring Boot) |
 | `canja-console` | Console (Vite + React) |
 | `canja-cellar` | Cellar's public catalogue (Next.js) |
-| `canja-site` | Canja's own site at lumeserve.com: what Canja is, the contact, the legal texts (Astro, static) |
+| `canja-site` | Canja's own site at canja.pt: what Canja is, the contact, the legal texts (Astro, static) |
 | `canja-tokens` | The design tokens every app, email and native app takes its look from |
 | `canja-infra` | Terraform, Helm charts, Argo CD |
 | `canja-cli` | The internal command-line tool (TypeScript) |
