@@ -1,13 +1,13 @@
 ---
 id: CANJA-440
 title: The remaining labels say canja
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T20:20:04Z'
-updated_date: '2026-12-28T20:23:31Z'
+updated_date: '2026-12-28T20:33:35Z'
 field_updated_at:
-  content: '2026-12-28T20:23:31.355Z'
-  status: '2026-12-28T20:23:31.355Z'
+  status: '2026-12-28T20:33:35.210Z'
+  content: '2026-12-28T20:33:35.210Z'
 labels:
   - canja-infra
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-28T20:23:31Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-28T20:33:35Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -69,5 +72,6 @@ Docs to update: canja-infra `docs/README.md`.
 Before the merge, seen by the user in Grafana:
 
 - A test of the contact points `canja-email` and `canja-urgent` arrives.
-- The tokens `canja-alloy` and `canja-synthetic-monitoring` are in use, and the `lume-*` ones no longer.
+- The tokens `canja-alloy` and `canja-synthetic-monitoring` were used in the last few minutes, and the `lume-*` ones not since about 20:25 UTC on 2026-12-28; the new ones went live at 20:20.
+- Hetzner's project is renamed.
 <!-- SECTION:NOTES:END -->
