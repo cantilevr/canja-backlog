@@ -1,13 +1,13 @@
 ---
 id: CANJA-440
 title: The remaining labels say canja
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T20:20:04Z'
-updated_date: '2026-12-28T20:33:35Z'
+updated_date: '2026-12-28T20:34:02Z'
 field_updated_at:
-  status: '2026-12-28T20:33:35.210Z'
-  content: '2026-12-28T20:33:35.210Z'
+  status: '2026-12-28T20:34:02.193Z'
+  content: '2026-12-28T20:34:02.193Z'
 labels:
   - canja-infra
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-28T20:33:35Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-28T20:34:02Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -41,16 +45,16 @@ Docs to update: canja-infra `docs/README.md`.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No resource in Terraform, Cloudflare, Grafana or Hetzner is named lume, apart from the lumeserve.com zone if it is kept
-- [ ] #2 Metrics, logs, traces, uptime checks and alerts still arrive
-- [ ] #3 The last plan shows no change
+- [x] #1 No resource in Terraform, Cloudflare, Grafana or Hetzner is named lume, apart from the lumeserve.com zone if it is kept
+- [x] #2 Metrics, logs, traces, uptime checks and alerts still arrive
+- [x] #3 The last plan shows no change
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -75,3 +79,9 @@ Before the merge, seen by the user in Grafana:
 - The tokens `canja-alloy` and `canja-synthetic-monitoring` were used in the last few minutes, and the `lume-*` ones not since about 20:25 UTC on 2026-12-28; the new ones went live at 20:20.
 - Hetzner's project is renamed.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-infra/pull/79
+<!-- SECTION:FINAL_SUMMARY:END -->
