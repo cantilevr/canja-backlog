@@ -1,13 +1,13 @@
 ---
 id: CANJA-428
 title: The documents use canja.pt
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:44Z'
-updated_date: '2026-12-28T15:24:00Z'
+updated_date: '2026-12-28T15:44:35Z'
 field_updated_at:
-  status: '2026-12-28T15:24:00.790Z'
-  content: '2026-12-28T15:24:00.790Z'
+  status: '2026-12-28T15:44:35.334Z'
+  content: '2026-12-28T15:44:35.334Z'
 labels:
   - canja-backlog
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-28T15:24:00Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-28T15:44:35Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -35,15 +39,15 @@ Docs to update: all that hold an address, in this task's own pull request.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No document gives a lumeserve.com address as current
-- [ ] #2 Brand's open question on shared catalogues' address is closed: garrafeira.canja.pt
+- [x] #1 No document gives a lumeserve.com address as current
+- [x] #2 Brand's open question on shared catalogues' address is closed: garrafeira.canja.pt
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -62,3 +66,9 @@ Docs to update: all that hold an address, in this task's own pull request.
 - What still has the old name was checked against `main` of the code repos: the database, its roles, and the cluster and infrastructure names.
 - A reviewer with a fresh context had no findings.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-backlog/pull/134
+<!-- SECTION:FINAL_SUMMARY:END -->
