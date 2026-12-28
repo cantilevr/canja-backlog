@@ -1,13 +1,13 @@
 ---
 id: CANJA-425
 title: Catalogues say Made with Canja
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:43Z'
-updated_date: '2026-12-28T12:57:10Z'
+updated_date: '2026-12-28T13:29:53Z'
 field_updated_at:
-  status: '2026-12-28T12:57:10.570Z'
-  content: '2026-12-28T12:57:10.570Z'
+  status: '2026-12-28T13:29:53.309Z'
+  content: '2026-12-28T13:29:53.309Z'
 labels:
   - canja-cellar
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-28T12:57:10Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-28T13:29:53Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -39,16 +43,16 @@ Docs to update: canja-cellar's page docs, where they show the texts; doc-4.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No page or message says lume, in either language
-- [ ] #2 Photos and logos may load from files.canja.pt and from nowhere else
-- [ ] #3 The footer's links go to canja.pt
+- [x] #1 No page or message says lume, in either language
+- [x] #2 Photos and logos may load from files.canja.pt and from nowhere else
+- [x] #3 The footer's links go to canja.pt
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -66,3 +70,9 @@ Docs to update: canja-cellar's page docs, where they show the texts; doc-4.
 <!-- SECTION:NOTES:BEGIN -->
 - Lands together with CANJA-420: until files are served from `files.canja.pt`, this image would refuse production's photos.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-cellar/pull/56
+<!-- SECTION:FINAL_SUMMARY:END -->
