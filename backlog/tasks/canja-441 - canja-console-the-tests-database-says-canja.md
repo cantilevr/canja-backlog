@@ -1,13 +1,13 @@
 ---
 id: CANJA-441
 title: 'canja-console: the tests'' database says canja'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T20:20:04Z'
-updated_date: '2026-12-28T16:13:11Z'
+updated_date: '2026-12-28T16:18:11Z'
 field_updated_at:
-  status: '2026-12-28T16:13:11.134Z'
-  content: '2026-12-28T16:13:11.134Z'
+  status: '2026-12-28T16:18:11.376Z'
+  content: '2026-12-28T16:18:11.376Z'
 labels:
   - canja-console
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-28T16:13:11Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-28T16:18:11Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -49,5 +52,13 @@ Docs to update: none.
 <!-- SECTION:PLAN:BEGIN -->
 - In `e2e/postgres-init.sql` and `e2e/compose.yaml`, the database becomes `canja`, and its roles `canja_app` and `canja_owner`, passwords included. The API takes the role from `spring.datasource.username` since CANJA-429, whose image is out, so nothing else changes.
 - `docs/patterns/testing.md` names the database and the roles, so it changes with them.
-- Check: the end-to-end tests, on a fresh database, locally and in CI.
+- Check: the end-to-end tests, on a fresh database, in CI.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The API's `latest` image is built from `18a771a0`, CANJA-429's commit.
+- A local stack started before this change needs `pnpm e2e:down` once before `pnpm e2e:up`: Postgres runs `postgres-init.sql` only on an empty database.
+- The end-to-end tests ran in CI only: another repo's stack was using their ports locally.
+<!-- SECTION:NOTES:END -->
