@@ -1,12 +1,13 @@
 ---
 id: CANJA-421
 title: Emails say Canja
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:42Z'
-updated_date: '2026-12-26T20:20:13Z'
+updated_date: '2026-12-28T13:34:16Z'
 field_updated_at:
-  content: '2026-12-26T20:20:13.298Z'
+  content: '2026-12-28T13:34:16.281Z'
+  status: '2026-12-28T13:34:16.281Z'
 labels:
   - canja-api
 dependencies:
@@ -16,6 +17,9 @@ ordinal: 342000
 workflow_history:
   - at: '2026-12-26T18:52:42Z'
     status: To Do
+  - at: '2026-12-28T13:34:16Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -42,3 +46,12 @@ Docs to update: canja-api `docs/modules/notification/emails.md`.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- The sign-in and invite emails say Canja where they say lume, in both languages: subject, heading, text, button, footer, and the name at the top of the layout. In Portuguese it is feminine (doc-47): "na Canja", "Boas-vindas à Canja".
+- Nothing else in the copy changes, nor the look: the form of address stays as it is.
+- The tests that assert the copy, and `docs/modules/notification/emails.md`, follow.
+- Send both emails in both languages from a local API to a local inbox, and read their text and their links.
+<!-- SECTION:PLAN:END -->
