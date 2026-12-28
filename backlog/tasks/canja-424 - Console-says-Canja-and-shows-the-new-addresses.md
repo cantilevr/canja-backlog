@@ -1,12 +1,13 @@
 ---
 id: CANJA-424
 title: Console says Canja and shows the new addresses
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:43Z'
-updated_date: '2026-12-26T20:20:13Z'
+updated_date: '2026-12-28T12:51:20Z'
 field_updated_at:
-  content: '2026-12-26T20:20:13.652Z'
+  content: '2026-12-28T12:51:20.482Z'
+  status: '2026-12-28T12:51:20.482Z'
 labels:
   - canja-console
 dependencies:
@@ -16,6 +17,9 @@ ordinal: 345000
 workflow_history:
   - at: '2026-12-26T18:52:43Z'
     status: To Do
+  - at: '2026-12-28T12:51:20Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -43,3 +47,20 @@ Docs to update: canja-console's page docs, where they show the texts; doc-8.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Every text that says lume says Canja, with its capital (doc-47 keeps `canja` for the logo, and Console's bar shows the name as text): the tab titles, `index.html`, the bar, sign-in, agents, errors and refusals, in both languages. The Portuguese agrees with a feminine name: "Entrar na Canja", "a Canja", "da própria Canja". The form of address ("você") stays.
+2. The shared link's fixed prefix becomes `garrafeira.canja.pt/`, which the link shown on Wines and Shared link, and the one copied, are built from.
+3. `legalUrl` gives `https://canja.pt/<language>/<text>`.
+4. The end-to-end tests expect the new link and addresses, and their API sends email as Canja.
+5. The page docs, patterns and conventions that show these texts and addresses change with them.
+6. Unchanged: the look, and the tests' database and its roles, which CANJA-441 renames.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `chore/canja-domain` didn't exist in this repo; created from `main`, where chore/canja-code has landed.
+<!-- SECTION:NOTES:END -->
