@@ -1,13 +1,13 @@
 ---
 id: CANJA-427
 title: The legal texts name Canja
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:44Z'
-updated_date: '2026-12-28T13:28:56Z'
+updated_date: '2026-12-28T13:29:09Z'
 field_updated_at:
-  status: '2026-12-28T13:28:56.297Z'
-  content: '2026-12-28T13:28:56.297Z'
+  status: '2026-12-28T13:29:09.514Z'
+  content: '2026-12-28T13:29:09.514Z'
 labels:
   - canja-site
 dependencies:
@@ -26,6 +26,10 @@ workflow_history:
   - at: '2026-12-28T13:28:56Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-28T13:29:09Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -42,16 +46,16 @@ Docs to update: doc-20.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No legal text says lume or lumeserve.com, in either language
-- [ ] #2 Every cookie and stored item they list exists under that name in the apps, and none is missing
-- [ ] #3 The user approved the texts in both languages
+- [x] #1 No legal text says lume or lumeserve.com, in either language
+- [x] #2 Every cookie and stored item they list exists under that name in the apps, and none is missing
+- [x] #3 The user approved the texts in both languages
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -74,3 +78,9 @@ Docs to update: doc-20.
 - `package.json`'s own name still says `lume-site`; it isn't a legal text, so it stays out of this task.
 - Open, for the user: whether the texts' product names (Cellar, Console) follow doc-47.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-site/pull/27
+<!-- SECTION:FINAL_SUMMARY:END -->
