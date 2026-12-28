@@ -1,13 +1,13 @@
 ---
 id: CANJA-420
 title: Production is on canja.pt
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:42Z'
-updated_date: '2026-12-28T12:48:19Z'
+updated_date: '2026-12-28T13:01:20Z'
 field_updated_at:
-  content: '2026-12-28T12:48:19.877Z'
-  status: '2026-12-28T12:48:19.877Z'
+  status: '2026-12-28T13:01:20.131Z'
+  content: '2026-12-28T13:01:20.131Z'
 labels:
   - canja-infra
 dependencies:
@@ -26,6 +26,9 @@ workflow_history:
   - at: '2026-12-28T12:48:19Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-28T13:01:20Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -61,9 +64,9 @@ Docs to update: canja-infra `docs/README.md`; doc-5.
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-- Point Terraform's one zone lookup at `canja.pt`, so everything held per zone moves with it: settings, bot settings, the rate limit, redirect and cache rules, DNS records, Email Routing and its rule. `lumeserve.com`'s are deleted, and nothing redirects from it.
+- Point Terraform's one zone lookup at `canja.pt`, so everything held per zone moves with it: settings, bot settings, the rate limit, redirect and cache rules, DNS records, Email Routing and its rule. `lumeserve.com`'s records, rules and Email Routing are deleted, and nothing redirects from it.
 - Move the addresses outside the zone lookup: the tunnel's hostnames, Access's domain, the files bucket's custom domain and CORS origin, the two Pages domains, Console's build variables, and the uptime checks. Catalogues are at `garrafeira.canja.pt`.
-- Import the three Resend records CANJA-419 added by hand, under new resource names, finding their ids by name. `canja.pt`'s DKIM key replaces the old one in `resend.auto.tfvars`. DMARC is created.
+- Import the three Resend records CANJA-419 added by hand, under new resource names, by their ids. `canja.pt`'s DKIM key replaces the old one in `resend.auto.tfvars`. DMARC is created.
 - Turn Email Routing on for `canja.pt` by creating it: the old import block goes, since this zone doesn't have it on.
 - Give the API, lume-cellar and Argo CD their new addresses, and the API its sender, `Canja <no-reply@canja.pt>`.
 - Update `docs/README.md`, with CANJA-419's one-time steps.
@@ -74,4 +77,10 @@ Docs to update: canja-infra `docs/README.md`; doc-5.
 
 <!-- SECTION:NOTES:BEGIN -->
 - Names of resources that say `lume` stay: other tasks rename them.
+- The imports use fixed ids: Terraform evaluates an import's id on every plan, so an id looked up by name would fail them all if a record were ever missing or doubled.
+- Once the landing's apply has succeeded, the three import blocks can be removed in any later pull request.
+- The provider does nothing when it deletes a zone setting or the bot settings, so `lumeserve.com` keeps its own. Harmless: nothing is served there.
+- The files bucket's lifecycle rules change order in the plan, as in earlier plans (CANJA-281); it isn't this task's.
+- `CLOUDFLARE_API_TOKEN` keeps `lumeserve.com` until the apply has succeeded, since the deletions need it. The plan only proves it can read both zones.
+- During the landing, an urgent page may come from the uptime checks moving before the new addresses answer, and a name looked up before its record exists can seem missing for up to 30 minutes.
 <!-- SECTION:NOTES:END -->
