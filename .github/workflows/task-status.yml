@@ -20,7 +20,7 @@ jobs:
         with:
           ref: main
           token: ${{ steps.token.outputs.token }}
-      - run: npm install --global backlog.md@2.0.6
+      - run: npm install --global backlog.md@2.1.1
       - name: Identify as canja-bot
         run: |
           id=$(gh api "/users/${SLUG}[bot]" --jq .id)
@@ -129,7 +129,7 @@ jobs:
           GH_TOKEN: ${{ steps.token.outputs.token }}
           BRANCH: ${{ steps.pr.outputs.branch }}
       - if: steps.pr.outputs.apply == 'true'
-        run: npm install --global backlog.md@2.0.6
+        run: npm install --global backlog.md@2.1.1
       # The agent only edits files and writes the description; the next step commits, pushes and opens.
       - if: steps.pr.outputs.apply == 'true'
         timeout-minutes: 30
