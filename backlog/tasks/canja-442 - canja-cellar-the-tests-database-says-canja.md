@@ -1,13 +1,13 @@
 ---
 id: CANJA-442
 title: 'canja-cellar: the tests'' database says canja'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T20:20:05Z'
-updated_date: '2026-12-28T16:16:19Z'
+updated_date: '2026-12-28T16:18:02Z'
 field_updated_at:
-  status: '2026-12-28T16:16:19.222Z'
-  content: '2026-12-28T16:13:17.687Z'
+  status: '2026-12-28T16:18:02.919Z'
+  content: '2026-12-28T16:18:02.919Z'
 labels:
   - canja-cellar
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-28T16:16:19Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-28T16:18:02Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -37,14 +41,14 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No lume is left in e2e/, and the end-to-end tests pass
+- [x] #1 No lume is left in e2e/, and the end-to-end tests pass
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -60,3 +64,9 @@ Docs to update: none.
 <!-- SECTION:NOTES:BEGIN -->
 - `canja-api:latest` is built from CANJA-429's commit, `18a771a0`, so the API takes the role's name from its settings.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-cellar/pull/57
+<!-- SECTION:FINAL_SUMMARY:END -->
