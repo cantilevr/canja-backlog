@@ -1,12 +1,13 @@
 ---
 id: CANJA-432
 title: Production moves to canja-server
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:46Z'
-updated_date: '2026-12-26T20:27:40Z'
+updated_date: '2026-12-28T18:21:27Z'
 field_updated_at:
-  content: '2026-12-26T20:27:40.144Z'
+  content: '2026-12-28T18:21:27.598Z'
+  status: '2026-12-28T18:21:27.598Z'
 labels:
   - canja-infra
 dependencies:
@@ -17,6 +18,9 @@ ordinal: 353000
 workflow_history:
   - at: '2026-12-26T18:52:46Z'
     status: To Do
+  - at: '2026-12-28T18:21:27Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -60,3 +64,149 @@ Docs to update: canja-infra `docs/README.md`; doc-5.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- Set the API's and Cellar's replicas back to 1, the charts' default, by removing CANJA-438's `replicas: 0`.
+- Move production by the steps below, each checked before the next.
+
+**Who runs what**, agreed with the user on 2026-12-28, in place of the task's "the user runs what changes a cluster" and this repo's CLAUDE.md, for this move only: Claude runs the cluster commands and asks before each one that changes something. The user approves the stop, switches servers off and on in Hetzner's console, runs `bootstrap/apply.sh`, merges, and checks the apps.
+
+`old` is `kubectl --kubeconfig ~/.kube/lume-hetzner`, `new` is `kubectl --kubeconfig ~/.kube/canja-hetzner`. "Asks" marks what changes something.
+
+### Before the day
+
+- The user has the age key as a plain text file (not rich text): `bootstrap/apply.sh` copies it into the cluster as it is.
+- #75 and this one are ready, no `docs/...` pull request is open in `canja-backlog`, and the landing's dry run shows only what is expected.
+
+### 1. Stop
+
+1. The user silences `alertname =~ ".* unreachable"` in Grafana.
+2. Asks: land `chore/canja-infrastructure`, which then holds CANJA-438 and not CANJA-439.
+3. Check: the apply forgot 10 resources and destroyed none; `old -n lume get pods` shows no API or Cellar pod.
+
+### 2. Count, back up, dump
+
+1. Count every table's rows and every sequence, with `count.sql` below, and list the objects.
+2. Asks: a last backup, with `backup.yaml` below. Check: its phase is `completed`.
+3. Dump, which only reads, to a file on the user's Mac, outside any repo:
+
+   ```sh
+   old -n lume exec -i lume-db-1 -c postgres -- pg_dump -Fc --no-owner --no-privileges lume > last.dump
+   ```
+
+4. Asks: copy it to `dumps/` in `lume-db-backups`, with `upload.yaml` below, which uses the Secret already in the cluster. Check: read back from the bucket, its SHA-256 is the file's.
+5. Count again. Check: nothing changed since the first count.
+
+### 3. Switch the old server off
+
+1. Asks: `old -n argocd scale statefulset argocd-application-controller --replicas=0`. Check: its pod is gone.
+2. The user shuts `lume-server` down in Hetzner's console ("Shutdown", not "Power off", so Postgres stops cleanly), and doesn't delete it. Check: it is off, and port 6443 doesn't answer.
+
+### 4. Start canja-server
+
+1. The user merges #75, then the doc pull request it opens in `canja-backlog`: landing refuses while one is open.
+2. The plan is read again. Asks: land. Check: the apply made the namespaces and Secrets on `canja-server`.
+3. The user runs `KUBECONFIG=~/.kube/canja-hetzner bootstrap/apply.sh <age key file>`, from an up-to-date `main`.
+4. Check: every application is synced and healthy, `canja-db` is healthy, `canja` has no tables, and the API and Cellar have no pod.
+
+### 5. Restore
+
+1. Asks:
+
+   ```sh
+   new -n canja exec -i canja-db-1 -c postgres -- pg_restore --role=canja_owner --no-owner --no-privileges \
+     --single-transaction --exit-on-error -d canja < last.dump
+   ```
+
+2. Check: the counts are the same as step 2's, line by line, and every object belongs to `canja_owner`.
+
+### 6. Start production
+
+1. The user merges this pull request, then its doc pull request. Asks: land.
+2. Check, at once, since going back loses what is written from here on: no migration ran again; `/health` answers on `api.canja.pt` and `garrafeira.canja.pt`; the user signs in, changes a wine, opens a catalogue, uploads a photo and uses an agent.
+3. The user ends the silence.
+4. Asks: a backup on `canja-server`, then a scratch `Cluster` restored from it, read, and deleted.
+5. Check the metrics, logs and uptime checks in Grafana.
+6. The user deletes the age key file and, once the copy in the bucket is all they want, `last.dump`: it holds production's data.
+
+### The way back
+
+1. The user shuts `canja-server` down: it serves the same tunnel and follows the same `main`.
+2. On `main`, undo CANJA-439 and set the replicas to 1, keeping CANJA-438's `removed` blocks and the `canja-db-backups` bucket and token.
+3. The user switches `lume-server` on. Asks: run the apply again, since the one from the push fails while that server is off.
+4. Asks: `old -n argocd scale statefulset argocd-application-controller --replicas=1`.
+
+Before CANJA-439 lands (steps 1 to 3), going back is only: `lume-server` on, its controller at 1, and the replicas at 1 on `main`.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Rehearsed on 2026-12-28 in a local Postgres 18, with production's schema and Flyway's history and no other row: every relation, function, schema and type came back owned by `canja_owner`, with the same number of indexes, policies, triggers and constraints. A dump cut short is refused, and leaves nothing behind.
+- The dump is in Postgres's custom format for that reason: a plain SQL file cut short would be committed as far as it went.
+- `pg_restore` connects as `postgres`, over the pod's own socket, and `--role` makes `canja_owner` create everything, so no password is needed.
+- On the day of the rehearsal the database was 13 MB, with 27 tables, no extension but `plpgsql` and no large object.
+
+<details><summary>count.sql</summary>
+
+```sql
+set default_transaction_read_only = on;
+select format('select %L, count(*) from %I.%I', n.nspname||'.'||c.relname, n.nspname, c.relname)
+from pg_class c join pg_namespace n on n.oid = c.relnamespace
+where c.relkind in ('r','p') and n.nspname !~ '^pg_' and n.nspname <> 'information_schema' order by n.nspname, c.relname \gexec
+select 'sequence '||schemaname||'.'||sequencename, coalesce(last_value::text, 'unused') from pg_sequences order by 1;
+```
+</details>
+
+<details><summary>backup.yaml</summary>
+
+```yaml
+apiVersion: postgresql.cnpg.io/v1
+kind: Backup
+metadata:
+  name: lume-db-last
+  namespace: lume
+spec:
+  cluster:
+    name: lume-db
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io
+```
+</details>
+
+<details><summary>upload.yaml</summary>
+
+The dump is piped to `aws s3 cp - s3://lume-db-backups/dumps/last.dump` in this pod, read back through `sha256sum`, and the pod is deleted.
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dump-upload
+  namespace: lume
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  containers:
+    - name: aws
+      image: amazon/aws-cli:2.43.2
+      command: [sleep, "1800"]
+      env:
+        - name: AWS_ENDPOINT_URL
+          value: https://eb8ff1aa6ee6b3d8f491b09af22e8f6c.eu.r2.cloudflarestorage.com
+        - name: AWS_REQUEST_CHECKSUM_CALCULATION
+          value: when_required
+        - name: AWS_RESPONSE_CHECKSUM_VALIDATION
+          value: when_required
+        - name: AWS_ACCESS_KEY_ID
+          valueFrom: { secretKeyRef: { name: lume-db-backups, key: ACCESS_KEY_ID } }
+        - name: AWS_SECRET_ACCESS_KEY
+          valueFrom: { secretKeyRef: { name: lume-db-backups, key: ACCESS_SECRET_KEY } }
+        - name: AWS_REGION
+          valueFrom: { secretKeyRef: { name: lume-db-backups, key: REGION } }
+```
+</details>
+<!-- SECTION:NOTES:END -->
