@@ -1,9 +1,13 @@
 ---
 id: CANJA-437
 title: Terraform's state is in canja-terraform-state
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T20:20:03Z'
+updated_date: '2026-12-28T15:24:53Z'
+field_updated_at:
+  status: '2026-12-28T15:24:53.781Z'
+  content: '2026-12-28T15:24:53.781Z'
 labels:
   - canja-infra
 dependencies:
@@ -13,6 +17,9 @@ ordinal: 358000
 workflow_history:
   - at: '2026-12-26T20:20:03Z'
     status: To Do
+  - at: '2026-12-28T15:24:53Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -39,3 +46,21 @@ Docs to update: canja-infra `docs/README.md` (One-time steps, Terraform's state)
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- The user makes the bucket `canja-terraform-state` (EU jurisdiction, private) and one R2 token that reads and writes objects in both it and `lume-terraform-state`, then puts the token in the repo's Actions secrets and in `.env`. `main` keeps working on the old bucket with it.
+- The user copies `terraform.tfstate` to the new bucket, with a copy kept aside, and compares the two.
+- Only then is the backend's change pushed: `bucket = "canja-terraform-state"` in `terraform/versions.tf`; the key, endpoint and lock file stay. Its CI plan reads the new bucket.
+- Update `.env.example` and `docs/README.md` (One-time steps, Terraform's state).
+- Nothing else lands in this repo until this has. Just before landing, with no run in progress, the user copies the state again and compares it.
+- The old bucket stays until CANJA-433.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The backend's change is held back until the state is copied: before that, a plan would fail, or, on an empty bucket, propose creating everything again.
+- The copies are the user's to run, since they write to a provider.
+<!-- SECTION:NOTES:END -->
