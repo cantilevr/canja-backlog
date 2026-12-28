@@ -1,13 +1,13 @@
 ---
 id: CANJA-423
 title: canja calls api.canja.pt
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:43Z'
-updated_date: '2026-12-28T13:36:48Z'
+updated_date: '2026-12-28T13:43:31Z'
 field_updated_at:
-  status: '2026-12-28T13:36:48.084Z'
-  content: '2026-12-28T13:36:48.084Z'
+  status: '2026-12-28T13:43:31.594Z'
+  content: '2026-12-28T13:43:31.594Z'
 labels:
   - canja-cli
 dependencies:
@@ -24,6 +24,10 @@ workflow_history:
   - at: '2026-12-28T13:36:48Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-28T13:43:31Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -40,14 +44,14 @@ Docs to update: canja-cli's README; doc-10.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 With no address set, canja calls https://api.canja.pt
+- [x] #1 With no address set, canja calls https://api.canja.pt
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -64,3 +68,9 @@ Docs to update: canja-cli's README; doc-10.
 - `api.canja.pt` doesn't resolve yet: it goes live when canja-infra's `chore/canja-domain` (CANJA-420) lands. Merging this publishes a version whose default address fails until then; `CANJA_API_URL=https://api.lumeserve.com` reaches production meanwhile.
 - That landing also stops serving `lumeserve.com`, so versions of the tool installed before this one need upgrading then.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-cli/pull/23
+<!-- SECTION:FINAL_SUMMARY:END -->
