@@ -1,13 +1,13 @@
 ---
 id: CANJA-437
 title: Terraform's state is in canja-terraform-state
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T20:20:03Z'
-updated_date: '2026-12-28T15:24:53Z'
+updated_date: '2026-12-28T16:01:13Z'
 field_updated_at:
-  status: '2026-12-28T15:24:53.781Z'
-  content: '2026-12-28T15:24:53.781Z'
+  status: '2026-12-28T16:01:13.488Z'
+  content: '2026-12-28T16:01:13.488Z'
 labels:
   - canja-infra
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-28T15:24:53Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-28T16:01:13Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -51,10 +54,11 @@ Docs to update: canja-infra `docs/README.md` (One-time steps, Terraform's state)
 
 <!-- SECTION:PLAN:BEGIN -->
 - The user makes the bucket `canja-terraform-state` (EU jurisdiction, private) and one R2 token that reads and writes objects in both it and `lume-terraform-state`, then puts the token in the repo's Actions secrets and in `.env`. `main` keeps working on the old bucket with it.
-- The user copies `terraform.tfstate` to the new bucket, with a copy kept aside, and compares the two.
+- `terraform.tfstate` is copied to the new bucket, with a copy kept aside, and the two are compared.
 - Only then is the backend's change pushed: `bucket = "canja-terraform-state"` in `terraform/versions.tf`; the key, endpoint and lock file stay. Its CI plan reads the new bucket.
 - Update `.env.example` and `docs/README.md` (One-time steps, Terraform's state).
-- Nothing else lands in this repo until this has. Just before landing, with no run in progress, the user copies the state again and compares it.
+- Nothing else lands in this repo until this has. Just before landing, with no run in progress, the state is copied again and compared.
+- After landing, a checkout already initialised on the old bucket runs `terraform -chdir=terraform init -reconfigure`, never `-migrate-state`, which would offer to copy the old state over the live one.
 - The old bucket stays until CANJA-433.
 <!-- SECTION:PLAN:END -->
 
@@ -62,5 +66,6 @@ Docs to update: canja-infra `docs/README.md` (One-time steps, Terraform's state)
 
 <!-- SECTION:NOTES:BEGIN -->
 - The backend's change is held back until the state is copied: before that, a plan would fail, or, on an empty bucket, propose creating everything again.
-- The copies are the user's to run, since they write to a provider.
+- The user asked Claude to run the copies. The first, on 2026-12-28 (serial 62, 86 resources), was read back from the new bucket and is byte for byte the same.
+- Every plan, on the old bucket too, swaps the order of `cloudflare_r2_bucket_lifecycle.files`'s two rules, and applying it doesn't clear it. The move didn't cause it. It is CANJA-114's, so the user decided to leave it alone here.
 <!-- SECTION:NOTES:END -->
