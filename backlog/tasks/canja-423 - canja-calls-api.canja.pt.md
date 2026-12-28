@@ -1,12 +1,13 @@
 ---
 id: CANJA-423
 title: canja calls api.canja.pt
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:43Z'
-updated_date: '2026-12-26T20:20:12Z'
+updated_date: '2026-12-28T13:34:28Z'
 field_updated_at:
-  content: '2026-12-26T20:20:12.589Z'
+  content: '2026-12-28T13:34:28.243Z'
+  status: '2026-12-28T13:34:28.243Z'
 labels:
   - canja-cli
 dependencies:
@@ -17,6 +18,9 @@ ordinal: 344000
 workflow_history:
   - at: '2026-12-26T18:52:43Z'
     status: To Do
+  - at: '2026-12-28T13:34:28Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -42,3 +46,17 @@ Docs to update: canja-cli's README; doc-10.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- Change the built-in production address in `src/api/config.ts` to `https://api.canja.pt`; `CANJA_API_URL` stays the override.
+- Update the tests that name the address, and have the test that runs without `CANJA_API_URL` check which address is used.
+- Update `docs/patterns/configuration.md`, which names it. The README doesn't.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `api.canja.pt` doesn't resolve yet: it goes live with CANJA-420. Merging this publishes a version whose default address fails until then; `CANJA_API_URL=https://api.lumeserve.com` reaches production meanwhile.
+<!-- SECTION:NOTES:END -->
