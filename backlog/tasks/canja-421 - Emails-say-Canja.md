@@ -1,13 +1,13 @@
 ---
 id: CANJA-421
 title: Emails say Canja
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:42Z'
-updated_date: '2026-12-28T13:34:16Z'
+updated_date: '2026-12-28T13:46:02Z'
 field_updated_at:
-  content: '2026-12-28T13:34:16.281Z'
-  status: '2026-12-28T13:34:16.281Z'
+  status: '2026-12-28T13:46:02.858Z'
+  content: '2026-12-28T13:46:02.858Z'
 labels:
   - canja-api
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-28T13:34:16Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-28T13:46:02Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -55,3 +58,9 @@ Docs to update: canja-api `docs/modules/notification/emails.md`.
 - The tests that assert the copy, and `docs/modules/notification/emails.md`, follow.
 - Send both emails in both languages from a local API to a local inbox, and read their text and their links.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The name at the top of the layout is "Canja", with a capital: it is text, and doc-47 keeps lowercase for the logo.
+<!-- SECTION:NOTES:END -->
