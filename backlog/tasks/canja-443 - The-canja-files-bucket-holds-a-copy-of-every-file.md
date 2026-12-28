@@ -1,9 +1,13 @@
 ---
 id: CANJA-443
 title: The canja-files bucket holds a copy of every file
-status: To Do
+status: In Review
 assignee: []
 created_date: '2026-12-26T20:20:36Z'
+updated_date: '2026-12-28T16:14:33Z'
+field_updated_at:
+  status: '2026-12-28T16:14:33.595Z'
+  content: '2026-12-28T16:14:33.595Z'
 labels:
   - canja-infra
 dependencies:
@@ -13,6 +17,9 @@ ordinal: 364000
 workflow_history:
   - at: '2026-12-26T20:20:36Z'
     status: To Do
+  - at: '2026-12-28T16:14:33Z'
+    from: To Do
+    status: In Review
 ---
 
 ## Description
@@ -39,3 +46,20 @@ Docs to update: canja-infra `docs/README.md` (Files).
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- Add, beside `lume-files` and as new resources, the bucket `canja-files` (EU jurisdiction), its CORS rule, its lifecycle rules and an account token of its own, `canja-files`, allowed only that bucket's objects. Same values as `lume-files`'s.
+- Leave production on `lume-files`: `files.canja.pt`, the API's Secret and `canja.files.bucket` don't change until CANJA-430.
+- Update `docs/README.md` (Files).
+- After the landing, once the apply has succeeded, copy the files with the script below. It never deletes and never writes to `lume-files`. The user makes two temporary R2 tokens for it, and deletes them afterwards: **Object Read only** on `lume-files`, and **Object Read & Write** on `canja-files`. An R2 token has one permission for all its buckets, so a single one could write to production's.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- `canja-files`'s rules are written out again rather than shared, so CANJA-433 can delete `lume-files`'s resources whole.
+- The new token isn't given to the API: CANJA-430 does that.
+- Expect the new bucket's lifecycle rules to show in later plans as `lume-files`'s do: the provider's rule order, CANJA-114.
+<!-- SECTION:NOTES:END -->
