@@ -2,7 +2,7 @@
 id: doc-5
 title: System overview
 created_date: '2026-11-20T01:28:00Z'
-updated_date: '2026-12-28T16:37:09Z'
+updated_date: '2026-12-28T18:20:57Z'
 type: other
 ---
 What Canja runs on. This doc is a snapshot of the system as it is: when something changes, the doc
@@ -64,8 +64,8 @@ flowchart LR
 
 | Piece | Where |
 |---|---|
-| Cluster | Hetzner Cloud, Nuremberg: one `cax21` server (4 Arm vCPUs, 8 GB) running k3s, with no load balancer |
-| Database | Postgres 18 in the cluster, one instance run by CloudNativePG. Backed up to R2 (`lume-db-backups`, EU): WAL continuously and a base backup nightly, kept 7 days |
+| Cluster | Hetzner Cloud, Nuremberg: one `cax21` server, `canja-server` (4 Arm vCPUs, 8 GB), running k3s, with no load balancer |
+| Database | Postgres 18 in the cluster, one instance run by CloudNativePG. Backed up to R2 (`canja-db-backups`, EU): WAL continuously and a base backup nightly, kept 7 days |
 | Files | Cloudflare R2: a public bucket, `canja-files`, served at `files.canja.pt`, and a private one for the files sellers import, never served |
 | Console and site hosting | Cloudflare Pages |
 | DNS | Cloudflare, for `canja.pt`: SSL Full (strict), Always Use HTTPS, TLS 1.2 at least, and a DMARC record with `p=none` |
@@ -134,9 +134,9 @@ Urgent alerts arrive as a push notification from Grafana IRM's mobile app. The r
 | Alert | Fires when | Level |
 |---|---|---|
 | API unreachable | The uptime check's latest run fails from both places | Urgent |
-| lume-cellar unreachable | canja-cellar's uptime check's latest run fails from both places | Urgent |
+| canja-cellar unreachable | canja-cellar's uptime check's latest run fails from both places | Urgent |
 | API keeps restarting | The API's pod restarts 3 times in 15 minutes | Urgent |
-| lume-cellar keeps restarting | canja-cellar's pod restarts 3 times in 15 minutes | Email |
+| canja-cellar keeps restarting | canja-cellar's pod restarts 3 times in 15 minutes | Email |
 | Node out of memory | Above 90% for 10 minutes | Urgent |
 | Node out of disk | Above 90% | Urgent |
 | A new error | A Sentry project's error monitor sees a new issue | Email |

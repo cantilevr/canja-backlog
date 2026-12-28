@@ -2,7 +2,7 @@
 id: doc-43
 title: Target architecture
 created_date: '2026-11-24T01:21:00Z'
-updated_date: '2026-12-28T15:22:26Z'
+updated_date: '2026-12-28T18:20:57Z'
 type: other
 ---
 The structure every deliverable builds toward: Canja in its surroundings, the containers it is made of,
@@ -64,7 +64,7 @@ C4Container
     Container(restapps, "Restaurant apps", "React Native", "One app per restaurant")
     Container(cli, "canja-cli", "TypeScript, oclif", "Admin commands")
     Container(api, "canja-api", "Kotlin, Spring Boot", "Every product's business rules and data, and the MCP server for agents")
-    ContainerDb(db, "Postgres", "CloudNativePG, lume-db, in the cluster", "Everything Canja stores")
+    ContainerDb(db, "Postgres", "CloudNativePG, canja-db, in the cluster", "Everything Canja stores")
     ContainerDb(files, "R2", "Cloudflare", "Photos, PDFs")
   }
   System_Ext(outside, "Outside services", "Stripe, Twilio, Resend, AT and SAFE, TheFork, Google, delivery platforms, Apple, AI model")
