@@ -1,13 +1,13 @@
 ---
 id: CANJA-443
 title: The canja-files bucket holds a copy of every file
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T20:20:36Z'
-updated_date: '2026-12-28T16:14:33Z'
+updated_date: '2026-12-28T16:18:18Z'
 field_updated_at:
-  status: '2026-12-28T16:14:33.595Z'
-  content: '2026-12-28T16:14:33.595Z'
+  status: '2026-12-28T16:18:18.084Z'
+  content: '2026-12-28T16:18:18.084Z'
 labels:
   - canja-infra
 dependencies:
@@ -20,6 +20,10 @@ workflow_history:
   - at: '2026-12-28T16:14:33Z'
     from: To Do
     status: In Review
+  - at: '2026-12-28T16:18:18Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -36,15 +40,15 @@ Docs to update: canja-infra `docs/README.md` (Files).
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every object in lume-files is in canja-files, with the same size and type
-- [ ] #2 The plan destroys no bucket, and production still uses lume-files
+- [x] #1 Every object in lume-files is in canja-files, with the same size and type
+- [x] #2 The plan destroys no bucket, and production still uses lume-files
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -63,3 +67,9 @@ Docs to update: canja-infra `docs/README.md` (Files).
 - The new token isn't given to the API: CANJA-430 does that.
 - Expect the new bucket's lifecycle rules to show in later plans as `lume-files`'s do: the provider's rule order, CANJA-114.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-infra/pull/71
+<!-- SECTION:FINAL_SUMMARY:END -->
