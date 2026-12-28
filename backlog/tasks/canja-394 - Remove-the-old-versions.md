@@ -1,12 +1,13 @@
 ---
 id: CANJA-394
 title: Remove the old versions
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T14:56:34Z'
-updated_date: '2026-12-26T20:20:10Z'
+updated_date: '2026-12-28T20:42:58Z'
 field_updated_at:
   content: '2026-12-26T20:20:10.254Z'
+  status: '2026-12-28T20:42:58.725Z'
 labels:
   - canja-backlog
 dependencies:
@@ -16,6 +17,9 @@ ordinal: 315000
 workflow_history:
   - at: '2026-12-26T14:56:34Z'
     status: To Do
+  - at: '2026-12-28T20:42:58Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
