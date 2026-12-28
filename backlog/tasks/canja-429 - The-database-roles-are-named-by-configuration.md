@@ -1,13 +1,13 @@
 ---
 id: CANJA-429
 title: The database roles are named by configuration
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:45Z'
-updated_date: '2026-12-28T15:23:32Z'
+updated_date: '2026-12-28T15:40:38Z'
 field_updated_at:
-  content: '2026-12-28T15:23:32.857Z'
-  status: '2026-12-28T15:23:32.857Z'
+  status: '2026-12-28T15:40:38.375Z'
+  content: '2026-12-28T15:40:38.375Z'
 labels:
   - canja-api
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-28T15:23:32Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-28T15:40:38Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -59,7 +62,7 @@ Docs to update: canja-api's docs on persistence and tenancy.
 <!-- SECTION:PLAN:BEGIN -->
 - `Migrations` gives every Flyway run a placeholder, `appRole`, whose value is the username the app connects with (`spring.datasource.username`). No new setting.
 - `afterMigrate.sql` grants to `${appRole}` and creates `platform.record_change()` again, with `${appRole}` in its `session_user` check, before it attaches the trigger. It runs at every start, after `V4` and `V6`, so its version always wins, on a copied database too. `V4` and `V6` aren't touched.
-- The tests' roles, which `check-image.sh` shares, become `canja_app` and `canja_owner`.
+- The tests' roles, which `check-image.sh` shares, become `canja_app` and `canja_owner`, and their database `canja`.
 - One new test starts the API on a copy of a database made under other role names, restored without owners or grants as CANJA-432 will do, and checks the history, the accounts' isolation, and that no migration ran again.
 - Docs: `configuration.md`, `patterns/tenancy.md`, `patterns/commands.md`, `patterns/testing.md`, and `platform`'s persistence and testing files.
 <!-- SECTION:PLAN:END -->
@@ -67,5 +70,7 @@ Docs to update: canja-api's docs on persistence and tenancy.
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-In progress.
+- The tests' database is renamed too, from `lume` to `canja`: CANJA-422's pull request left its name to this task, and CANJA-441 and CANJA-442 do the same in their repos.
+- `platform.record_change()` now lives in `afterMigrate.sql`. A later change to it is made there: one made in a migration would be overwritten. `persistence.md` says so.
+- `docs/configuration.md` says production's database is `lume`, and its roles `lume_app` and `lume_owner`, until CANJA-432. Neither CANJA-432 nor CANJA-439 lists that file under its docs to update yet.
 <!-- SECTION:NOTES:END -->
