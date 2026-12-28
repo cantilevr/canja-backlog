@@ -1,13 +1,13 @@
 ---
 id: CANJA-441
 title: 'canja-console: the tests'' database says canja'
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T20:20:04Z'
-updated_date: '2026-12-28T16:18:11Z'
+updated_date: '2026-12-28T16:18:43Z'
 field_updated_at:
-  status: '2026-12-28T16:18:11.376Z'
-  content: '2026-12-28T16:18:11.376Z'
+  status: '2026-12-28T16:18:43.769Z'
+  content: '2026-12-28T16:18:43.769Z'
 labels:
   - canja-console
 dependencies:
@@ -23,6 +23,10 @@ workflow_history:
   - at: '2026-12-28T16:18:11Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-28T16:18:43Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -37,14 +41,14 @@ Docs to update: none.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No lume is left in e2e/, and the end-to-end tests pass
+- [x] #1 No lume is left in e2e/, and the end-to-end tests pass
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -62,3 +66,9 @@ Docs to update: none.
 - A local stack started before this change needs `pnpm e2e:down` once before `pnpm e2e:up`: Postgres runs `postgres-init.sql` only on an empty database.
 - The end-to-end tests ran in CI only: another repo's stack was using their ports locally.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-console/pull/100
+<!-- SECTION:FINAL_SUMMARY:END -->
