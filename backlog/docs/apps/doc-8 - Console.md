@@ -2,7 +2,7 @@
 id: doc-8
 title: Console
 created_date: '2026-11-20T12:59:00Z'
-updated_date: '2026-12-27T03:12:40Z'
+updated_date: '2026-12-28T13:33:20Z'
 type: specification
 ---
 The web app where Canja customers manage their whole operation from one place.
@@ -38,7 +38,7 @@ Console links Canja's Terms of service, Privacy policy and Data processing agree
 - Under the sign-in card, in a line saying that signing in accepts the terms and the DPA.
 - In the person menu.
 
-Each opens on lumeserve.com, in a new tab, in Console's language.
+Each opens on canja.pt, in a new tab, in Console's language.
 
 ## The count before removing
 
