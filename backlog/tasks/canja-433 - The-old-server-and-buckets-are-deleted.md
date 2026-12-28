@@ -1,13 +1,13 @@
 ---
 id: CANJA-433
 title: The old server and buckets are deleted
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:46Z'
-updated_date: '2026-12-28T19:45:26Z'
+updated_date: '2026-12-28T19:58:04Z'
 field_updated_at:
-  content: '2026-12-28T19:45:26.778Z'
-  status: '2026-12-28T19:45:26.778Z'
+  status: '2026-12-28T19:58:04.006Z'
+  content: '2026-12-28T19:58:04.006Z'
 labels:
   - canja-infra
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-28T19:45:26Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-28T19:58:04Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -62,7 +65,7 @@ Docs to update: canja-infra `docs/README.md`; doc-5.
 
 <!-- SECTION:NOTES:BEGIN -->
 - **Agreed with the user on 2026-12-28, in place of the task's text:** no week's wait. Production had been on `canja-server` for about an hour, its backups worked, and one had been restored and compared. After this, there is no way back to `lume-server`.
-- **One landing, not two.** The Hetzner provider lifts a server's delete protection itself when Terraform deletes it (its docs, Delete Protection), and `prevent_destroy` goes with the block that holds it. `docs/README.md` said the protection stops Terraform too, and is corrected.
+- **One landing, not two.** `prevent_destroy` goes with the block that holds it. Hetzner refuses to delete a protected server, and the provider's docs say it lifts the protection but its code doesn't (1.71.0; hetznercloud/terraform-provider-hcloud#1206). So the user turns off `lume-server`'s delete and rebuild protection in Hetzner's console just before the landing, and the plan is run again to show `delete_protection = false`. Any other apply on `main` in between would turn it back on.
 - R2 refuses to delete a bucket that holds anything, so the user empties both first. `lume-db-backups` holds the only copy of the last dump, `dumps/last.dump`: it is copied elsewhere first if the user wants to keep it.
 - `canja-server`'s user data renders the same as before, compared with made-up keys. Terraform ignores changes to it anyway.
 - The SSH key `lume-admin` stays, since `canja-server` has it. Its name is CANJA-440's.
