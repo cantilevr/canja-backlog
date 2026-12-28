@@ -1,13 +1,13 @@
 ---
 id: CANJA-432
 title: Production moves to canja-server
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-26T18:52:46Z'
-updated_date: '2026-12-28T18:54:21Z'
+updated_date: '2026-12-28T18:56:12Z'
 field_updated_at:
-  status: '2026-12-28T18:54:21.469Z'
-  content: '2026-12-28T18:54:21.469Z'
+  status: '2026-12-28T18:56:12.368Z'
+  content: '2026-12-28T18:56:12.368Z'
 labels:
   - canja-infra
 dependencies:
@@ -24,6 +24,10 @@ workflow_history:
   - at: '2026-12-28T18:54:21Z'
     from: In Progress
     status: In Review
+  - at: '2026-12-28T18:56:12Z'
+    from: In Review
+    status: Done
+    checked: {ac: [1, 2, 3, 4, 5], dod: [1, 2, 3]}
 ---
 
 ## Description
@@ -54,18 +58,18 @@ Docs to update: canja-infra `docs/README.md`; doc-5.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every table has the same number of rows as when the API stopped
-- [ ] #2 Signing in, changing a wine, a catalogue, a photo upload and an agent work, and the change is in the history
-- [ ] #3 Every metric and label an alert's query reads has data from canja-server, apart from failed job runs, which exist only once a job has failed; logs and uptime checks arrive
-- [ ] #4 A backup made on canja-server is restored to a scratch database and read
-- [ ] #5 The old server is off, with its disk kept
+- [x] #1 Every table has the same number of rows as when the API stopped
+- [x] #2 Signing in, changing a wine, a catalogue, a photo upload and an agent work, and the change is in the history
+- [x] #3 Every metric and label an alert's query reads has data from canja-server, apart from failed job runs, which exist only once a job has failed; logs and uptime checks arrive
+- [x] #4 A backup made on canja-server is restored to a scratch database and read
+- [x] #5 The old server is off, with its disk kept
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Acceptance criteria verified
-- [ ] #2 CI green
-- [ ] #3 Docs to update noted, or none needed
+- [x] #1 Acceptance criteria verified
+- [x] #2 CI green
+- [x] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -271,3 +275,9 @@ spec:
 ```
 </details>
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+https://github.com/cantilevr/canja-infra/pull/76
+<!-- SECTION:FINAL_SUMMARY:END -->
