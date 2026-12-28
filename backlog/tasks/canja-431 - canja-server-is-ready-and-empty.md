@@ -1,12 +1,13 @@
 ---
 id: CANJA-431
 title: canja-server is ready, and empty
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T18:52:45Z'
-updated_date: '2026-12-26T20:20:14Z'
+updated_date: '2026-12-28T16:49:41Z'
 field_updated_at:
-  content: '2026-12-26T20:20:14.747Z'
+  content: '2026-12-28T16:49:41.879Z'
+  status: '2026-12-28T16:49:41.879Z'
 labels:
   - canja-infra
 dependencies:
@@ -16,6 +17,9 @@ ordinal: 352000
 workflow_history:
   - at: '2026-12-26T18:52:46Z'
     status: To Do
+  - at: '2026-12-28T16:49:41Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -45,3 +49,22 @@ Docs to update: canja-infra `docs/README.md` (Hetzner Cloud, The database).
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- Add `canja-server` beside `lume-server`: the same size, place (`nbg1`), image and protections, with a firewall of its own, `canja-firewall`, open only on TCP 6443.
+- Give it certificate authorities, a service account key and an admin client certificate of its own, named canja, and an output of its own for its kubeconfig, `canja_kubeconfig`.
+- Make both servers' cloud-init from the same code, with the name as its only parameter.
+- Share the SSH key. Add no Kubernetes resources: the provider stays on `lume-server` until CANJA-439.
+- Update `docs/README.md` (Hetzner Cloud, The database).
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The certificates, firewall and server are written out again rather than looped over: the old ones' addresses in the state don't change, and CANJA-433 can delete them whole. Only cloud-init is shared.
+- `lume-server` ignores its user data. Rendered with fake keys, before and after, it is byte for byte the same anyway, and `canja-server`'s is the same text with canja for lume.
+- If `nbg1` has no such server free, the apply fails after making the certificates and firewall. Production isn't affected; a pull request then moves `canja-server` to `fsn1`.
+- The server costs about 11 EUR a month from the landing until CANJA-433.
+<!-- SECTION:NOTES:END -->
