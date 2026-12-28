@@ -1,12 +1,13 @@
 ---
 id: CANJA-440
 title: The remaining labels say canja
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T20:20:04Z'
-updated_date: '2026-12-26T20:27:40Z'
+updated_date: '2026-12-28T20:23:31Z'
 field_updated_at:
-  content: '2026-12-26T20:27:40.272Z'
+  content: '2026-12-28T20:23:31.355Z'
+  status: '2026-12-28T20:23:31.355Z'
 labels:
   - canja-infra
 dependencies:
@@ -16,6 +17,9 @@ ordinal: 361000
 workflow_history:
   - at: '2026-12-26T20:20:04Z'
     status: To Do
+  - at: '2026-12-28T20:23:31Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -45,3 +49,25 @@ Docs to update: canja-infra `docs/README.md`.
 - [ ] #2 CI green
 - [ ] #3 Docs to update noted, or none needed
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+- `grafana.stack` signs in with `canja-terraform` and synthetic monitoring's new token.
+- Delete the old Grafana resources, which nothing uses any more: the access policies `lume-alloy` and `lume-synthetic-monitoring` with their tokens, the first synthetic monitoring installation, the service account `lume-terraform` with its token, the contact points `lume-email` and `lume-urgent`, and IRM's integration `lume-urgent`.
+- Drop the `moved` blocks, now applied.
+- `docs/README.md` and `docs/conventions.md` name only canja.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The first landing (#78, 2026-12-28) renamed the rest, and made these resources' canja versions.
+- `lumeserve.com` isn't renewed: the user's choice, 2026-12-28. It is paid until 2027-11-26, and its zone stays in Cloudflare until then, outside Terraform.
+- Hetzner's project is renamed to `canja` by hand, by the user.
+
+Before the merge, seen by the user in Grafana:
+
+- A test of the contact points `canja-email` and `canja-urgent` arrives.
+- The tokens `canja-alloy` and `canja-synthetic-monitoring` are in use, and the `lume-*` ones no longer.
+<!-- SECTION:NOTES:END -->
