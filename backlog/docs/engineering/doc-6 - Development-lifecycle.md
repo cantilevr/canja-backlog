@@ -2,7 +2,7 @@
 id: doc-6
 title: Development lifecycle
 created_date: '2026-11-20T12:31:00Z'
-updated_date: '2026-12-28T15:22:26Z'
+updated_date: '2026-12-28T20:34:51Z'
 type: guide
 ---
 How work goes from a task to production, across every repo.
@@ -126,11 +126,6 @@ A task in `canja-backlog` (its workflows, scripts and skills) has no integration
 comes from `main` and its pull request goes back into `main`, since GitHub runs its workflows only from
 there. It changes the documents it makes stale in its own pull request; any other change to a document is
 a `CANJA-0` commit agreed with the user.
-
-## While lume becomes Canja
-
-Not renamed yet, so the documents still give the old name: the database and its roles, and everything
-named in the cluster and the infrastructure's accounts.
 
 ## Doc updates
 
