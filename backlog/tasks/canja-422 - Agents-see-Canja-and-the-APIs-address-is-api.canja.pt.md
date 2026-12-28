@@ -1,13 +1,13 @@
 ---
 id: CANJA-422
 title: Agents see Canja, and the API's address is api.canja.pt
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-26T18:52:42Z'
-updated_date: '2026-12-28T12:51:14Z'
+updated_date: '2026-12-28T13:03:48Z'
 field_updated_at:
-  content: '2026-12-28T12:51:14.656Z'
-  status: '2026-12-28T12:51:14.656Z'
+  status: '2026-12-28T13:03:48.495Z'
+  content: '2026-12-28T13:03:48.495Z'
 labels:
   - canja-api
 dependencies:
@@ -20,6 +20,9 @@ workflow_history:
   - at: '2026-12-28T12:51:14Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-28T13:03:48Z'
+    from: In Progress
+    status: In Review
 ---
 
 ## Description
@@ -57,3 +60,11 @@ Docs to update: canja-api's docs on MCP and the spec; doc-46.
 - Connect an MCP client to a local API and read the name it is shown.
 - Left alone: the emails' texts (CANJA-421), the database's name and roles (CANJA-429), the buckets' names (CANJA-430), and `V9`, which has to name the old packages.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- The user agreed that this task takes every other `lumeserve.com` address in this repo, since no task on the branch named them.
+- `docs/configuration.md` names a second production bucket, `lume-files-private`. CANJA-430 names only `lume-files`, and no other task names the private one.
+- The CORS test's `OLD_CONSOLE` is now `SIBLING`: Console was never at `app.` on `canja.pt`, and what the test proves is that another subdomain of the same site is refused.
+<!-- SECTION:NOTES:END -->
